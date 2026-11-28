@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-11-28T16:32:43Z",
+  "generated": "2026-11-28T16:35:05Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -61,8 +61,8 @@
       "title": "Football Live",
       "author": "Jan",
       "description": "Live scores, matchdays and tables for Bundesliga, Champions League, English, Scottish and Spanish leagues and cups, the World Cup and more. Installs the plugin together with its scene and can show it over the running playlist every few minutes. Pick your club to show its crest in the background and its colours as accent. English, German or Spanish.",
-      "version": "0.4.27",
-      "updated": "2026-11-26T06:22:25Z",
+      "version": "0.4.28",
+      "updated": "2026-11-28T16:35:05Z",
       "thumbnails": [
         "plugin_packs/fussball-live/thumb-hero.webp",
         "plugin_packs/fussball-live/thumb-landscape.webp",
@@ -70,9 +70,9 @@
         "plugin_packs/fussball-live/thumb-bl2.webp",
         "plugin_packs/fussball-live/thumb-ucl.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/fussball-live-0.4.27/FussballLive.zip",
-      "size": 1098833,
-      "checksum": "a3eceb7feab6bf4038b635d7b4353e8f3dc971c8a0e2e6f9448603fbdffb9cd4"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/fussball-live-0.4.28/FussballLive.zip",
+      "size": 1116028,
+      "checksum": "0bf82ed04f4dfc17f3bd79d4b9dcfef690a7465c3688e894fe9771b2da4b10ef"
     },
     {
       "id": "american-football-live",
@@ -97,14 +97,14 @@
       "title": "World Map Live",
       "author": "Jan",
       "description": "A calm world map with borders, day and night and the day-night line that shows real aircraft, ships, lightning strikes and the ISS live: aircraft from the OpenSky Network (no account needed), ships from up to five sources you can switch on and off (AISStream.io with a free API key, Kystverket for Norway and Digitraffic for the Baltic Sea without sign-up, AISHub, or your own AIS receiver), lightning from the volunteer network Blitzortung.org, the ISS orbit from CelesTrak. Whole world or Europe, DACH, North America, South America, East Asia, Australia and Oceania. German, English or Spanish.",
-      "version": "0.4.7",
-      "updated": "2026-11-21T17:37:16Z",
+      "version": "0.4.8",
+      "updated": "2026-11-28T16:35:05Z",
       "thumbnails": [
         "plugin_packs/world-map-live/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/world-map-live-0.4.7/WorldMapLive.zip",
-      "size": 175546,
-      "checksum": "920c6521a46391d52d710f34cc2d6c57c826dd6b9c7996cc6e8a53d41de3ecd9"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/world-map-live-0.4.8/WorldMapLive.zip",
+      "size": 192334,
+      "checksum": "d8486bc0b2e48771c4a7455e020eb425e8b91f76932bcf474e89fa5fa53265be"
     },
     {
       "id": "biathlon-live",
@@ -130,14 +130,14 @@
       "title": "Travel Map",
       "author": "Jan",
       "description": "A world map in the style of an old globe, studded with push pins where your photos were taken. The places come from the photos' GPS data: a DynaFrame playlist, the whole DynaFrame media library (plus extra folders such as a mounted NAS) or your Immich server (all photos or an album). Every collection gets its own pin colour and shape (push pin, thumbtack, flag, long pin); close pins are merged. The pins go in one by one in the order the photos were taken, then a photo is shown at its pin now and then with place and date. Oval world map or three globes, or only the area with pins. German, English or Spanish.",
-      "version": "0.1.32",
-      "updated": "2026-11-26T06:37:51Z",
+      "version": "0.1.33",
+      "updated": "2026-11-28T16:35:05Z",
       "thumbnails": [
         "plugin_packs/travel-map/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/travel-map-0.1.32/TravelMap.zip",
-      "size": 1640450,
-      "checksum": "bce8bf7d94658220bad9e64476a37b280c3339c9426600ada112cde86b240eb5"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/travel-map-0.1.33/TravelMap.zip",
+      "size": 1657047,
+      "checksum": "f75b2664ddf2ee8bdf9fa53275ee8a4bad8106aa134c0f4780bc9bfaf932b75e"
     },
     {
       "id": "phone-photos",
@@ -325,14 +325,14 @@
       "title": "Immich Slideshow",
       "author": "Jan",
       "description": "Photos from your own Immich server in DynaFrame's slideshow, with DynaFrame's own display time and transitions: pick albums or all photos, narrow down by stars, favourites, people or a free search, random order without repeats or by date. The photos stay on the server; only the next few are kept on the frame and swapped once shown. German, English or Spanish.",
-      "version": "0.2.5",
-      "updated": "2026-11-09T21:32:56Z",
+      "version": "0.2.6",
+      "updated": "2026-11-28T16:35:05Z",
       "thumbnails": [
         "plugin_packs/immich/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/immich-0.2.5/ImmichSlideshow.zip",
-      "size": 62541,
-      "checksum": "b0ac3a1dfd505e8b3c2d804fb8c0245864e335cdeb5fe9b8c5c577d02eb2f0cd"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/immich-0.2.6/ImmichSlideshow.zip",
+      "size": 78420,
+      "checksum": "b79e564e50382903d6cf5cea3d8bb7dda108c7dae0eafb107183e6b3559f7fea"
     },
     {
       "id": "network-overview",
@@ -340,16 +340,16 @@
       "title": "Network Overview",
       "author": "Jan",
       "description": "Your home network as a living map: which devices are online (LAN, Wi-Fi, guests), internet speed and today's data volume from your FRITZ!Box, queries and blocked ads from up to three Pi-holes (keepalived pairs are recognised), and storage, disk temperatures, CPU, RAM and containers from your Unraid server (7.2 or later, or any server with Glances). The plugin keeps a short history and points out what stands out today: a new device, a hot disk, a Pi-hole that does not answer, more blocked or downloaded than usual. Everything stays in your home network. German, English or Spanish.",
-      "version": "0.1.7",
-      "updated": "2026-11-21T17:37:16Z",
+      "version": "0.1.8",
+      "updated": "2026-11-28T16:35:05Z",
       "thumbnails": [
         "plugin_packs/network-overview/thumb.webp",
         "plugin_packs/network-overview/thumb-landscape.webp",
         "plugin_packs/network-overview/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/network-overview-0.1.7/NetworkOverview.zip",
-      "size": 137344,
-      "checksum": "d23a9b7f2eaf8344400643fd9a82e3a1328b2bc85492ffacce4c89c98c51bb6f"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/network-overview-0.1.8/NetworkOverview.zip",
+      "size": 154757,
+      "checksum": "294e4883ba06557452dd3dcb3478b0ad8d2d36f566d4f8043b5816682e2217f2"
     },
     {
       "id": "magic-mirror-module-fuelprices",
@@ -488,14 +488,14 @@
       "title": "Playlist Music",
       "author": "Jan",
       "description": "Plays music while certain playlists are running, each playlist with its own music: internet radio, your own stream (e.g. SHOUTcast), Jellyfin, a folder on the frame, Spotify (Premium; the frame becomes a Spotify Connect speaker, pairing by code, no developer key) or Music Assistant (e.g. YouTube Music), or music from the time of the photos (the next ones in the real order, also when shuffled, or the last ones): radio from that decade, your own songs from those years (Jellyfin, Spotify liked songs) or a matching hits playlist. Plays on the frame or on another speaker (Spotify Connect devices, Music Assistant speakers such as Sonos). Fades in and out or keeps playing, pauses or gets quieter for videos and when another plugin shows something, doesn't start if music is already playing, only at the times you choose. German, English or Spanish.",
-      "version": "0.2.3",
-      "updated": "2026-11-12T22:04:33Z",
+      "version": "0.2.4",
+      "updated": "2026-11-28T16:35:05Z",
       "thumbnails": [
         "plugin_packs/playlist-music/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/playlist-music-0.2.3/PlaylistMusic.zip",
-      "size": 87873,
-      "checksum": "50f533e6f1dbdc2e880c300f9a8dc0be5f19f217a0b288db1d5060d54d4cd03e"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/playlist-music-0.2.4/PlaylistMusic.zip",
+      "size": 103455,
+      "checksum": "2a8d31ac43079a90eb027e1afc510add252d3ce4dfa5f34f24419560392094b7"
     },
     {
       "id": "photo-universe",
@@ -521,8 +521,8 @@
       "title": "Photo Quiz",
       "author": "Jan",
       "description": "A guessing game with your own photos for the whole family. The TV shows a photo, at first pixelated, zoomed in or blurred and getting clearer, and everyone guesses on their phone when (the year) and where (a tap on the map) it was taken. Join by scanning the QR code on the TV, no app needed. Up to three hints appear during the round: season and time of day, the weather back then, the camera, how far and in which direction from home, the country. The reveal shows date, place and a map with everyone's guesses and points; after the last round the final standings crown the winner. Play the year only, the place only or both; rounds, time per round and the reveal effect are adjustable. Start it as a playlist or straight from a phone (the frame switches to the quiz and back afterwards). Photos come from the DynaFrame library (with filters for stars, dates, camera and more), a playlist, folders or an Immich server (with album, star, favourite and archive filters). Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.9",
-      "updated": "2026-11-26T06:37:51Z",
+      "version": "0.1.10",
+      "updated": "2026-11-28T16:35:05Z",
       "thumbnails": [
         "plugin_packs/photo-quiz/thumb.webp",
         "plugin_packs/photo-quiz/thumb-guess.webp",
@@ -531,9 +531,9 @@
         "plugin_packs/photo-quiz/thumb-final.webp",
         "plugin_packs/photo-quiz/thumb-tv.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-quiz-0.1.9/PhotoQuiz.zip",
-      "size": 575931,
-      "checksum": "e35dcaa7a808ae72a223c39b09e3e5bcda0ce47fc8ad03b3bd2ef9ca9131bf24"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-quiz-0.1.10/PhotoQuiz.zip",
+      "size": 591138,
+      "checksum": "ef73a0cad105e3158c7653b576d9ef566c6a9c4f4b6e59f924840d751d101a0d"
     },
     {
       "id": "travel-scrapbook",
@@ -560,8 +560,8 @@
       "title": "Party Wall",
       "author": "Jan",
       "description": "A photo wall for your party. Guests scan the QR code on the TV, upload photos of the evening from their phone (no app needed) and react with emojis that fly across the TV with their name. The TV shows the photos one by one, new ones first, with the QR code, the guest count and the current favourites beside them; every few minutes the top five take the stage. At the end of the evening a recap counts down the most popular photos to number one and closes with a collage of the night. Guests can browse the gallery, ask for a photo on the TV and save photos to their phone. You can approve photos before they appear, hide or delete them, download all photos as a ZIP and keep several parties apart. Three looks (party, elegant, bright). Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.6",
-      "updated": "2026-11-21T17:37:16Z",
+      "version": "0.1.7",
+      "updated": "2026-11-28T16:35:05Z",
       "thumbnails": [
         "plugin_packs/party-wall/thumb.webp",
         "plugin_packs/party-wall/thumb-wall.webp",
@@ -570,9 +570,9 @@
         "plugin_packs/party-wall/thumb-recap.webp",
         "plugin_packs/party-wall/thumb-end.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/party-wall-0.1.6/PartyWall.zip",
-      "size": 315961,
-      "checksum": "1750da518f020546747c305f34c9ce8e3ca16b8d17a8754cfae887a925347f51"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/party-wall-0.1.7/PartyWall.zip",
+      "size": 332298,
+      "checksum": "1a9f15a88b01e927c5b4ff26a1d450e06ea7366671a2a5b1f1346d334dfe8074"
     },
     {
       "id": "sing-along",
@@ -580,16 +580,16 @@
       "title": "Sing-along",
       "author": "Jan",
       "description": "Karaoke on the side: while music plays via Music Assistant, Spotify or Jellyfin, the frame shows the lyrics line by line in time with the song, with the album cover and the song's progress. The current line lights up from left to right like in a karaoke bar, instrumental breaks show three dots that count down to the next line. By itself it slides in over your photos while a song with lyrics plays and hands the screen back when the music stops (with 'Allow takeover'), or it plays in its own Sing-along playlist. Lyrics come from LRCLIB, a free collection of synced lyrics without account or key; songs found once are remembered on the frame. Music Assistant and Jellyfin are read from your own servers (settings are taken over from Playlist Music or Jellyfin Now Playing if they have them), Spotify either from Playlist Music on this frame without any setup or from your Spotify account with your own free Spotify app. Three layouts, three text sizes and an offset for speakers with delay. A connections card shows whether LRCLIB and the music sources can be reached. Allow lrclib.net in a Pi-hole. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.7",
-      "updated": "2026-11-21T17:37:16Z",
+      "version": "0.1.8",
+      "updated": "2026-11-28T16:35:05Z",
       "thumbnails": [
         "plugin_packs/sing-along/thumb.webp",
         "plugin_packs/sing-along/thumb-backdrop.webp",
         "plugin_packs/sing-along/thumb-lyrics.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/sing-along-0.1.7/SingAlong.zip",
-      "size": 95537,
-      "checksum": "b8f5d9507b2c34a9f5c319b53c5cc59049fab55cb9d77e60d92c05d6d8dd58c2"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/sing-along-0.1.8/SingAlong.zip",
+      "size": 111359,
+      "checksum": "9c31dcfa2aa864b450ab8dfe2473d8cc12d904bb338d4a8650573324d90ba25c"
     },
     {
       "id": "contact-sheet",
@@ -705,8 +705,8 @@
       "title": "Guestbook",
       "author": "Jan",
       "description": "A guestbook on your frame. Visitors scan the QR code on the TV (no app needed), take a selfie and write a greeting; the frame turns every visit into a page of an open guestbook, polaroid on the left, handwritten greeting on the right, and greets new entries right away. Years later it remembers: 'Three years ago today Aunt Anke came to visit', with her selfie and greeting, once a day at a time you choose or simply between the pages. Party mode for many guests at once: a live guest wall with the event name, a spotlight on each new arrival, and at the end a recap with all greetings and a collage of the evening. Guests may change or delete their own entry for two days and can browse the book on their phone. You can approve entries before they appear, fix names, greetings and dates, print QR cards and the whole book, and download selfies and greetings as a ZIP. Three looks (paper, evening, party). Opens on its own with 'Allow takeover'. Phones connect on port 8135. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.5",
-      "updated": "2026-11-21T17:37:16Z",
+      "version": "0.1.6",
+      "updated": "2026-11-28T16:35:05Z",
       "thumbnails": [
         "plugin_packs/guestbook/thumb.webp",
         "plugin_packs/guestbook/thumb-book.webp",
@@ -714,9 +714,9 @@
         "plugin_packs/guestbook/thumb-party.webp",
         "plugin_packs/guestbook/thumb-recap.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/guestbook-0.1.5/Guestbook.zip",
-      "size": 378765,
-      "checksum": "eaa37e84767673d3ce56470318c2eac75b7f31e46e700f8debb0259236a98f92"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/guestbook-0.1.6/Guestbook.zip",
+      "size": 395493,
+      "checksum": "3ce40ba0ed415e0efc82ec76a788bb2e5bced815e914a26641f459382cc4a8e8"
     },
     {
       "id": "back-then",
