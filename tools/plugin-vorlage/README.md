@@ -21,6 +21,7 @@ seine Playlists den neuen Namen über `renamed_playlists.py`.
 | `accordion/` | **Pflicht für jede Seite**: Aufklappen (Akkordeon). `apply.py <pack>` hängt `accordion.js`/`.css` an und klappt die Standard-Karten (DynaFrame-Filter, Immich, WebDAV, Ordner, Verbindungen) zu, solange sie nicht gebraucht werden. Anleitung in `accordion/README.md`. |
 | `folder-picker/` | Ordnerliste „Ausgewählte Ordner in DynaFrame“: kurze Namen ab dem Medienordner, nach Medienordner gruppiert, bricht auf dem Handy um; gespeichert bleibt der volle Pfad. `apply.py <pack>`, steckt schon in der Referenz. Anleitung in `folder-picker/README.md`. |
 | `photo-privacy/` | **Pflicht für jedes Plugin, das Fotopositionen (GPS) an einen Online-Dienst schickt** (Ortsnamen, Wetter/Höhe von damals, Sehenswürdigkeiten, Kartenkacheln am Fotoort): Schalter „Fotopositionen bleiben auf dem Rahmen“. `apply.py <pack> --uses places,weather,…` baut Einstellung und Karte ein (vor „Eine Playlist dafür“), die Sperren vor jeder Anfrage setzt man von Hand. Anleitung in `photo-privacy/README.md`. |
+| `year-in-review/` | **Pflicht für jedes Plugin, das Karten an Year in Review (clusterflux) gibt**: Schalter „Share with Year in Review“ (ab Werk aus), Zählen und Veröffentlichen nach `~/yearinreview`. `apply.py <pack> <id> --build eingebaut/<id>.py`. Anleitung in `year-in-review/README.md`. |
 | `make_zip.py` | ZIP mit richtigen Datei-/Ordnerrechten packen (sonst „Error“ im Store) |
 
 ## Aufbau der Seite (Reihenfolge der Karten)

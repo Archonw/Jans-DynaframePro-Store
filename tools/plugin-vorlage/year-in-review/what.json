@@ -1,0 +1,87 @@
+{
+  "gaming-stats": {
+    "de": "gibt dieses Plugin Year in Review eine Zusammenfassung deines Spielejahres: Stunden gespielt je Monat, deine meistgespielten Spiele mit Bild und die freigeschalteten Erfolge.",
+    "en": "this plugin gives Year in Review a summary of your gaming year: hours played by month, your most played games with their pictures and the achievements you unlocked.",
+    "es": "este plugin da a Year in Review un resumen de tu año de juego: horas jugadas por mes, tus juegos más jugados con su imagen y los logros desbloqueados."
+  },
+  "immich": {
+    "de": "meldet dieses Plugin Year in Review, wie viele Fotos und Videos an jedem Tag des Jahres in deinen gewählten Alben (oder in ganz Immich) aufgenommen wurden. Year in Review zählt sie dann mit, wenn dort „Count all my photos“ an ist. Es werden nur Zahlen weitergegeben, keine Fotos.",
+    "en": "this plugin tells Year in Review how many photos and videos were taken on each day of the year in your chosen albums (or all of Immich). Year in Review then counts them when its “Count all my photos” is on. Only numbers are shared, no photos.",
+    "es": "este plugin indica a Year in Review cuántas fotos y vídeos se tomaron cada día del año en tus álbumes elegidos (o en todo Immich). Year in Review los cuenta cuando su opción “Count all my photos” está activada. Solo se comparten números, ninguna foto."
+  },
+  "network-overview": {
+    "de": "sammelt dieses Plugin die Tageswerte deines Heimnetzes fürs ganze Jahr (geblockte Werbung und Anfragen aus Pi-hole, Datenvolumen der Fritzbox, wie viele Geräte im Netz waren) und gibt Year in Review eine Zusammenfassung. Gerätenamen und Adressen werden nicht weitergegeben.",
+    "en": "this plugin keeps your home network's daily figures for the whole year (ads and lookups blocked by Pi-hole, FRITZ!Box data volume, how many devices were online) and gives Year in Review a summary. No device names or addresses are shared.",
+    "es": "este plugin guarda las cifras diarias de tu red doméstica durante todo el año (anuncios y consultas bloqueadas por Pi-hole, volumen de datos de la FRITZ!Box, cuántos dispositivos había en la red) y da a Year in Review un resumen. No se comparten nombres ni direcciones de dispositivos."
+  },
+  "world-map-live": {
+    "de": "zählt dieses Plugin, wie viele Flugzeuge, Schiffe und Blitze die Karte an jedem Tag gezeigt hat (jedes einmal am Tag), und gibt Year in Review eine Zusammenfassung deines Jahres. Positionen und Kennungen werden nicht weitergegeben.",
+    "en": "this plugin counts how many aircraft, ships and lightning strikes the map showed each day (each one once a day) and gives Year in Review a summary of your year. No positions or identifiers are shared.",
+    "es": "este plugin cuenta cuántos aviones, barcos y rayos mostró el mapa cada día (cada uno una vez al día) y da a Year in Review un resumen de tu año. No se comparten posiciones ni identificadores."
+  },
+  "photo-quiz": {
+    "de": "zählt dieses Plugin jedes fertige Spiel (Datum, Runden, Punkte und die Namen der Mitspieler und Sieger) und gibt Year in Review eine Zusammenfassung deines Jahres mit Siegerliste.",
+    "en": "this plugin counts every finished game (date, rounds, points and the names of the players and winners) and gives Year in Review a summary of your year with a list of champions.",
+    "es": "este plugin cuenta cada partida terminada (fecha, rondas, puntos y los nombres de jugadores y ganadores) y da a Year in Review un resumen de tu año con la lista de campeones."
+  },
+  "music-quiz": {
+    "de": "zählt dieses Plugin jedes fertige Spiel (Datum, Runden, Punkte und die Namen der Mitspieler und Sieger) und gibt Year in Review eine Zusammenfassung deines Jahres mit Siegerliste.",
+    "en": "this plugin counts every finished game (date, rounds, points and the names of the players and winners) and gives Year in Review a summary of your year with a list of champions.",
+    "es": "este plugin cuenta cada partida terminada (fecha, rondas, puntos y los nombres de jugadores y ganadores) y da a Year in Review un resumen de tu año con la lista de campeones."
+  },
+  "trivia-night": {
+    "de": "zählt dieses Plugin jedes fertige Spiel (Datum, Runden, Punkte und die Namen der Mitspieler und Sieger) und gibt Year in Review eine Zusammenfassung deines Jahres mit Siegerliste.",
+    "en": "this plugin counts every finished game (date, rounds, points and the names of the players and winners) and gives Year in Review a summary of your year with a list of champions.",
+    "es": "este plugin cuenta cada partida terminada (fecha, rondas, puntos y los nombres de jugadores y ganadores) y da a Year in Review un resumen de tu año con la lista de campeones."
+  },
+  "game-night": {
+    "de": "gibt dieses Plugin Year in Review eine Zusammenfassung deiner Spieleabende aus der Liga: Partien je Monat, die meistgespielten Spiele und die Siegerliste mit den Namen der Mitspieler.",
+    "en": "this plugin gives Year in Review a summary of your game nights from the league: games by month, the games played most and the list of champions with the players' names.",
+    "es": "este plugin da a Year in Review un resumen de tus noches de juego de la liga: partidas por mes, los juegos más jugados y la lista de campeones con los nombres de los jugadores."
+  },
+  "guestbook": {
+    "de": "gibt dieses Plugin Year in Review eine Zusammenfassung deines Gästebuchs: Einträge je Monat, Stammgäste mit Namen und ein Mosaik aus einigen Selfies des Jahres.",
+    "en": "this plugin gives Year in Review a summary of your guestbook: entries by month, regulars by name and a mosaic of some of the year's selfies.",
+    "es": "este plugin da a Year in Review un resumen de tu libro de visitas: entradas por mes, los habituales con su nombre y un mosaico con algunos selfis del año."
+  },
+  "party-wall": {
+    "de": "gibt dieses Plugin Year in Review eine Zusammenfassung deiner Partys: wie viele Fotos Gäste geteilt haben, Reaktionen und ein Mosaik der beliebtesten Fotos.",
+    "en": "this plugin gives Year in Review a summary of your parties: how many photos guests shared, the reactions and a mosaic of the favourite photos.",
+    "es": "este plugin da a Year in Review un resumen de tus fiestas: cuántas fotos compartieron los invitados, las reacciones y un mosaico de las fotos favoritas."
+  },
+  "photo-booth": {
+    "de": "gibt dieses Plugin Year in Review eine Zusammenfassung deiner Photo Booth: Fotostreifen und Aufnahmen des Jahres und ein Mosaik aus einigen Streifen.",
+    "en": "this plugin gives Year in Review a summary of your photo booth: the year's strips and shots and a mosaic of some of the strips.",
+    "es": "este plugin da a Year in Review un resumen de tu fotomatón: las tiras y tomas del año y un mosaico con algunas tiras."
+  },
+  "sing-along": {
+    "de": "zählt dieses Plugin, wie lange und welche Lieder mit Liedtext auf dem Rahmen liefen (Titel, Künstler, Cover), und gibt Year in Review eine Zusammenfassung mit deinen meistgesungenen Liedern.",
+    "en": "this plugin counts how long and which songs played with lyrics on the frame (title, artist, cover) and gives Year in Review a summary with the songs you sang most.",
+    "es": "este plugin cuenta cuánto tiempo y qué canciones sonaron con letra en el marco (título, artista, carátula) y da a Year in Review un resumen con las canciones que más cantaste."
+  },
+  "playlist-music": {
+    "de": "zählt dieses Plugin, wie lange welche Musik zu deinen Playlists lief (Sender, Playlist oder Album, keine Fotos), und gibt Year in Review eine Zusammenfassung deines Musikjahres.",
+    "en": "this plugin counts how long which music played with your playlists (station, playlist or album, no photos) and gives Year in Review a summary of your year in music.",
+    "es": "este plugin cuenta cuánto tiempo sonó qué música con tus playlists (emisora, playlist o álbum, sin fotos) y da a Year in Review un resumen de tu año musical."
+  },
+  "travel-map": {
+    "de": "zählt dieses Plugin beim Einlesen, an wie vielen Orten und in welchen Ländern deine Fotos des Jahres entstanden sind (mit Ortsnamen, keine Koordinaten), und gibt Year in Review eine Zusammenfassung. Year in Review zeigt das nur, wenn dort „Places“ eingeschaltet ist.",
+    "en": "this plugin counts, while reading your photos, in how many places and which countries this year's photos were taken (with place names, no coordinates) and gives Year in Review a summary. Year in Review only shows it when its “Places” is on.",
+    "es": "este plugin cuenta, al leer tus fotos, en cuántos lugares y en qué países se hicieron las fotos del año (con nombres de lugares, sin coordenadas) y da a Year in Review un resumen. Year in Review solo lo muestra si su opción “Places” está activada."
+  },
+  "fussball-live": {
+    "de": "holt dieses Plugin einmal am Tag die Ergebnisse deines Vereins im Kalenderjahr (ESPN) und gibt Year in Review eine Bilanz: Siege, Unentschieden, Niederlagen, Tore und den höchsten Sieg. Ohne gewählten Verein gibt es keine Karten.",
+    "en": "this plugin fetches your club's results for the calendar year once a day (ESPN) and gives Year in Review its record: wins, draws, defeats, goals and the biggest win. Without a chosen club there are no cards.",
+    "es": "este plugin consulta una vez al día los resultados de tu club en el año (ESPN) y da a Year in Review su balance: victorias, empates, derrotas, goles y la mayor victoria. Sin club elegido no hay tarjetas."
+  },
+  "jellyfin-now-playing": {
+    "de": "fragt dieses Plugin Jellyfin, welche Filme und Folgen (und, wenn Musik an ist, welche Lieder) dein Benutzer im Jahr gesehen bzw. gehört hat, mit Titel, Laufzeit und Poster, und gibt Year in Review eine Zusammenfassung mit Stunden, Lieblingsserien und Filmen.",
+    "en": "this plugin asks Jellyfin which films and episodes (and, with music on, which songs) your user watched or heard during the year, with title, running time and poster, and gives Year in Review a summary with hours, favourite series and films.",
+    "es": "este plugin pregunta a Jellyfin qué películas y episodios (y, con la música activada, qué canciones) vio o escuchó tu usuario durante el año, con título, duración y póster, y da a Year in Review un resumen con horas, series favoritas y películas."
+  },
+  "audiobookshelf-year": {
+    "de": "liest dieses Plugin deine Hörsitzungen und beendeten Hörbücher aus Audiobookshelf (Titel, Autor, Hördauer, Cover) und gibt Year in Review eine Zusammenfassung mit Stunden je Monat, beendeten Büchern und deinen Top-Titeln.",
+    "en": "this plugin reads your listening sessions and finished audiobooks from Audiobookshelf (title, author, listening time, cover) and gives Year in Review a summary with hours by month, finished books and your top titles.",
+    "es": "este plugin lee tus sesiones de escucha y audiolibros terminados de Audiobookshelf (título, autor, tiempo de escucha, portada) y da a Year in Review un resumen con horas por mes, libros terminados y tus títulos top."
+  }
+}

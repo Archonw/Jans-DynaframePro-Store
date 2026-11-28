@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-11-28T07:40:36Z",
+  "generated": "2026-11-28T16:32:43Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -44,16 +44,16 @@
       "title": "Jellyfin Now Playing",
       "author": "Jan",
       "description": "Shows what a chosen Jellyfin user is watching or listening to, on the whole screen, for as long as it plays: cover, backdrop, title, episode, year, genres, plot and progress. Installs the plugin together with its scene. All settings on its own plugin page, in German, English or Spanish.",
-      "version": "0.4.5",
-      "updated": "2026-11-21T17:37:16Z",
+      "version": "0.4.6",
+      "updated": "2026-11-28T16:32:43Z",
       "thumbnails": [
         "plugin_packs/jellyfin/thumb-v2.webp",
         "plugin_packs/jellyfin/thumb-film.webp",
         "plugin_packs/jellyfin/thumb-serie-hoch.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/jellyfin-now-playing-0.4.5/JellyfinNowPlaying.zip",
-      "size": 81732,
-      "checksum": "3514caa457d7c4400039768253afdb10e4fff8f79e1a6799b8247c68b2cf2869"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/jellyfin-now-playing-0.4.6/JellyfinNowPlaying.zip",
+      "size": 99928,
+      "checksum": "9f52ada73f78598edc7bb15a0e60b489c9115bf34222f78f81d5c3b38d117a10"
     },
     {
       "id": "fussball-live",

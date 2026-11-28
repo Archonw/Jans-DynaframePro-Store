@@ -1,0 +1,35 @@
+{
+  "de": {
+    "title": "Year in Review",
+    "label": "Share with Year in Review",
+    "hint": "Aus, solange du es nicht einschaltest. Eingeschaltet {what} Year in Review (das Plugin von clusterflux), falls installiert, zeigt daraus eigene Karten in deinem Jahresrückblick. Alles bleibt auf diesem Rahmen.",
+    "off": "Aus: Es wird nichts für Year in Review gespeichert.",
+    "on": "An: {cards} Karte(n) für Year in Review, Stand {through}.",
+    "onEmpty": "An: Noch nichts zu zeigen. Die Karten kommen, sobald es etwas zu zählen gibt.",
+    "where": "Schaltest du es wieder aus, verschwinden die Karten dieses Jahres. Was schon gezählt wurde, bleibt auf dem Rahmen in {folder} und kann dort gelöscht werden.",
+    "problem": "Problem: {problem}",
+    "onPhotos": "An: {photos} Fotos dieses Jahres an Year in Review gemeldet, Stand {through}."
+  },
+  "en": {
+    "title": "Year in Review",
+    "label": "Share with Year in Review",
+    "hint": "Off unless you turn it on. On, {what} Year in Review (the plugin by clusterflux), if installed, shows it as cards in your year. It stays on this frame.",
+    "off": "Off: nothing is kept for Year in Review.",
+    "on": "On: {cards} card(s) for Year in Review, as of {through}.",
+    "onEmpty": "On: nothing to show yet. The cards appear as soon as there is something to count.",
+    "where": "Turn it off again and this year's cards leave the review. What was already counted stays on the frame in {folder}, where you can delete it.",
+    "problem": "Problem: {problem}",
+    "onPhotos": "On: {photos} photos from this year reported to Year in Review, as of {through}."
+  },
+  "es": {
+    "title": "Year in Review",
+    "label": "Share with Year in Review",
+    "hint": "Desactivado mientras no lo actives. Activado, {what} Year in Review (el plugin de clusterflux), si está instalado, lo muestra como tarjetas en tu año. Todo se queda en este marco.",
+    "off": "Desactivado: no se guarda nada para Year in Review.",
+    "on": "Activado: {cards} tarjeta(s) para Year in Review, a fecha de {through}.",
+    "onEmpty": "Activado: todavía no hay nada que mostrar. Las tarjetas aparecen en cuanto haya algo que contar.",
+    "where": "Si lo vuelves a desactivar, las tarjetas de este año salen del resumen. Lo que ya se contó se queda en el marco en {folder}, donde puedes borrarlo.",
+    "problem": "Problema: {problem}",
+    "onPhotos": "Activado: {photos} fotos de este año comunicadas a Year in Review, a fecha de {through}."
+  }
+}
