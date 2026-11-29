@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-11-28T16:35:05Z",
+  "generated": "2026-11-29T07:44:08Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -851,6 +851,26 @@
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/calendar-page-0.1.8/CalendarPage.zip",
       "size": 273357,
       "checksum": "3136e399b97d0c026b7d529a489094c98d0685b427560f694729d79de60989fa"
+    },
+    {
+      "id": "comic-day",
+      "type": "integration",
+      "title": "Comic Day",
+      "author": "Jan",
+      "description": "Every outing becomes a comic page. The plugin finds the days you were away from home in your photos (from GPS and date: day trips, weekends, holidays with one page per day, and optionally big days at home like birthdays), picks the best shots by stars and favourites for 3 to 8 panels, and the frame draws them like a comic with its own graphics chip: ink lines, flat colours and halftone dots, in four styles (classic, pop art, pencil sketch, noir). No cloud, no AI service: your photos stay at home. Captions come from the time of day and the place (\"Late morning, somewhere in the Allgäu …\", \"At last: Neuschwanstein Castle!\", place names from OpenStreetMap), optionally with the weather of that day. Sound words like SPLASH!, CHOO CHOO! or HOORAY! appear on action photos: bursts of photos, fast movement, words in tags and file names, thunder or rain that day, and with Immich its smart search. Page by page a family comic book grows, with issue numbers and a cover page now and then. On the plugin page you see every page, can give it your own title or first caption, hide it, and check all connections. Photos from the whole DynaFrame library, a DynaFrame playlist or an Immich server, with filters. Installs the plugin together with its scene. Landscape and portrait; English, German or Spanish.",
+      "version": "0.1.6",
+      "updated": "2026-11-29T07:44:08Z",
+      "thumbnails": [
+        "plugin_packs/comic-day/thumb.webp",
+        "plugin_packs/comic-day/thumb-pop.webp",
+        "plugin_packs/comic-day/thumb-sketch.webp",
+        "plugin_packs/comic-day/thumb-noir.webp",
+        "plugin_packs/comic-day/thumb-cover.webp",
+        "plugin_packs/comic-day/thumb-portrait.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/comic-day-0.1.6/ComicDay.zip",
+      "size": 256965,
+      "checksum": "c54f7966fa0e749dc5c2f303498645b8ee995ae738341ec59f159b888163a33d"
     }
   ]
 }
