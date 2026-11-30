@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-11-29T07:44:08Z",
+  "generated": "2026-11-30T07:42:03Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -871,6 +871,23 @@
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/comic-day-0.1.6/ComicDay.zip",
       "size": 256965,
       "checksum": "c54f7966fa0e749dc5c2f303498645b8ee995ae738341ec59f159b888163a33d"
+    },
+    {
+      "id": "what-the-world-writes",
+      "type": "integration",
+      "title": "What the World Writes",
+      "author": "Jan",
+      "description": "What people are writing about right now, live from Bluesky. Bluesky makes all public posts available as an open live stream (Jetstream, no account needed). Frequent words rise as bubbles and grow the more often they come up right now, so you see a football goal, breaking news or a TV show the moment it happens; colour shows how much more often than usual a word comes up, and a ring marks words jumping up right now. German, English, Spanish or other posts, time window from 2 minutes to an hour, word pairs like \"Champions League\". Filler words, links and names are dropped, posts with slurs or adult content skipped, bots and heavy posters damped; hide more words yourself. Counting happens in the plugin, the scene only draws. Reads about 3 MB per minute while the scene runs (with Pi-hole, allow jetstream*.bsky.network). Installs the plugin together with its scene. English, German or Spanish.",
+      "version": "0.1.2",
+      "updated": "2026-11-30T07:42:03Z",
+      "thumbnails": [
+        "plugin_packs/what-the-world-writes/thumb-hero.webp",
+        "plugin_packs/what-the-world-writes/thumb-goal.webp",
+        "plugin_packs/what-the-world-writes/thumb-portrait.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/what-the-world-writes-0.1.2/WhatTheWorldWrites.zip",
+      "size": 108900,
+      "checksum": "ee6a748e4c97c183a2db40b2a00a64cdfda2155e1b8e21a556070fc095adac0b"
     }
   ]
 }
