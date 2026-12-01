@@ -86,7 +86,7 @@ public class FrameActivity extends Activity implements UploadService.Listener {
     private android.widget.ScrollView scroll;
     private final LinearLayout[] tabs = new LinearLayout[3];
     private final TextView[] tabButtons = new TextView[Ui.TABS];
-    private int tab = TAB_SEND;
+    private int tab = TAB_CONTROL;
     private TextView nowTitle, nowSub, previewBtn, previewNote, shuffleBtn, screenBtn, volText, muteBtn, timeLeft, timeRight;
     private LinearLayout previewEmpty;
     private TextView previewEmptyIcon;
@@ -277,7 +277,7 @@ public class FrameActivity extends Activity implements UploadService.Listener {
         stack.addView(playSelection, fl);
 
         // floating capsule tab bar
-        LinearLayout bar = Ui.tabBar(this, f, TAB_SEND, new Ui.Tabs() {
+        LinearLayout bar = Ui.tabBar(this, f, TAB_CONTROL, new Ui.Tabs() {
             @Override public boolean show(int k) {
                 if (k > TAB_PLAYLISTS) return false;
                 showTab(k);
@@ -291,7 +291,7 @@ public class FrameActivity extends Activity implements UploadService.Listener {
         View all = Backdrop.wrap(this, stack);
         setContentView(all);
         Ui.insets(all, head, new View[]{body}, new View[]{bar, playSelection});
-        showTab(getIntent().getIntExtra("tab", TAB_SEND));
+        showTab(getIntent().getIntExtra("tab", store.startTab()));   // Control is the start page (Jan 2026-12-01)
     }
 
     private android.graphics.drawable.Drawable pillBg() {
@@ -557,6 +557,15 @@ public class FrameActivity extends Activity implements UploadService.Listener {
         });
         pills.addView(pls, Ui.weight(this, 4));
         t.addView(pills, new LinearLayout.LayoutParams(-1, -2));
+        // gold "Send" button centred below: straight to the Send page
+        TextView toSend = Ui.primary(this, Ui.withIcon(this, Ui.I_UPLOAD, getString(R.string.go_send)));
+        toSend.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showTab(TAB_SEND); }
+        });
+        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-2, -2);
+        sl.gravity = Gravity.CENTER_HORIZONTAL;
+        sl.topMargin = Ui.dp(this, 26);
+        t.addView(toSend, sl);
         updatePreviewUi();
     }
 

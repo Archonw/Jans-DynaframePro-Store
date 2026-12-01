@@ -367,4 +367,7 @@
     <string name="store_failed">%1$s konnte nicht installiert werden: %2$s
 
 Vielleicht macht der Rahmen trotzdem fertig; zum Prüfen die Liste runterziehen.</string>
+    <string name="go_send">Fotos &amp; Videos senden</string>
+    <string name="app_settings">App-Einstellungen</string>
+    <string name="start_page">Rahmen öffnen mit</string>
 </resources>

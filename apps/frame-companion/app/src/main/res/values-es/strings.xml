@@ -367,4 +367,7 @@
     <string name="store_failed">No se pudo instalar %1$s: %2$s
 
 Puede que el marco lo termine igualmente; desliza la lista hacia abajo para comprobarlo.</string>
+    <string name="go_send">Enviar fotos y vídeos</string>
+    <string name="app_settings">Ajustes de la app</string>
+    <string name="start_page">Abrir marcos con</string>
 </resources>

@@ -41,6 +41,12 @@ public class MainActivity extends Activity {
             @Override public void onClick(View v) { askAddress(); }
         });
         head.addView(manual, new LinearLayout.LayoutParams(cl));
+        TextView gearBtn = Ui.glassCircle(this, Ui.I_GEAR, 18);
+        gearBtn.setContentDescription(getString(R.string.app_settings));
+        gearBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { appSettings(); }
+        });
+        head.addView(gearBtn, new LinearLayout.LayoutParams(cl));
         root.addView(head);
 
         picker = new FramePicker(this, store, new FramePicker.OnPick() {
@@ -113,6 +119,21 @@ public class MainActivity extends Activity {
                                 }
                             }
                         })
+                .show();
+    }
+
+    /** App settings: which page a frame opens with. */
+    private void appSettings() {
+        final int[] tabs = {Ui.TAB_CONTROL, Ui.TAB_SEND, Ui.TAB_PLAYLISTS};
+        CharSequence[] names = {getString(R.string.tab_control), getString(R.string.tab_send), getString(R.string.tab_playlists)};
+        int cur = 0;
+        for (int i = 0; i < tabs.length; i++) if (tabs[i] == store.startTab()) cur = i;
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.start_page)
+                .setSingleChoiceItems(names, cur, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) { store.setStartTab(tabs[w]); d.dismiss(); }
+                })
+                .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 

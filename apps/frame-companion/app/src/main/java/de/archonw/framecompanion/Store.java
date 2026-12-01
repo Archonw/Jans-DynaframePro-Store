@@ -105,6 +105,11 @@ final class Store {
 
     void setPreview(boolean on) { p.edit().putBoolean("preview", on).apply(); }
 
+    /** Tab a frame opens with (Ui.TAB_SEND / TAB_CONTROL / TAB_PLAYLISTS); Control by default. */
+    int startTab() { return p.getInt("startTab", Ui.TAB_CONTROL); }
+
+    void setStartTab(int k) { p.edit().putInt("startTab", k).apply(); }
+
     String folder() { return p.getString("folder", null); }
 
     void setFolder(String f) { p.edit().putString("folder", f).apply(); }
