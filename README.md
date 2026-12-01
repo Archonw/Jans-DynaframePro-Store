@@ -56,6 +56,7 @@ Integrations bring their own scene and can show themselves over the running slid
 | <img src="plugin_packs/photo-mosaic/thumb-hero.webp" width="220"> | **Photo Mosaic** | One of your photos rebuilt from hundreds of your own photos as small tiles. The camera glides into a single tile, which turns into the real photo with date and place. Photos from a playlist, the media library or Immich. |
 | <img src="plugin_packs/photo-quiz/thumb.webp" width="220"> | **Photo Quiz** | Guess when and where your own photos were taken, together on your phones. |
 | <img src="plugin_packs/photo-scanner/thumb-hero.webp" width="220"> | **Photo Scanner** | Your photos, scanned like in a science fiction film. |
+| <img src="plugin_packs/photo-stories/thumb.webp" width="220"> | **Photo Stories** | A narrated family album: while a photo is on the frame, anyone can record a short voice story for it on their phone ("That was the day when ..."). |
 | <img src="plugin_packs/photo-table/thumb-hero.webp" width="220"> | **Photo Table** | Lots of your photos lie scattered on a table as prints. |
 | <img src="plugin_packs/photo-universe/thumb-hero.webp" width="220"> | **Photo Universe** | Your photos as a galaxy: every photo is a star, and photos with more rating stars shine brighter. |
 | <img src="plugin_packs/satellite-swarm/thumb-hero.webp" width="220"> | **Satellite Swarm** | All active satellites live. |
