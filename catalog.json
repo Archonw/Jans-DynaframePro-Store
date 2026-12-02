@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-01T07:40:49Z",
+  "generated": "2026-12-02T07:40:08Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -905,6 +905,25 @@
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-stories-0.2.0/PhotoStories.zip",
       "size": 213590,
       "checksum": "7aedff7638a3469923f2d7818880091beef2b25d8d49fd404054729825d77901"
+    },
+    {
+      "id": "photo-particles",
+      "type": "integration",
+      "title": "Photo Particles",
+      "author": "Jan",
+      "description": "Your photo made of about 20,000 colour dots. When the next photo comes, the dots fly apart and reassemble into it: every dot looks for a spot of similar brightness, so the colours travel across. Once all dots have arrived, the photo turns sharp in full resolution (the wind keeps moving it, rain and snow fall over it) and turns back into dots before the next change. The live weather outside moves the dots all the time: wind sends waves and swirls through the picture, gusts push through, rain lets dots run down like drops, snow drifts down white, sunshine makes bright dots sparkle, fog softens everything, thunderstorms flash, heat shimmers and night darkens. Transitions follow the weather too (fly apart, swirl, rain down, blow away). Weather comes from Open-Meteo (no key) for the place you set; you can also preview any weather. Photos come from the whole DynaFrame library, chosen folders or playlists, or an Immich server, with the same filters as Photo Mosaic. The dots are drawn on the graphics chip (WebGL); if the frame gets slow, the scene uses fewer dots by itself. Installs the plugin together with its scene. English, German or Spanish.",
+      "version": "0.1.9",
+      "updated": "2026-12-02T07:40:08Z",
+      "thumbnails": [
+        "plugin_packs/photo-particles/thumb-hero.webp",
+        "plugin_packs/photo-particles/thumb-reassemble.webp",
+        "plugin_packs/photo-particles/thumb-rain.webp",
+        "plugin_packs/photo-particles/thumb-snow.webp",
+        "plugin_packs/photo-particles/thumb-storm.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-particles-0.1.9/PhotoParticles.zip",
+      "size": 151361,
+      "checksum": "80757fa80e8a920c1a405f9e0c050ff34ca80da1dd68ebfea104af111f837f22"
     }
   ]
 }
