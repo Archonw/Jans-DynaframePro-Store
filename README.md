@@ -60,6 +60,7 @@ Integrations bring their own scene and can show themselves over the running slid
 | <img src="plugin_packs/photo-stories/thumb.webp" width="220"> | **Photo Stories** | A narrated family album: while a photo is on the frame, anyone can record a short voice story for it on their phone ("That was the day when ..."). |
 | <img src="plugin_packs/photo-table/thumb-hero.webp" width="220"> | **Photo Table** | Lots of your photos lie scattered on a table as prints. |
 | <img src="plugin_packs/photo-universe/thumb-hero.webp" width="220"> | **Photo Universe** | Your photos as a galaxy: every photo is a star, and photos with more rating stars shine brighter. |
+| <img src="plugin_packs/playlist-button/thumb.webp" width="220"> | **Playlist Button** | Open a playlist menu with the TV remote (HDMI-CEC), a keyboard or a GPIO button and switch playlists. |
 | <img src="plugin_packs/satellite-swarm/thumb-hero.webp" width="220"> | **Satellite Swarm** | All active satellites live. |
 | <img src="plugin_packs/secret-santa/thumb.webp" width="220"> | **Secret Santa** | Secret Santa for the family, run by your frame. |
 | <img src="plugin_packs/sing-along/thumb.webp" width="220"> | **Sing-along** | Karaoke on the side: while music plays via Music Assistant, Spotify or Jellyfin, the frame shows the lyrics line by line in time with the song, with the album cover and the song's progress. |
@@ -78,7 +79,6 @@ Integrations bring their own scene and can show themselves over the running slid
 |---|---|---|
 | <img src="plugin_packs/cloud-folder-sync/thumb.webp" width="220"> | **Cloud Folder Sync** | Photos from a cloud folder on your frame. |
 | <img src="plugin_packs/immich/thumb.webp" width="220"> | **Immich Slideshow** | Photos from your own Immich server in the slideshow, with DynaFrame's own display time and transitions: albums or all photos, narrowed down by stars, favourites, people or a search, random or by date. The photos stay on the server; only the next few are kept on the frame. |
-| <img src="plugin_packs/playlist-button/thumb.webp" width="220"> | **Playlist Button** | A GPIO button opens an overlay menu to switch playlists. |
 | <img src="plugin_packs/playlist-music/thumb.webp" width="220"> | **Playlist Music** | Plays music while certain playlists run, each with its own music: internet radio, Jellyfin, a folder, Spotify Connect or Music Assistant, on the frame or another speaker. Fades in and out and pauses for videos. |
 | <img src="plugin_packs/settings-backup/thumb.webp" width="220"> | **Settings Backup** | Saves the settings of all your plugins and scenes to one file and puts them back, on this frame or another one. Missing stores and packs are installed automatically. With a password the file is encrypted and also carries API keys and passwords. Every restore can be undone. |
 | <img src="plugin_packs/Webpages/thumb.webp" width="220"> | **Web Page Button** | A GPIO button opens one or more web pages full screen over the slideshow (YouTube links play as video) and closes them again. |

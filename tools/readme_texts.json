@@ -14,7 +14,7 @@
   "color-calendar": "Your year as a calendar of colours: every day becomes a cell in the colour of that day's photos, as months, weeks, rings or stripes. Photos from a playlist, the media library or Immich.",
   "halloween-scare": "A demo of reacting to Home Assistant triggers, with Halloween as the example: when a motion sensor or the doorbell goes off, a jump scare comes over the playlist (haunted portrait, ghost in the current photo, TV static or a monster), with sounds and a gentle version for children.",
   "magic-frame": "Inspired by MagicMirror²: place modules such as clock, weather, calendar, news or Home Assistant around the screen. More modules below.",
-  "playlist-button": "A GPIO button opens an overlay menu to switch playlists.",
+  "playlist-button": "Open a playlist menu with the TV remote (HDMI-CEC), a keyboard or a GPIO button and switch playlists.",
   "webpage-button": "A GPIO button opens one or more web pages full screen over the slideshow (YouTube links play as video) and closes them again.",
   "jellyfin-now-playing": "Shows the cover of what a chosen Jellyfin user is watching or listening to right now.",
   "immich": "Photos from your own Immich server in the slideshow, with DynaFrame's own display time and transitions: albums or all photos, narrowed down by stars, favourites, people or a search, random or by date. The photos stay on the server; only the next few are kept on the frame.",

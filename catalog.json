@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-02T07:40:08Z",
+  "generated": "2026-12-02T15:07:43Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -10,18 +10,18 @@
   "packs": [
     {
       "id": "playlist-button",
-      "type": "plugin",
+      "type": "integration",
       "title": "Playlist Button",
       "author": "Jan",
-      "description": "GPIO button to select playlists via an overlay menu",
-      "version": "1.8.2",
-      "updated": "2026-10-27T11:50:00Z",
+      "description": "Playlist menu on the screen: open it, pick a playlist and start it with the TV remote (HDMI-CEC), a keyboard/USB remote or a GPIO button. Shows as its own screen, also over scenes, with font, size, colours and background adjustable on the plugin page; keys can be learned there too.",
+      "version": "1.11.1",
+      "updated": "2026-12-02T15:07:43Z",
       "thumbnails": [
         "plugin_packs/playlist-button/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/playlist-button-1.8.2/playlist-button.zip",
-      "size": 36868,
-      "checksum": "ba50a559febae4604d6c366e9281a84ec670401740a426a6ff57cc486268553a"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/playlist-button-1.11.1/playlist-button.zip",
+      "size": 558598,
+      "checksum": "6dc0eab7b4d344ff05fa6207b7d4241101752d2ed9932dbe7bd2e3483d4668b2"
     },
     {
       "id": "webpage-button",
