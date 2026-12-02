@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-02T21:22:03Z",
+  "generated": "2026-12-02T21:32:07Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -13,15 +13,15 @@
       "type": "integration",
       "title": "Playlist Button",
       "author": "Jan",
-      "description": "Playlist menu on the screen: open it, pick a playlist and start it with the TV remote (HDMI-CEC), a keyboard/USB remote or a GPIO button. Shows as its own screen, also over scenes, with font, size, colours and background adjustable on the plugin page. New: a menu for your DynaFrame automations on a key of your choice, and any remote key (colour keys, digits) can run an automation, start a playlist or open a menu.",
-      "version": "1.12.6",
-      "updated": "2026-12-02T21:22:03Z",
+      "description": "Playlist menu on the screen: open it, pick a playlist and start it with the TV remote (HDMI-CEC), a keyboard/USB remote or a GPIO button. Shows as its own screen, also over scenes, with font, size, colours and background adjustable on the plugin page. New: a menu for your DynaFrame automations on a key of your choice, and any remote key (colour keys, digits) can run an automation, start a playlist or open a menu, and one key can switch off all your frames at once.",
+      "version": "1.12.7",
+      "updated": "2026-12-02T21:32:07Z",
       "thumbnails": [
         "plugin_packs/playlist-button/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/playlist-button-1.12.6/playlist-button.zip",
-      "size": 572541,
-      "checksum": "2649d1e66f262954c29ad0ad9464f87eaae5133ebead1f03c1fdb56338e5eceb"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/playlist-button-1.12.7/playlist-button.zip",
+      "size": 572909,
+      "checksum": "a1e57b9ecf0421c8ed02fa3fa30465f9f2e24d8bd6f04e4f534d23e69293b9df"
     },
     {
       "id": "webpage-button",
