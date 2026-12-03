@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-02T21:32:07Z",
+  "generated": "2026-12-03T07:40:40Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -924,6 +924,25 @@
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-particles-0.1.9/PhotoParticles.zip",
       "size": 151361,
       "checksum": "80757fa80e8a920c1a405f9e0c050ff34ca80da1dd68ebfea104af111f837f22"
+    },
+    {
+      "id": "travel-guide",
+      "type": "integration",
+      "title": "Travel Guide",
+      "author": "Jan",
+      "description": "A travel guide to your own photos. Next to each photo the frame shows where exactly you were (square, street, district), the town with its population, when it was founded or first mentioned, elevation, area and coat of arms, a short text and the history of the place from Wikipedia, and the sights nearby (Wikipedia's nearby search) with distance, direction, picture and a short text. So you find out afterwards where you actually were. The page turns by itself: About, History, Nearby. Each round shows photos from different places, those not shown for the longest time first; photos near home can be left out. Photos with GPS come from the DynaFrame library (with filters for stars, dates, camera and more), a playlist, folders or an Immich server (with album, star, favourite and archive filters). Installs the plugin together with its scene. English, German or Spanish (Wikipedia in the same language).",
+      "version": "0.1.7",
+      "updated": "2026-12-03T07:40:40Z",
+      "thumbnails": [
+        "plugin_packs/travel-guide/thumb.webp",
+        "plugin_packs/travel-guide/thumb-nearby.webp",
+        "plugin_packs/travel-guide/thumb-about.webp",
+        "plugin_packs/travel-guide/thumb-history.webp",
+        "plugin_packs/travel-guide/thumb-portrait.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/travel-guide-0.1.7/TravelGuide.zip",
+      "size": 263443,
+      "checksum": "858dfe15087d3142e9fb1c6506b80e513bef68594b94f0723326f4d510b0cee7"
     }
   ]
 }
