@@ -79,7 +79,10 @@ def build(packs, texts):
             thumb = (p.get("thumbnails") or [""])[0]
             text = texts.get(p["id"]) or first_sentence(p.get("description", ""))
             img = f'<img src="{thumb}" width="{width}">' if thumb else ""
-            out.append(f"| {img} | **{display_title(p)} | {cell(text)} |")
+            log = ROOT / "changelogs" / f"{p['id']}.md"
+            ver = (f"<br><sub>v{p['version']} · [what's new](changelogs/{p['id']}.md)</sub>"
+                   if log.exists() else "")
+            out.append(f"| {img} | **{display_title(p)}{ver} | {cell(text)} |")
         out.append("")
         if ptype == "magic-mirror-module":
             out += [MODULES_FOOTER, ""]

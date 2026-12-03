@@ -22,6 +22,15 @@ def gh(*args):
     return subprocess.run(["gh", *args, "-R", REPO], capture_output=True, text=True)
 
 
+def release_notes(p):
+    """Text fürs Release aus changelogs/<id>.md (tools/changelog.py); der Workflow gleicht
+    danach ohnehin alle Release-Texte ab (changelog.py sync-releases)."""
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "changelog.py"),
+                        "notes", p["id"], p["version"]], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() \
+        else f"Store-Paket {p['id']} {p['version']}"
+
+
 def find_zip(pack):
     for cand in sorted(glob.glob(f"{STORE}/plugin_packs/**/*.zip", recursive=True)):
         if os.path.getsize(cand) != pack["size"]:
@@ -52,7 +61,7 @@ def main():
                 continue
         else:
             r = gh("release", "create", tag, path, "--title", f"{p['title']} {p['version']}",
-                   "--notes", f"Store-Paket {p['id']} {p['version']}")
+                   "--notes", release_notes(p))
             print(f"{tag}: Release angelegt {r.stdout.strip()}{r.stderr.strip()}")
             if r.returncode != 0:
                 failed = True

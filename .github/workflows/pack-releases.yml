@@ -3,12 +3,14 @@
 # Grund: GitHub zählt Downloads von Release-Assets (download_count).
 # Danach werden die Pack-Tabellen in README.md aus catalog.json neu erzeugt,
 # damit neue Packs automatisch in der Übersicht landen.
+# Changelogs (changelogs/<id>.md, tools/changelog.py): Kopfteil "What it can do" aus dem
+# Katalog erneuern und den Text aller Pack-Releases aus den Changelogs setzen.
 name: Pack-Releases
 
 on:
   push:
     branches: [main]
-    paths: ["catalog.json", "plugin_packs/**", "tools/readme_texts.json", "tools/build_readme.py"]
+    paths: ["catalog.json", "plugin_packs/**", "changelogs/**", "tools/readme_texts.json", "tools/build_readme.py", "tools/changelog.py"]
   workflow_dispatch:
 
 permissions:
@@ -23,13 +25,20 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/pack_releases.py
-      - name: README-Übersicht aus catalog.json erzeugen
+      - name: README-Übersicht und Changelog-Köpfe aus catalog.json erzeugen
         run: |
           git pull --ff-only origin main
           python3 tools/build_readme.py
-          if ! git diff --quiet README.md; then
+          python3 tools/changelog.py
+          python3 tools/changelog.py check
+          git add README.md changelogs
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "README: Übersicht aus catalog.json aktualisiert" README.md
+            git commit -m "README und Changelog-Köpfe aus catalog.json aktualisiert"
             git push
           fi
+      - name: Release-Texte aus den Changelogs setzen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/changelog.py sync-releases

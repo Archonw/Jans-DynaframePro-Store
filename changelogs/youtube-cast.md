@@ -1,0 +1,39 @@
+# YouTube Cast
+
+<!-- about:start -->
+**Current version: 0.1.6** (2026-11-21) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=YouTube%20Cast)
+
+## What it can do
+
+- Cast YouTube videos from your phone to the frame, like to a TV: tap the cast button in the YouTube app and choose the frame (Android and iPhone, on the same Wi-Fi or once linked with a TV code).
+- The app becomes the remote for pause, seek and volume.
+- Links can also be sent from a phone page or the iPhone share menu.
+- Afterwards your playlist carries on.
+- German, English or Spanish.
+
+<sub>This part is generated from the store catalog. The changes below are written for every new version.</sub>
+<!-- about:end -->
+
+## Changes
+
+### 0.1.6 (2026-11-21)
+- Scene starts its plugin right away after a restart.
+
+### 0.1.5 (2026-11-16)
+- Picture no longer freezes after a takeover.
+
+### 0.1.4 (2026-11-15)
+- Scene reaches its plugin also with DynaFrame's new HTTPS/login.
+
+### 0.1.3 (2026-11-13)
+- Network port can be changed on the plugin page.
+
+### 0.1.2 (2026-10-25)
+- Retries the sound after a muted start; subtitles off by default.
+
+### 0.1.1 (2026-10-24)
+- Takeover playlist is stopped if nothing was playing before.
+- Published in the public store on 2026-10-25.
+
+### 0.1.0 (2026-10-19)
+- First test version: stream videos from your phone to the frame.

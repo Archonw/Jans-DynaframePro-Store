@@ -31,7 +31,22 @@ Vor dem Veröffentlichen prüfen, dass in keiner ZIP noch `Dynaframe-Stuff`, `Dy
 5. `download_url` zeigt auf ein **GitHub Release** des jeweiligen Repos (`https://github.com/<repo>/releases/download/<pack-id>-<version>/<Zip>.zip`), damit Downloads gezählt werden (seit 25.10.2026, getestet). Die ZIP trotzdem nach `plugin_packs/` committen: der Workflow `Pack-Releases` legt bei jedem Push auf `main` das fehlende Release aus der ZIP an (passend zu `size`/`checksum`) und korrigiert `download_url` selbst, auch wenn sie noch relativ ist oder aus dem Test-Store kopiert wurde. Darum nie eine ZIP bei gleicher Version austauschen: ein bestehendes Release wird nicht überschrieben. Zahlen: `python3 tools/downloads.py [owner/repo]`.
 6. Magic-Mirror-Module zusätzlich in `plugin_packs/magic-frame/modules/catalog.json` eintragen bzw. Version erhöhen.
 7. Die Pack-Tabellen in `README.md` (zwischen `<!-- packs:start -->` und `<!-- packs:end -->`) nicht von Hand pflegen: Sie werden aus `catalog.json` erzeugt (`python3 tools/build_readme.py`, macht auch der Workflow `Pack-Releases` bei jedem Push). Jeder Abschnitt ist alphabetisch sortiert. Neue Packs erscheinen automatisch mit dem ersten Satz ihrer Beschreibung; einen kürzeren Text legt man in `tools/readme_texts.json` fest.
-8. Direkt auf `main` committen und pushen.
+8. `changelogs/<pack-id>.md` aus dem Test-Store mitkopieren (siehe „Changelog“ unten); jede neue Version braucht dort einen Abschnitt.
+9. Direkt auf `main` committen und pushen.
+
+## Changelog: bei jeder neuen Version (Regel von Jan, 03.12.2026)
+
+Jedes Pack hat eine Datei `changelogs/<pack-id>.md` (öffentlicher Store) bzw. `DynaframPro/Jans-store/changelogs/<pack-id>.md` (Test-Store). Oben steht „What it can do“ und die aktuelle Version: das erzeugt `python3 tools/changelog.py` aus der Katalog-Beschreibung (nicht von Hand ändern, der Workflow macht es auch). Darunter unter `## Changes` steht pro Version ein Abschnitt, neueste oben:
+
+```
+### 0.1.8 (2026-12-04)
+- Was sich für Nutzer ändert, auf Englisch, ein Punkt pro Änderung.
+```
+
+- **Jede Versionserhöhung** (Test-Store und öffentlich) bekommt im selben Commit so einen Abschnitt. Keine internen Details (Commit-Hashes, Dateinamen), sondern was man auf dem Rahmen merkt. Reine Versionssprünge: `- Maintenance release (version number only, no visible change).`
+- Beim Veröffentlichen die Datei aus dem Test-Store mitkopieren. Beim ersten Veröffentlichen eines Packs in den neuesten Abschnitt `- Published in the public store on <Datum>.` schreiben.
+- Der Workflow `Pack-Releases` setzt daraus den Text jedes GitHub Release (alle Abschnitte seit dem vorigen Release, beim neuesten auch „What it can do“) und meldet fehlende Abschnitte als Warnung. Selbst prüfen: `python3 tools/changelog.py check`, Vorschau: `python3 tools/changelog.py notes <id> <version> [vorige-version]`.
+- Die README-Tabelle verlinkt bei jedem Pack „v<version> · what's new“ auf seine Datei.
 
 ## Geparkte Packs (Test-Store zeigt nur, woran gearbeitet wird)
 
