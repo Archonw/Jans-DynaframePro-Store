@@ -26,6 +26,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/pack_releases.py
       - name: README-Übersicht und Changelog-Köpfe aus catalog.json erzeugen
+        if: ${{ !cancelled() }}
         run: |
           git pull --ff-only origin main
           python3 tools/build_readme.py
@@ -39,6 +40,7 @@ jobs:
             git push
           fi
       - name: Release-Texte aus den Changelogs setzen
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/changelog.py sync-releases
