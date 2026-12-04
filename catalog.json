@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-03T07:40:40Z",
+  "generated": "2026-12-04T07:40:40Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -943,6 +943,25 @@
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/travel-guide-0.1.7/TravelGuide.zip",
       "size": 263443,
       "checksum": "858dfe15087d3142e9fb1c6506b80e513bef68594b94f0723326f4d510b0cee7"
+    },
+    {
+      "id": "music-quiz",
+      "type": "integration",
+      "title": "Music Quiz",
+      "author": "Jan",
+      "description": "A music guessing game for the whole room. The frame plays short song clips through Music Assistant or Spotify, and everyone guesses on their phone what year the song is from and who sings it (pick from four, or type it for the harder game). Scan the QR code, no app needed. While the clip plays the TV shows a pixelated cover that slowly gets sharper; then the answer with cover, year, title and everyone's points, and a final score after each game. Theme rounds: the 60s to the 2020s, kids' songs, Christmas songs, your most played songs and up to four of your own playlists; players vote for the next theme in the lobby. Release years are checked at MusicBrainz, so remasters and best-of albums do not give the wrong year. A connections card on the settings page shows whether Music Assistant, Spotify and MusicBrainz are reachable. Opens on its own from a phone with 'Allow takeover'. Phones connect on port 8175. Installs the plugin together with its scene. English, German or Spanish.",
+      "version": "0.1.6",
+      "updated": "2026-12-04T07:40:40Z",
+      "thumbnails": [
+        "plugin_packs/music-quiz/thumb.webp",
+        "plugin_packs/music-quiz/thumb-phone.webp",
+        "plugin_packs/music-quiz/thumb-lobby.webp",
+        "plugin_packs/music-quiz/thumb-reveal.webp",
+        "plugin_packs/music-quiz/thumb-final.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/music-quiz-0.1.6/MusicQuiz.zip",
+      "size": 317521,
+      "checksum": "0bcaf34de575cf296d9b4d033bcd6b850b5a050b70c74fc2f60bfc9e9b10b0ba"
     }
   ]
 }
