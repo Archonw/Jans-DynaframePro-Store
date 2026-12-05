@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-04T07:40:40Z",
+  "generated": "2026-12-05T07:40:42Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -962,6 +962,21 @@
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/music-quiz-0.1.6/MusicQuiz.zip",
       "size": 317521,
       "checksum": "0bcaf34de575cf296d9b4d033bcd6b850b5a050b70c74fc2f60bfc9e9b10b0ba"
+    },
+    {
+      "id": "photo-gala",
+      "type": "integration",
+      "title": "Photo Gala",
+      "author": "Jan",
+      "description": "The photo awards of the year with a red carpet, on New Year's Eve or whenever you like. The frame nominates three photos of the year in each category by itself: most beautiful sunset (sun position from date and GPS plus a red sky), funniest face, farthest from home, best animal photo, tastiest food and most colourful photo, optionally highest place, snow, beach, night, group photo and favourite (stars). Faces, animals and food come from keywords or the Immich smart search. Everybody votes on their phone by scanning a QR code; after a drum roll the envelope is opened and the winner gets a fanfare, confetti and a golden trophy. At the end the winners compete for the photo of the year, and until March the scene shows the winners. Starts by itself on 31 December at the time you choose, or by hand, with a short rehearsal. On the plugin page you choose categories and can swap nominees. Photos from the whole DynaFrame library, a DynaFrame playlist or an Immich server, with filters. Installs the plugin together with its scene. Landscape and portrait; English, German or Spanish.",
+      "version": "0.1.7",
+      "updated": "2026-12-05T07:40:42Z",
+      "thumbnails": [
+        "plugin_packs/photo-gala/thumb-teaser.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-gala-0.1.7/PhotoGala.zip",
+      "size": 3097308,
+      "checksum": "0303db24246ea6c714540162b387d3e93ee7dd443d84300c54b6c4851e32cd1c"
     }
   ]
 }
