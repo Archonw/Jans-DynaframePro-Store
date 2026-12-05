@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-05T07:40:42Z",
+  "generated": "2026-12-05T07:46:44Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -972,7 +972,12 @@
       "version": "0.1.7",
       "updated": "2026-12-05T07:40:42Z",
       "thumbnails": [
-        "plugin_packs/photo-gala/thumb-teaser.webp"
+        "plugin_packs/photo-gala/thumb.webp",
+        "plugin_packs/photo-gala/thumb-teaser.webp",
+        "plugin_packs/photo-gala/thumb-vote.webp",
+        "plugin_packs/photo-gala/thumb-winner.webp",
+        "plugin_packs/photo-gala/thumb-phone.webp",
+        "plugin_packs/photo-gala/thumb-portrait.webp"
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-gala-0.1.7/PhotoGala.zip",
       "size": 3097308,
