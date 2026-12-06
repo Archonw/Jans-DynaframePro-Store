@@ -30,6 +30,9 @@ Einbau (Beispiel):
     state_payload():   "ownPlaylist": OWN.text()  (ruft OWN.maintain() auf)
     /api/settings:     if "MakePlaylist" in changed: OWN.changed()
     Aktion "playlist": OWN.create_now()
+
+playlist_sync.py gehört immer daneben: OwnPlaylist startet damit den Abgleich,
+der Playlists abgeschalteter Plugins aus- und beim Wiederkommen anschaltet.
 """
 
 import json
@@ -86,6 +89,11 @@ class OwnPlaylist:
         self.note = ""
         self.at = 0.0
         self.lock = threading.Lock()
+        try:  # Playlists abgeschalteter Plugins aus, beim Wiederkommen an (playlist_sync.py)
+            import playlist_sync
+            playlist_sync.start(engine_call, log)
+        except Exception:
+            pass
 
     # -- Texte und Zustand -------------------------------------------------
 
