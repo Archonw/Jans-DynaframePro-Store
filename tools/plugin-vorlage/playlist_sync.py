@@ -14,10 +14,10 @@ Jede Minute:
   Name, Beschreibung, Reihenfolge, Dauer und Einträge kommen in die gemeinsame Datei, dann
   DELETE. Kommt das Plugin wieder, wird sie mit denselben Werten neu angelegt (neue ID;
   own_playlist.py übernimmt sie über moved()). Automationen spielen Playlists per Name ab.
-- Nur ausgeschaltet (PUT isEnabled false) statt gelöscht wird eine Playlist, wenn das Plugin
-  kein own_playlist.py mit diesem Abgleich hat (eigene Playlist-Logik würde Löschen als
-  „vom Nutzer gelöscht“ werten) oder ihre ID woanders gemerkt ist (Quick-Mix-Auswahl,
-  gespeicherte Playlist, Playlist Music). Schaltet jemand so eine Playlist von Hand wieder an,
+  Vor dem Löschen vergisst das (gestoppte) Plugin die ID in data/own_playlist.json, damit
+  es sie nicht für „vom Nutzer gelöscht“ hält (auch ältere Versionen).
+- Nur ausgeschaltet (PUT isEnabled false) statt gelöscht wird eine Playlist, wenn ihr Plugin
+  trotzdem läuft oder ihre ID in der Quick-Mix-Auswahl/als gespeicherte Playlist steht. Schaltet jemand so eine Playlist von Hand wieder an,
   solange das Plugin aus ist, bleibt sie an.
 - Playlisten mit Fotos, Ordnern oder Szenen anderer Packs bleiben unberührt,
   ebenso die gerade laufende Playlist (nächster Durchgang).
@@ -135,24 +135,45 @@ ITEM_KEEP = ("customDurationSeconds", "playbackMode", "isEnabled")
 
 
 def plugin_dirs(plugins):
-    """Pack -> Plugin-Ordner (für die Frage: kann das Plugin mit Löschen umgehen?)."""
+    """Pack -> [(Plugin-Ordner, läuft?)]."""
     dirs = {}
     for row in _rows(plugins, "plugins", "items"):
         if isinstance(row, dict):
             pack = ((row.get("installation") or {}).get("storePackId") or "").strip()
             if pack and row.get("folderPath"):
-                dirs.setdefault(pack, []).append(Path(row["folderPath"]))
+                dirs.setdefault(pack, []).append((Path(row["folderPath"]), bool(row.get("running"))))
     return dirs
 
 
 def can_delete(found, dirs):
-    """Nur löschen, wenn jedes Plugin dazu own_playlist.py MIT diesem Abgleich hat;
-    ältere oder eigene Playlist-Logik würde Löschen als „vom Nutzer gelöscht“ werten."""
+    """Nur löschen, solange keins der Plugins läuft (dann ändert niemand seine Dateien)."""
     for pack in found:
-        paths = dirs.get(pack) or []
-        if not paths or not all((d / "playlist_sync.py").exists() for d in paths):
+        rows = dirs.get(pack) or []
+        if not rows or any(running for _, running in rows):
             return False
     return True
+
+
+def release(found, dirs, playlist_id):
+    """Im own_playlist.json der (gestoppten) Plugins die ID vergessen. So hält ein Plugin
+    die Playlist beim Wiederkommen nicht für „vom Nutzer gelöscht“ (das würde
+    „Eine Playlist dafür“ auf Nein stellen), sondern übernimmt die neu angelegte über
+    den Namen oder legt sie selbst wieder an. Geht auch mit älteren Plugin-Versionen."""
+    for pack in found:
+        for folder, _ in dirs.get(pack) or []:
+            # own_playlist.py: {"id"}; ältere eigene Logik (Growing Up, Fußball Live …): state.json {"ownerPlaylistId"}
+            for name, key, flag in (("own_playlist.json", "id", "deleted"),
+                                    ("state.json", "ownerPlaylistId", "ownerPlaylistDeleted")):
+                path = folder / "data" / name
+                try:
+                    data = json.loads(path.read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                if isinstance(data, dict) and str(data.get(key)) == str(playlist_id):
+                    data.update({key: None, flag: False})
+                    tmp = path.with_name(path.name + ".sync.tmp")
+                    tmp.write_text(json.dumps(data), encoding="utf-8")
+                    tmp.replace(path)
 
 
 def snapshot(row, items):
@@ -203,7 +224,7 @@ def sync_once(engine_call, log):
                      if isinstance(r, dict) and r.get("sceneId")}
     playlists = {str(p["id"]): p for p in _rows(raw[2], "playlists")
                  if isinstance(p, dict) and p.get("id") is not None}
-    if not playlists or not known:
+    if not known:
         return
     try:
         status = engine_call("GET", "/slideshow/status") or {}
@@ -250,6 +271,7 @@ def sync_once(engine_call, log):
                 snap["isEnabled"] = True
                 note.update(deleted=True, snapshot=snap)
                 save()
+                release(note["packs"], dirs, row["id"])
                 engine_call("DELETE", f"/playlists/{row['id']}")
                 log(f"Playlist {row.get('name')} weggeräumt, solange {', '.join(note['packs'])} aus ist.")
             continue
@@ -273,6 +295,7 @@ def sync_once(engine_call, log):
                 note.update(deleted=True, snapshot=snapshot(row, items))
                 hidden[pid] = note
                 save()                                # erst merken, dann löschen
+                release(found, dirs, row["id"])
                 engine_call("DELETE", f"/playlists/{row['id']}")
                 log(f"Playlist {row.get('name')} weggeräumt, solange {', '.join(sorted(found))} aus ist.")
             else:
@@ -288,8 +311,8 @@ def sync_once(engine_call, log):
 
 
 def pinned_ids(engine_call):
-    """Playlists, die anderswo per ID gemerkt sind und deshalb nur ausgeschaltet,
-    nicht gelöscht werden: Quick-Mix-Auswahl und Playlist Music (eigene Musik je Playlist)."""
+    """Playlists in der Quick-Mix-Auswahl oder als gespeicherte Playlist gewählt: die werden
+    nur ausgeschaltet, nicht gelöscht (die Auswahl hängt an der ID)."""
     ids = set()
     try:
         sel = engine_call("GET", "/playback-selection/state") or {}
@@ -299,19 +322,7 @@ def pinned_ids(engine_call):
             ids.add(str(sel["savedPlaylistId"]))
     except Exception:
         return None                    # unbekannt: dann lieber gar nichts löschen
-    try:
-        music = json.loads((HOME / "PlaylistMusic" / "data" / "settings.json").read_text(encoding="utf-8"))
-        ids |= {k[3:] for k in _keys(music) if k.startswith("pl:")}
-    except (OSError, ValueError):
-        pass
     return ids
-
-
-def _keys(data):
-    if isinstance(data, dict):
-        for key, value in data.items():
-            yield str(key)
-            yield from _keys(value)
 
 
 def _loop(engine_call, log, stop_event, every):
