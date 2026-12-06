@@ -166,7 +166,17 @@ class WidgetLayer:
                       "Name": DESIGN_NAME, "Description": "Shared by Jan's widget plugins. Switch widgets on and off "
                                                           "on their plugin pages.",
                       "Orientation": orientation, "Elements": elements.get(orientation) or []}
-            self.call("POST", "/overlay/save", {"Config": config, "FileName": f"{DESIGN_DIR}/{orientation}.json"})
+            answer = self.call("POST", "/overlay/save", {"Config": config, "FileName": f"{DESIGN_DIR}/{orientation}.json"})
+            # The engine may answer HTTP 200 with {"success": false, ...}: that is a failed save, too.
+            if isinstance(answer, dict) and (answer.get("success") is False or answer.get("Success") is False):
+                raise RuntimeError(f"Saving the shared overlay ({orientation}) was refused: {json.dumps(answer)[:300]}")
+
+    def _verify(self, on):
+        """Read the design back: is our element really in it (or really gone)? Küche 06.12.2026: a save
+        reported success but the file kept its old elements."""
+        for orientation, elements in self._elements(DESIGN_ID).items():
+            if any(self._mine(e) for e in elements) != on:
+                raise RuntimeError(f"The shared overlay ({orientation}) did not take the change; trying again.")
 
     def _assign_shared(self):
         """A freshly saved design can take a few seconds until the engine lists it (seen on Küche)."""
@@ -262,6 +272,7 @@ class WidgetLayer:
                 base[orientation].append(self._make_room(own, base[orientation], orientation) if self.avoid_overlap else own)
             members.append(self.layer_id)
             self._save(base)
+            self._verify(True)
             self._assign_shared()
             if not self._master()[0]:
                 self._set_master(True)
