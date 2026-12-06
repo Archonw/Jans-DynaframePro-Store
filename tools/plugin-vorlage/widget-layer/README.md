@@ -18,8 +18,9 @@ Lösung: `widget_layer.py`. Alle Widgets teilen **ein** Design „DynaFrame widg
   Overlay wieder her (und schaltet Overlays wieder aus, wenn sie aus waren). War das vorherige
   ein altes Widget-Design, bleibt das gemeinsame Design mit seinen übrigen Ebenen.
 - **Prüfen** (alle 5 Min., wenn an): fehlt das eigene Element im Overlay für alles, wieder einsetzen.
-- **Platz machen:** Liegt das Widget auf einem anderen Widget, rückt es darunter (obere
-  Bildhälfte) bzw. darüber (untere Hälfte), 20 px Abstand. Passt es nicht, bleibt es, wo es ist.
+- **Position:** Das Widget sitzt genau dort, wo man es eingestellt hat, auch wenn dort ein
+  anderes (meist unsichtbares) Widget liegt (Jan, 06.12.2026). Nur mit `avoid_overlap=True`
+  rückt es unter (obere Bildhälfte) bzw. über (untere Hälfte) andere Widgets.
 - Gemeinsamer Stand in `~/.local/share/jans-widgets/layer.json` mit Dateisperre
   (`members`, `prevMode`, `prevDesign`, `prevEnabled`).
 - Ein frisch gespeichertes Design findet die Engine manchmal erst nach Sekunden: Zuweisung

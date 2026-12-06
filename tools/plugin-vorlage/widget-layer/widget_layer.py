@@ -76,7 +76,7 @@ class WidgetLayer:
     RETRY_TIMES = 30       # ... this many times (10 min); after that the plugin's 5-minute check() takes over
 
     def __init__(self, engine_call, log, layer_id, element, legacy_design_ids=(), own_state=None, shared_dir=None,
-                 on_result=None):
+                 on_result=None, avoid_overlap=False):
         self.call = engine_call
         self.log = log
         self.layer_id = layer_id
@@ -88,6 +88,9 @@ class WidgetLayer:
         self.state_file = self.dir / "layer.json"
         self.ok = None
         self.note = ""
+        # True: move below/above another widget instead of covering it. Off by default (Jan, 06.12.2026):
+        # a widget sits exactly where it was put, even if a mostly hidden widget is there too.
+        self.avoid_overlap = avoid_overlap
         self.on_result = on_result      # optional: called with (ok, note) after a retry in the background
         self._wanted = None
         self._retry = None
@@ -255,7 +258,8 @@ class WidgetLayer:
             base[orientation] = [e for e in base.get(orientation, []) if not self._mine(e)]
         if on:
             for orientation in CANVASES:
-                base[orientation].append(self._make_room(self.element(orientation), base[orientation], orientation))
+                own = self.element(orientation)
+                base[orientation].append(self._make_room(own, base[orientation], orientation) if self.avoid_overlap else own)
             members.append(self.layer_id)
             self._save(base)
             self._assign_shared()
