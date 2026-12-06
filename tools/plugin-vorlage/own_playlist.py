@@ -155,6 +155,19 @@ class OwnPlaylist:
         wanted = bool(self.wanted())
         if state.get("id"):
             if not any(str(p["id"]) == str(state["id"]) for p in rows):
+                try:  # vom Playlist-Abgleich weggeräumt (Plugin war aus) bzw. neu angelegt?
+                    import playlist_sync
+                    how, new_id = playlist_sync.moved(state["id"])
+                except Exception:
+                    how, new_id = None, None
+                if how == "hidden":
+                    self.note = ""
+                    return
+                if how == "new" and any(str(p["id"]) == str(new_id) for p in rows):
+                    state["id"] = new_id
+                    self.save(state)
+                    self.note = ""
+                    return
                 state["id"] = None
                 state["deleted"] = wanted
                 if wanted:

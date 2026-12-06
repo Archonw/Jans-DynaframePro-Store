@@ -10,10 +10,15 @@ Jede Minute:
 - GET /plugins: welche Packs (installation.storePackId) haben nur abgeschaltete Plugins.
 - GET /dynamic-scenes: Szene -> Pack (packageId; immich-slideshow gehört zum Pack immich).
 - GET /playlists (+ /items): Eine eingeschaltete Playlist, die NUR Szenen solcher Packs enthält,
-  wird ausgeschaltet (PUT isEnabled false) und in der gemeinsamen Datei gemerkt.
-- Gemerkte Playlists, deren Plugin wieder an ist, werden wieder eingeschaltet.
-  Nur die, die wir selbst ausgeschaltet haben. Schaltet jemand eine gemerkte
-  Playlist von Hand wieder an, solange das Plugin aus ist, bleibt sie an.
+  wird weggeräumt (Jans Wahl 06.12.2026, DynaFrame zeigt ausgeschaltete Playlists weiter an):
+  Name, Beschreibung, Reihenfolge, Dauer und Einträge kommen in die gemeinsame Datei, dann
+  DELETE. Kommt das Plugin wieder, wird sie mit denselben Werten neu angelegt (neue ID;
+  own_playlist.py übernimmt sie über moved()). Automationen spielen Playlists per Name ab.
+- Nur ausgeschaltet (PUT isEnabled false) statt gelöscht wird eine Playlist, wenn das Plugin
+  kein own_playlist.py mit diesem Abgleich hat (eigene Playlist-Logik würde Löschen als
+  „vom Nutzer gelöscht“ werten) oder ihre ID woanders gemerkt ist (Quick-Mix-Auswahl,
+  gespeicherte Playlist, Playlist Music). Schaltet jemand so eine Playlist von Hand wieder an,
+  solange das Plugin aus ist, bleibt sie an.
 - Playlisten mit Fotos, Ordnern oder Szenen anderer Packs bleiben unberührt,
   ebenso die gerade laufende Playlist (nächster Durchgang).
 
@@ -124,12 +129,78 @@ def playlist_packs(items, packs):
     return found
 
 
+# Felder, die beim Neuanlegen zurückkommen
+KEEP = ("orderBy", "defaultDurationSeconds", "defaultOverlayName", "mediaTypes", "isEnabled")
+ITEM_KEEP = ("customDurationSeconds", "playbackMode", "isEnabled")
+
+
+def plugin_dirs(plugins):
+    """Pack -> Plugin-Ordner (für die Frage: kann das Plugin mit Löschen umgehen?)."""
+    dirs = {}
+    for row in _rows(plugins, "plugins", "items"):
+        if isinstance(row, dict):
+            pack = ((row.get("installation") or {}).get("storePackId") or "").strip()
+            if pack and row.get("folderPath"):
+                dirs.setdefault(pack, []).append(Path(row["folderPath"]))
+    return dirs
+
+
+def can_delete(found, dirs):
+    """Nur löschen, wenn jedes Plugin dazu own_playlist.py MIT diesem Abgleich hat;
+    ältere oder eigene Playlist-Logik würde Löschen als „vom Nutzer gelöscht“ werten."""
+    for pack in found:
+        paths = dirs.get(pack) or []
+        if not paths or not all((d / "playlist_sync.py").exists() for d in paths):
+            return False
+    return True
+
+
+def snapshot(row, items):
+    snap = {key: row.get(key) for key in KEEP if row.get(key) is not None}
+    snap.update(name=row.get("name"), description=row.get("description") or "")
+    snap["items"] = [dict({k: i.get(k) for k in ITEM_KEEP if i.get(k) is not None},
+                          sceneId=i.get("sceneId"), dynamicSceneId=i.get("dynamicSceneId"))
+                     for i in _rows(items, "items") if isinstance(i, dict)]
+    return snap
+
+
+def recreate(engine_call, snap, scenes_by_key):
+    created = engine_call("POST", "/playlists", {"name": snap["name"], "description": snap.get("description", "")}) or {}
+    new_id = created.get("id") or (created.get("playlist") or {}).get("id")
+    if not new_id:
+        raise RuntimeError(f"Playlist {snap['name']} konnte nicht neu angelegt werden")
+    for item in snap.get("items") or []:
+        scene = scenes_by_key.get(str(item.get("sceneId"))) or item.get("dynamicSceneId")
+        body = {k: item[k] for k in ITEM_KEEP if k in item}
+        body["dynamicSceneId"] = scene
+        engine_call("POST", f"/playlists/{new_id}/items", body)
+    rest = {k: snap[k] for k in KEEP if k in snap}
+    if rest:
+        engine_call("PUT", f"/playlists/{new_id}", rest)
+    return new_id
+
+
+def moved(old_id):
+    """Für own_playlist.py: ("hidden", None), solange die Playlist weggeräumt ist,
+    ("new", id) nach dem Neuanlegen, sonst (None, None)."""
+    state = _load()
+    old_id = str(old_id)
+    note = (state.get("hidden") or {}).get(old_id)
+    if note and note.get("deleted"):
+        return "hidden", None
+    new_id = (state.get("recreated") or {}).get(old_id)
+    return ("new", new_id) if new_id else (None, None)
+
+
 def sync_once(engine_call, log):
     raw = [engine_call("GET", path) for path in ("/plugins", "/dynamic-scenes", "/playlists")]
     if any(not isinstance(data, (list, dict)) for data in raw):
         return          # eine Antwort fehlt: lieber nichts tun als Gemerktes verlieren
     off, known = off_packs(raw[0])
+    dirs = plugin_dirs(raw[0])
     packs = scene_packs(raw[1])
+    scenes_by_key = {str(r.get("sceneId")): r.get("id") for r in _rows(raw[1], "scenes", "dynamicScenes")
+                     if isinstance(r, dict) and r.get("sceneId")}
     playlists = {str(p["id"]): p for p in _rows(raw[2], "playlists")
                  if isinstance(p, dict) and p.get("id") is not None}
     if not playlists or not known:
@@ -141,20 +212,46 @@ def sync_once(engine_call, log):
     playing = str(status.get("activePlaylistId") or "")
     state = _load()
     hidden = state.setdefault("hidden", {})
+    recreated = state.setdefault("recreated", {})
+    names = {p.get("name") for p in playlists.values()}
+    pinned = pinned_ids(engine_call)
+    may_delete = lambda pid, found: pinned is not None and pid not in pinned and can_delete(found, dirs)
     changed = False
 
-    # 1. Gemerkte: wieder einschalten, wenn das Plugin zurück ist.
+    def save():
+        state["version"] = VERSION
+        _save(state)
+
+    # 1. Gemerkte: zurückholen, wenn das Plugin wieder an ist.
     for pid, note in list(hidden.items()):
+        still_off = bool(set(note.get("packs") or []) & off)
+        if note.get("deleted"):
+            if still_off:
+                continue
+            snap = note.get("snapshot") or {}
+            if snap.get("name") in names:          # schon wieder da (von Hand oder vom Plugin)
+                hidden.pop(pid); save(); continue
+            new_id = recreate(engine_call, snap, scenes_by_key)
+            recreated[pid] = new_id
+            hidden.pop(pid); save()
+            log(f"Playlist {snap.get('name')} neu angelegt ({new_id}), Plugin ist wieder an.")
+            continue
         row = playlists.get(pid)
         if row is None:
-            hidden.pop(pid)
-            changed = True
+            hidden.pop(pid); changed = True
             continue
-        still_off = bool(set(note.get("packs") or []) & off)
         if still_off:
             if row.get("isEnabled") and not note.get("userOn"):
                 note["userOn"] = True       # von Hand wieder angeschaltet: in Ruhe lassen
                 changed = True
+            elif not note.get("userOn") and pid != playing and may_delete(pid, note.get("packs") or []):
+                # früher nur ausgeschaltet: jetzt ganz wegräumen (war vorher an)
+                snap = snapshot(row, engine_call("GET", f"/playlists/{row['id']}/items"))
+                snap["isEnabled"] = True
+                note.update(deleted=True, snapshot=snap)
+                save()
+                engine_call("DELETE", f"/playlists/{row['id']}")
+                log(f"Playlist {row.get('name')} weggeräumt, solange {', '.join(note['packs'])} aus ist.")
             continue
         if not row.get("isEnabled") and not note.get("userOn"):
             engine_call("PUT", f"/playlists/{row['id']}", {"isEnabled": True})
@@ -162,21 +259,59 @@ def sync_once(engine_call, log):
         hidden.pop(pid)
         changed = True
 
-    # 2. Neue: ausschalten, wenn alle ihre Szenen zu abgeschalteten Plugins gehören.
+    # 2. Neue: wegräumen (oder nur ausschalten), wenn alle Szenen zu abgeschalteten Plugins gehören.
     if off:
         for pid, row in playlists.items():
             if pid in hidden or not row.get("isEnabled") or pid == playing or not scenes_only(row):
                 continue
-            found = playlist_packs(engine_call("GET", f"/playlists/{row['id']}/items"), packs)
+            items = engine_call("GET", f"/playlists/{row['id']}/items")
+            found = playlist_packs(items, packs)
             if not found or not found <= off or not found <= known:
                 continue
-            engine_call("PUT", f"/playlists/{row['id']}", {"isEnabled": False})
-            hidden[pid] = {"name": row.get("name"), "packs": sorted(found), "at": int(time.time())}
-            changed = True
-            log(f"Playlist {row.get('name')} ausgeschaltet, solange {', '.join(sorted(found))} aus ist.")
+            note = {"name": row.get("name"), "packs": sorted(found), "at": int(time.time())}
+            if may_delete(pid, found):
+                note.update(deleted=True, snapshot=snapshot(row, items))
+                hidden[pid] = note
+                save()                                # erst merken, dann löschen
+                engine_call("DELETE", f"/playlists/{row['id']}")
+                log(f"Playlist {row.get('name')} weggeräumt, solange {', '.join(sorted(found))} aus ist.")
+            else:
+                engine_call("PUT", f"/playlists/{row['id']}", {"isEnabled": False})
+                hidden[pid] = note
+                changed = True
+                log(f"Playlist {row.get('name')} ausgeschaltet, solange {', '.join(sorted(found))} aus ist.")
+    if len(recreated) > 200:
+        for key in list(recreated)[:-200]:
+            recreated.pop(key)
     if changed:
-        state["version"] = VERSION
-        _save(state)
+        save()
+
+
+def pinned_ids(engine_call):
+    """Playlists, die anderswo per ID gemerkt sind und deshalb nur ausgeschaltet,
+    nicht gelöscht werden: Quick-Mix-Auswahl und Playlist Music (eigene Musik je Playlist)."""
+    ids = set()
+    try:
+        sel = engine_call("GET", "/playback-selection/state") or {}
+        qm = sel.get("quickMixState") or {}
+        ids |= {str(i) for i in qm.get("enabledSavedPlaylistIds") or []}
+        if sel.get("savedPlaylistId") is not None:
+            ids.add(str(sel["savedPlaylistId"]))
+    except Exception:
+        return None                    # unbekannt: dann lieber gar nichts löschen
+    try:
+        music = json.loads((HOME / "PlaylistMusic" / "data" / "settings.json").read_text(encoding="utf-8"))
+        ids |= {k[3:] for k in _keys(music) if k.startswith("pl:")}
+    except (OSError, ValueError):
+        pass
+    return ids
+
+
+def _keys(data):
+    if isinstance(data, dict):
+        for key, value in data.items():
+            yield str(key)
+            yield from _keys(value)
 
 
 def _loop(engine_call, log, stop_event, every):
