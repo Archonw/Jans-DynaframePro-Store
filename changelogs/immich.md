@@ -1,7 +1,7 @@
 # Immich Slideshow
 
 <!-- about:start -->
-**Current version: 0.2.6** (2026-11-28) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Immich%20Slideshow)
+**Current version: 0.2.7** (2026-12-06) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Immich%20Slideshow)
 
 ## What it can do
 
@@ -13,6 +13,10 @@
 <!-- about:end -->
 
 ## Changes
+
+### 0.2.7 (2026-12-06)
+- Shared Immich login: set up Immich once in DynaFrame under Plugins → Profiles and leave the address here empty; Immich Slideshow then uses that login. Your own address and key still win if you enter them.
+- The Immich card shows which login is in use, and warns if DynaFrame has more than one automatic Immich profile.
 
 ### 0.2.6 (2026-11-28)
 - Year in Review: optional cards for clusterflux's Year in Review plugin (switch "Share with Year in Review", off by default).

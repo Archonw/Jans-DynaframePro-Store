@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-06T07:42:44Z",
+  "generated": "2026-12-06T14:37:41Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -325,14 +325,14 @@
       "title": "Immich Slideshow",
       "author": "Jan",
       "description": "Photos from your own Immich server in DynaFrame's slideshow, with DynaFrame's own display time and transitions: pick albums or all photos, narrow down by stars, favourites, people or a free search, random order without repeats or by date. The photos stay on the server; only the next few are kept on the frame and swapped once shown. German, English or Spanish.",
-      "version": "0.2.6",
-      "updated": "2026-11-28T16:35:05Z",
+      "version": "0.2.7",
+      "updated": "2026-12-06",
       "thumbnails": [
         "plugin_packs/immich/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/immich-0.2.6/ImmichSlideshow.zip",
-      "size": 78420,
-      "checksum": "b79e564e50382903d6cf5cea3d8bb7dda108c7dae0eafb107183e6b3559f7fea"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/immich-0.2.7/ImmichSlideshow.zip",
+      "size": 80980,
+      "checksum": "d0916012755a9958556038f65ab83fda0f402285d6758ee6d207d25841984ad5"
     },
     {
       "id": "network-overview",
@@ -430,8 +430,8 @@
       "title": "Photo Mosaic",
       "author": "Jan",
       "description": "One of your photos, rebuilt from hundreds of your own photos as small tiles, matched by colour. The tiles settle over the picture in a wave, then the camera glides slowly towards a single tile, which turns into the real photo with its date and place, and finally the mosaic fades back to the original. In the endless flow the camera dives into the tile until it fills the screen, and that photo becomes the next mosaic. Tiles and motifs come from a DynaFrame playlist, the whole DynaFrame library or an Immich server (all photos or an album), and can come from different sources. The plugin prepares the tiles once in the background and caches them, so playback stays light on the Pi. Tile size, tint, pace and captions can be set on the plugin page. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.17",
-      "updated": "2026-11-21T17:37:16Z",
+      "version": "0.1.18",
+      "updated": "2026-12-06",
       "thumbnails": [
         "plugin_packs/photo-mosaic/thumb-hero.webp",
         "plugin_packs/photo-mosaic/thumb-build.webp",
@@ -439,9 +439,9 @@
         "plugin_packs/photo-mosaic/thumb-zoom.webp",
         "plugin_packs/photo-mosaic/thumb-original.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-mosaic-0.1.17/PhotoMosaic.zip",
-      "size": 116398,
-      "checksum": "6cc6973ac18742ded714c8fb9367969fefdd3abcef3168a237810cf8cb84d56d"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-mosaic-0.1.18/PhotoMosaic.zip",
+      "size": 118956,
+      "checksum": "a6270c56052e44670bde7f46ede98ff6ca36a3f989aecefb2692d187c5543c4e"
     },
     {
       "id": "on-this-day",

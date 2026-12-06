@@ -1,7 +1,7 @@
 # Photo Mosaic
 
 <!-- about:start -->
-**Current version: 0.1.17** (2026-11-21) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Photo%20Mosaic)
+**Current version: 0.1.18** (2026-12-06) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Photo%20Mosaic)
 
 ## What it can do
 
@@ -18,6 +18,10 @@
 <!-- about:end -->
 
 ## Changes
+
+### 0.1.18 (2026-12-06)
+- Shared Immich login: if the Immich address is empty, Photo Mosaic uses the Immich profile from DynaFrame (Plugins → Profiles). Your own address and key still win if you enter them.
+- The Immich card shows which login is in use.
 
 ### 0.1.17 (2026-11-21)
 - Scene starts its plugin right away after a restart.
