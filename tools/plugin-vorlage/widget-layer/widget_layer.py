@@ -203,6 +203,8 @@ class WidgetLayer:
             self._retry.start()
 
     def _run_retry(self):
+        with self._retry_lock:
+            self._retry = None          # this timer is done; a failure below may schedule the next one
         if self._wanted is not True or self.ok is not False:
             return
         self.log(f"Overlay layer: trying again ({self._retries}/{self.RETRY_TIMES}).")
