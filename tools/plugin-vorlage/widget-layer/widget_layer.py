@@ -30,6 +30,7 @@ import fcntl
 import hashlib
 import json
 import os
+import threading
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -71,7 +72,11 @@ def _write(path, payload):
 
 
 class WidgetLayer:
-    def __init__(self, engine_call, log, layer_id, element, legacy_design_ids=(), own_state=None, shared_dir=None):
+    RETRY_SECONDS = 20     # switching on failed (e.g. design not found yet): try again this often ...
+    RETRY_TIMES = 30       # ... this many times (10 min); after that the plugin's 5-minute check() takes over
+
+    def __init__(self, engine_call, log, layer_id, element, legacy_design_ids=(), own_state=None, shared_dir=None,
+                 on_result=None):
         self.call = engine_call
         self.log = log
         self.layer_id = layer_id
@@ -83,6 +88,11 @@ class WidgetLayer:
         self.state_file = self.dir / "layer.json"
         self.ok = None
         self.note = ""
+        self.on_result = on_result      # optional: called with (ok, note) after a retry in the background
+        self._wanted = None
+        self._retry = None
+        self._retries = 0
+        self._retry_lock = threading.Lock()
 
     # ---- engine helpers ------------------------------------------------------
     @contextmanager
@@ -167,7 +177,9 @@ class WidgetLayer:
                 time.sleep(2)
 
     # ---- the three things a plugin does ----------------------------------------
-    def sync(self, on):
+    def sync(self, on, _retry=False):
+        if not _retry:
+            self._wanted, self._retries = on, 0
         try:
             with self._lock():
                 self._sync(on)
@@ -175,7 +187,33 @@ class WidgetLayer:
         except Exception as exc:  # noqa: BLE001
             self.log(f"Overlay layer: {exc}", "warning")
             self.ok, self.note = False, str(exc)
+            if on:
+                self._schedule_retry()
         return self.ok
+
+    def _schedule_retry(self):
+        """The engine sometimes does not find a freshly saved design for a while (Küche, 06.12.2026):
+        keep trying every 20 s instead of waiting for the next 5-minute check."""
+        with self._retry_lock:
+            if self._retries >= self.RETRY_TIMES or (self._retry and self._retry.is_alive()):
+                return
+            self._retries += 1
+            self._retry = threading.Timer(self.RETRY_SECONDS, self._run_retry)
+            self._retry.daemon = True
+            self._retry.start()
+
+    def _run_retry(self):
+        if self._wanted is not True or self.ok is not False:
+            return
+        self.log(f"Overlay layer: trying again ({self._retries}/{self.RETRY_TIMES}).")
+        ok = self.sync(True, _retry=True)
+        if ok:
+            self.log("Overlay layer: the widget is on the screen now.")
+        if self.on_result:
+            try:
+                self.on_result(self.ok, self.note)
+            except Exception:  # noqa: BLE001
+                pass
 
     def _sync(self, on):
         shared = _read(self.state_file, {}) or {}

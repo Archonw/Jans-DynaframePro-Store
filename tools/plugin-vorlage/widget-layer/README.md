@@ -23,7 +23,10 @@ Lösung: `widget_layer.py`. Alle Widgets teilen **ein** Design „DynaFrame widg
 - Gemeinsamer Stand in `~/.local/share/jans-widgets/layer.json` mit Dateisperre
   (`members`, `prevMode`, `prevDesign`, `prevEnabled`).
 - Ein frisch gespeichertes Design findet die Engine manchmal erst nach Sekunden: Zuweisung
-  bis zu 6× im Abstand von 2 s.
+  bis zu 6× im Abstand von 2 s. Klappt das Einschalten trotzdem nicht („Overlay design was not
+  found“, Küche 06.12.2026), versucht der Baustein es selbst alle 20 s weiter (bis zu 30×, also
+  10 Min.); danach übernimmt der 5-Minuten-Check. Optional `on_result=lambda ok, note: ...` an
+  `WidgetLayer(...)` übergeben, damit die Plugin-Seite den neuen Stand sofort zeigt.
 - Alte Plugins (noch eigenes Design) vertragen sich damit: ihr Element im gemeinsamen
   Design zählt als „auf dem Bildschirm“, ihr alter Check ist damit zufrieden.
 
