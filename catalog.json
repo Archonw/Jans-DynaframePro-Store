@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-06T07:40:15Z",
+  "generated": "2026-12-06T07:42:44Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -992,6 +992,11 @@
       "version": "0.1.9",
       "updated": "2026-12-06T07:40:15Z",
       "thumbnails": [
+        "plugin_packs/trivia-night/thumb.webp",
+        "plugin_packs/trivia-night/thumb-phone.webp",
+        "plugin_packs/trivia-night/thumb-question.webp",
+        "plugin_packs/trivia-night/thumb-reveal.webp",
+        "plugin_packs/trivia-night/thumb-result.webp",
         "plugin_packs/trivia-night/thumb-lobby.webp"
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/trivia-night-0.1.9/TriviaNight.zip",
