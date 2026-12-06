@@ -1,0 +1,288 @@
+"""One shared overlay for all of Jan's widget plugins (tools/plugin-vorlage/widget-layer).
+
+Before (until Dec 2026) every widget plugin saved its own overlay design and
+assigned it as the overlay for everything. With several widgets on, they
+replaced each other, and switching one off restored a state that removed the
+others. Now all widget plugins share ONE design, "DynaFrame widgets":
+
+- On:  take the elements of the overlay that ran before (the first widget
+       remembers it), remove only our own element, add it again with the
+       current look/position, save, assign it to everything, overlays on.
+- Off: remove only our own element. The last widget to leave restores the
+       overlay that ran before (and switches overlays off again if they were).
+- Check (every few minutes): our element is missing from the overlay for
+       everything -> put it back.
+
+Shared state (who is on, what ran before) lives in
+~/.local/share/jans-widgets/layer.json, guarded by a file lock, so plugins
+running at the same moment do not overwrite each other.
+
+Use (in plugin.py):
+    import widget_layer
+    LAYER = widget_layer.WidgetLayer(engine_call, log, layer_id=LAYER_ID, element=layer_for_values,
+                                     legacy_design_ids=[OLD_DESIGN_ID], own_state=LAYER_STATE)
+    LAYER.sync(on=True)   # or on=False
+    LAYER.check()         # every 5 min while switched on
+where layer_for_values(orientation) returns the widget element for "landscape"/"portrait".
+"""
+
+import fcntl
+import hashlib
+import json
+import os
+import time
+from contextlib import contextmanager
+from pathlib import Path
+from urllib.parse import quote
+
+DESIGN_ID = hashlib.md5(b"jans-widgets.shared-design").hexdigest()
+DESIGN_NAME = "DynaFrame widgets"
+DESIGN_DIR = f"User/dynaframe-widgets-{DESIGN_ID}"  # the engine finds a design only as <name-slug>-<id>
+CANVASES = ("landscape", "portrait")
+SHARED_DIR = Path.home() / ".local" / "share" / "jans-widgets"
+# Every widget plugin's own design from before the shared one (taken over as a base, never restored to).
+LEGACY_NAMES = ["FootballScoreWidget", "AmericanFootballScoreWidget", "BiathlonScoreWidget", "PhotoLocationWidget",
+                "HomeAssistantWidget", "NfcTagWidget", "InfoAlertsWidget"]
+LEGACY_IDS = {hashlib.md5(f"{n}.design".encode()).hexdigest() for n in LEGACY_NAMES}
+
+
+def _field(obj, name):
+    if not isinstance(obj, dict):
+        return None
+    for key in (name, name[:1].lower() + name[1:], name[:1].upper() + name[1:]):
+        if key in obj:
+            return obj[key]
+    return None
+
+
+def _read(path, default):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def _write(path, payload):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + f".{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
+
+
+class WidgetLayer:
+    def __init__(self, engine_call, log, layer_id, element, legacy_design_ids=(), own_state=None, shared_dir=None):
+        self.call = engine_call
+        self.log = log
+        self.layer_id = layer_id
+        self.element = element
+        self.own_legacy = set(legacy_design_ids)
+        self.legacy = self.own_legacy | LEGACY_IDS
+        self.own_state = Path(own_state) if own_state else None
+        self.dir = Path(shared_dir) if shared_dir else SHARED_DIR
+        self.state_file = self.dir / "layer.json"
+        self.ok = None
+        self.note = ""
+
+    # ---- engine helpers ------------------------------------------------------
+    @contextmanager
+    def _lock(self):
+        self.dir.mkdir(parents=True, exist_ok=True)
+        with open(self.dir / "lock", "a+") as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(handle, fcntl.LOCK_UN)
+
+    def _global(self):
+        data = self.call("GET", "/overlay/assignments") or []
+        if isinstance(data, dict):
+            data = data.get("assignments") or []
+        for row in data:
+            if _field(row, "scopeType") == "global":
+                return row
+        return {"mode": "none", "designId": None}
+
+    def _set_global(self, mode, design_id):
+        self.call("PUT", "/overlay/assignments", {"scopeType": "global", "scopeId": "global", "scopeLabel": "Everything",
+                                                  "orientation": None, "mode": mode, "designId": design_id,
+                                                  "recursive": False})
+
+    def _master(self):
+        data = self.call("GET", "/renderer/overlay/settings") or {}
+        return bool(_field(data, "enabled")), str(_field(data, "current_overlay") or _field(data, "currentOverlay") or "")
+
+    def _set_master(self, enabled):
+        _, current = self._master()
+        self.call("POST", "/renderer/overlay/settings", {"enabled": enabled, "currentOverlay": current})
+
+    def _files(self, design_id):
+        """{orientation: (file name, config)} of a saved design."""
+        out = {}
+        if not design_id:
+            return out
+        data = self.call("GET", "/overlay/list") or []
+        if isinstance(data, dict):
+            data = data.get("overlays") or data.get("items") or []
+        for entry in data:
+            if not isinstance(entry, dict) or _field(entry, "designId") != design_id:
+                continue
+            orientation = str(_field(entry, "orientation") or "landscape").lower()
+            name = _field(entry, "fileName")
+            if orientation not in CANVASES or not name:
+                continue
+            try:
+                config = self.call("GET", "/overlay/load/" + quote(str(name), safe="/")) or {}
+            except Exception as exc:  # noqa: BLE001
+                self.log(f"Could not read the overlay {name}: {exc}", "warning")
+                continue
+            out[orientation] = (str(name), config.get("config") or config)
+        return out
+
+    def _elements(self, design_id):
+        return {o: list(_field(c, "elements") or []) for o, (_n, c) in self._files(design_id).items()}
+
+    def _mine(self, element):
+        return str(_field(element, "id") or "") == self.layer_id
+
+    def _save(self, elements):
+        for orientation in CANVASES:
+            config = {"DesignId": DESIGN_ID,
+                      "VariantId": hashlib.md5(f"{DESIGN_ID}-{orientation}".encode()).hexdigest(),
+                      "Name": DESIGN_NAME, "Description": "Shared by Jan's widget plugins. Switch widgets on and off "
+                                                          "on their plugin pages.",
+                      "Orientation": orientation, "Elements": elements.get(orientation) or []}
+            self.call("POST", "/overlay/save", {"Config": config, "FileName": f"{DESIGN_DIR}/{orientation}.json"})
+
+    def _assign_shared(self):
+        """A freshly saved design can take a few seconds until the engine lists it (seen on Küche)."""
+        for attempt in range(6):
+            try:
+                self._set_global("overlay", DESIGN_ID)
+                return
+            except Exception:  # noqa: BLE001
+                if attempt == 5:
+                    raise
+                time.sleep(2)
+
+    # ---- the three things a plugin does ----------------------------------------
+    def sync(self, on):
+        try:
+            with self._lock():
+                self._sync(on)
+            self.ok, self.note = True, ""
+        except Exception as exc:  # noqa: BLE001
+            self.log(f"Overlay layer: {exc}", "warning")
+            self.ok, self.note = False, str(exc)
+        return self.ok
+
+    def _sync(self, on):
+        shared = _read(self.state_file, {}) or {}
+        was_member = self.layer_id in (shared.get("members") or [])
+        members = [m for m in shared.get("members") or [] if m != self.layer_id]
+        current = self._global()
+        current_id = _field(current, "designId")
+        if not on and current_id != DESIGN_ID:
+            own = _read(self.own_state, {}) if self.own_state else {}
+            if current_id in self.own_legacy and own.get("active"):
+                # Still on this plugin's own design from before the shared one: put back what ran before it.
+                self._set_global(own.get("prevMode") or "none", own.get("prevDesign"))
+                if own.get("prevEnabled") is False:
+                    self._set_master(False)
+                self.log("Widget taken off the screen, overlay settings restored.")
+            if was_member:
+                shared["members"] = members
+                _write(self.state_file, shared)
+            if self.own_state and own.get("active"):
+                _write(self.own_state, {"active": False, "shared": True})
+            return
+        if current_id == DESIGN_ID:
+            base = self._elements(DESIGN_ID)
+        else:
+            # Someone else's overlay is on (or none, or an old per-widget design): it becomes the base.
+            base = self._elements(current_id)
+            if current_id not in self.legacy or "prevMode" not in shared:
+                own = _read(self.own_state, {}) if self.own_state else {}
+                if current_id in self.own_legacy and own.get("active"):
+                    shared["prevMode"], shared["prevDesign"] = own.get("prevMode") or "none", own.get("prevDesign")
+                    shared["prevEnabled"] = own.get("prevEnabled", True) is not False
+                else:
+                    shared["prevMode"], shared["prevDesign"] = _field(current, "mode") or "none", current_id
+                    shared["prevEnabled"] = self._master()[0]
+                members = []  # whoever was on before is no longer on the screen
+        for orientation in CANVASES:
+            base[orientation] = [e for e in base.get(orientation, []) if not self._mine(e)]
+        if on:
+            for orientation in CANVASES:
+                base[orientation].append(self._make_room(self.element(orientation), base[orientation], orientation))
+            members.append(self.layer_id)
+            self._save(base)
+            self._assign_shared()
+            if not self._master()[0]:
+                self._set_master(True)
+            self.log(f"Widget {self.layer_id} is in the shared overlay ({len(members)} widget(s) on).")
+        else:
+            self._save(base)
+            # Widgets of plugins that do not use this block yet stay as they are, so they count too.
+            ours = [e for els in base.values() for e in els
+                    if str(_field(e, "$type") or "") == "widget" and str(_field(e, "pluginName") or "") in LEGACY_NAMES]
+            if not members and not ours and _field(self._global(), "designId") == DESIGN_ID:
+                if shared.get("prevDesign") in self.legacy:
+                    # What ran before was an old per-widget overlay: keep its other layers (now without widgets).
+                    self.log("Last widget off: the shared overlay keeps the other layers.")
+                else:
+                    self._set_global(shared.get("prevMode") or "none", shared.get("prevDesign"))
+                    self.log("Last widget off: the overlay that ran before is back.")
+                if shared.get("prevEnabled") is False:
+                    self._set_master(False)
+                for key in ("prevMode", "prevDesign", "prevEnabled"):
+                    shared.pop(key, None)
+            else:
+                self.log(f"Widget {self.layer_id} taken out of the shared overlay.")
+        shared["members"] = members
+        _write(self.state_file, shared)
+        if self.own_state:
+            _write(self.own_state, {"active": False, "shared": True})
+
+    def _make_room(self, element, others, orientation):
+        """Widgets at the same place would lie on top of each other: stack ours below (top half of the
+        screen) or above (bottom half) the widgets it would cover."""
+        canvas_h = 1080 if orientation == "landscape" else 1920
+        gap = 20
+        el = dict(element)
+        boxes = []
+        for other in others:
+            if str(_field(other, "$type") or "") != "widget":
+                continue
+            try:
+                boxes.append(tuple(float(_field(other, k) or 0) for k in ("X", "Y", "Width", "Height")))
+            except (TypeError, ValueError):
+                continue
+        x, y, w, h = (float(el[k]) for k in ("X", "Y", "Width", "Height"))
+        downwards = y + h / 2 < canvas_h / 2
+        for _ in range(len(boxes) + 1):
+            hit = [b for b in boxes if x < b[0] + b[2] and b[0] < x + w and y < b[1] + b[3] and b[1] < y + h]
+            if not hit:
+                break
+            y = max(b[1] + b[3] for b in hit) + gap if downwards else min(b[1] for b in hit) - h - gap
+        if y < 0 or y + h > canvas_h:
+            return element  # no room: keep the chosen place
+        if y != el["Y"]:
+            self.log(f"Moved widget {self.layer_id} ({orientation}) to y={int(y)} so it does not cover another widget.")
+            el["Y"] = int(y)
+            if "YPercent" in el:
+                el["YPercent"] = round(y / canvas_h * 100, 3)
+        return el
+
+    def check(self):
+        """Switched on: put the widget back if the overlay for everything lost it."""
+        try:
+            current = _field(self._global(), "designId")
+            if current == DESIGN_ID and any(self._mine(e) for els in self._elements(DESIGN_ID).values() for e in els):
+                return False
+        except Exception:  # noqa: BLE001
+            return False
+        self.log("The overlay for everything no longer shows the widget: putting it back.")
+        self.sync(True)
+        return True

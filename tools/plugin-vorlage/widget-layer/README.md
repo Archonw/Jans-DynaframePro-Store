@@ -1,0 +1,62 @@
+# Ein gemeinsames Overlay für alle Widget-Plugins
+
+Problem (06.12.2026, Küche): Jedes Widget-Plugin (Football/American Football/Biathlon
+Score, Photo Location, Home Assistant, Info Alerts, NFC Tag) speicherte sein **eigenes**
+Overlay-Design und setzte es als „Overlay für alles“. Mit mehreren Widgets haben sie sich
+gegenseitig ersetzt, beim Ausschalten den alten Stand zurückgestellt und damit die anderen
+mitgenommen; die Designs zeigten im Kreis aufeinander. Dazu lagen Widgets an derselben
+Stelle übereinander.
+
+Lösung: `widget_layer.py`. Alle Widgets teilen **ein** Design „DynaFrame widgets“
+(feste ID, Ordner `User/dynaframe-widgets-<id>`; DynaFrame findet ein Design nur unter
+`<Name-als-slug>-<id>`).
+
+- **An:** Elemente des Overlays, das vorher lief, übernehmen (das erste Widget merkt sich,
+  was vorher lief), nur das **eigene** Element (Id = `LAYER_ID`) entfernen und neu einsetzen,
+  speichern, für alles zuweisen, Overlays einschalten.
+- **Aus:** nur das eigene Element entfernen. Erst das **letzte** Widget stellt das vorherige
+  Overlay wieder her (und schaltet Overlays wieder aus, wenn sie aus waren). War das vorherige
+  ein altes Widget-Design, bleibt das gemeinsame Design mit seinen übrigen Ebenen.
+- **Prüfen** (alle 5 Min., wenn an): fehlt das eigene Element im Overlay für alles, wieder einsetzen.
+- **Platz machen:** Liegt das Widget auf einem anderen Widget, rückt es darunter (obere
+  Bildhälfte) bzw. darüber (untere Hälfte), 20 px Abstand. Passt es nicht, bleibt es, wo es ist.
+- Gemeinsamer Stand in `~/.local/share/jans-widgets/layer.json` mit Dateisperre
+  (`members`, `prevMode`, `prevDesign`, `prevEnabled`).
+- Ein frisch gespeichertes Design findet die Engine manchmal erst nach Sekunden: Zuweisung
+  bis zu 6× im Abstand von 2 s.
+- Alte Plugins (noch eigenes Design) vertragen sich damit: ihr Element im gemeinsamen
+  Design zählt als „auf dem Bildschirm“, ihr alter Check ist damit zufrieden.
+
+## Einbau
+
+    python3 tools/plugin-vorlage/widget-layer/apply.py <pack-ordner>
+
+In `plugin.py` (Beispiel: NFC Tag Widget 0.1.2):
+
+```python
+import widget_layer
+
+OLD_DESIGN_ID = hashlib.md5(b"<PluginName>.design").hexdigest()  # eigenes Design von früher
+LAYER = widget_layer.WidgetLayer(engine_call, lambda text, level="info": log(text, level), layer_id=LAYER_ID,
+                                 element=lambda orientation: layer_for(settings(), orientation),
+                                 legacy_design_ids=[OLD_DESIGN_ID], own_state=DATA_DIR / "layer.json")
+
+def sync_layer():
+    with _layer["busy"]:
+        on = settings()["ShowOnScreen"]
+        ok = LAYER.sync(on)
+        _layer.update(ok=ok if on or LAYER.note else None, note=LAYER.note)
+
+def check_layer():
+    if _layer["busy"].locked() or not settings()["ShowOnScreen"]:
+        return
+    with _layer["busy"]:
+        LAYER.check()
+        _layer.update(ok=LAYER.ok, note=LAYER.note)
+```
+
+`layer_for(values, orientation)` liefert das Widget-Element (`"$type": "widget"`, `Id`,
+`PluginName`, `WidgetId`, `SourceServiceId`, `SourceItemId`, `X/Y/Width/Height`, …) wie bisher.
+Die alten Funktionen `save_design`, `borrowed_elements`, `strip_from_design`, `set_global`
+usw. fallen weg. Neue Widget-Plugins: Namen in `LEGACY_NAMES` ergänzen (damit ihre Elemente
+als Widgets zählen) und dieses Verzeichnis neu verteilen.
