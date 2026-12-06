@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-05T07:46:44Z",
+  "generated": "2026-12-06T07:40:15Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -982,6 +982,21 @@
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-gala-0.1.7/PhotoGala.zip",
       "size": 3097308,
       "checksum": "0303db24246ea6c714540162b387d3e93ee7dd443d84300c54b6c4851e32cd1c"
+    },
+    {
+      "id": "trivia-night",
+      "type": "integration",
+      "title": "Trivia Night",
+      "author": "Jan",
+      "description": "A general-knowledge quiz show for the whole family on the TV, answered on the phone. Everyone scans the QR code (no app needed), picks a name and plays along; from the phone you choose categories (geography, history, science, nature, music, film & TV, sport, art & literature, everyday life, plus the themes Star Trek and Star Wars), the level (kids, family, easy, medium, hard, mixed or rising) and the number of questions, then start the round. The TV shows each question with a countdown ring and four coloured answers, then reveals the right one with how everyone voted, points for speed and streaks, and a running scoreboard; at the end a podium with confetti. About 1,700 questions in German, English and Spanish are built in: hand-written ones, 400 each on Star Trek and Star Wars, capitals and continents, and about 460 selected from the Open Trivia DB and translated (CC BY-SA 4.0); more English questions can come live from the Open Trivia DB, and you can add your own questions on the settings page or import them as CSV. A hall of fame keeps wins, best scores and hit rates. Between games the lobby shows a teaser question to try. Opens on its own with 'Allow takeover'. Phones connect on port 8170. Installs the plugin together with its scene. English, German or Spanish.",
+      "version": "0.1.9",
+      "updated": "2026-12-06T07:40:15Z",
+      "thumbnails": [
+        "plugin_packs/trivia-night/thumb-lobby.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/trivia-night-0.1.9/TriviaNight.zip",
+      "size": 425175,
+      "checksum": "cbe7dd1ba7c31d0573feaec3b82d47abdf83c5367cbe32c5f45476de82d5ed5d"
     }
   ]
 }
