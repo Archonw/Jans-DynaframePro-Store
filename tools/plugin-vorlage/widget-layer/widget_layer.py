@@ -74,6 +74,7 @@ def _write(path, payload):
 class WidgetLayer:
     RETRY_SECONDS = 20     # switching on failed (e.g. design not found yet): try again this often ...
     RETRY_TIMES = 30       # ... this many times (10 min); after that the plugin's 5-minute check() takes over
+    # DynaFrame refuses a 4th widget in one overlay ("at most three video layers", Engine 2026.12.05).
 
     def __init__(self, engine_call, log, layer_id, element, legacy_design_ids=(), own_state=None, shared_dir=None,
                  on_result=None, avoid_overlap=False):
@@ -91,6 +92,7 @@ class WidgetLayer:
         # True: move below/above another widget instead of covering it. Off by default (Jan, 06.12.2026):
         # a widget sits exactly where it was put, even if a mostly hidden widget is there too.
         self.avoid_overlap = avoid_overlap
+        self.language = None            # optional: callable returning "de"/"en"/"es" for page notes
         self.on_result = on_result      # optional: called with (ok, note) after a retry in the background
         self._wanted = None
         self._retry = None
@@ -199,10 +201,40 @@ class WidgetLayer:
             self.ok, self.note = True, ""
         except Exception as exc:  # noqa: BLE001
             self.log(f"Overlay layer: {exc}", "warning")
-            self.ok, self.note = False, str(exc)
+            self.ok, self.note = False, self._explain(exc)
             if on:
                 self._schedule_retry()
         return self.ok
+
+    NAMES = {"football-score-widget": "Football", "american-football-score-widget": "American Football",
+             "biathlon-score-widget": "Biathlon", "photo-location-widget": "Photo Location",
+             "home-assistant-widget": "Home Assistant", "nfc-tag-widget": "NFC Tag",
+             "info-alerts-widget": "Info Alerts"}
+    TOO_MANY = {
+        "de": "DynaFrame zeigt höchstens 3 Widgets gleichzeitig, und 3 sind schon an{names}. Schalte eins davon aus, "
+              "dann erscheint dieses Widget von selbst.",
+        "en": "DynaFrame shows at most 3 widgets at the same time and 3 are already on{names}. Switch one of them off; "
+              "this widget then appears by itself.",
+        "es": "DynaFrame muestra como máximo 3 widgets a la vez y ya hay 3 activos{names}. Desactiva uno; "
+              "este widget aparecerá solo.",
+    }
+
+    def _explain(self, exc):
+        """Küche 06.12.2026: DynaFrame takes at most three widgets in one overlay and refuses a fourth with
+        "An overlay variant can contain at most three video layers". Say that plainly on the plugin page;
+        the retries keep going, so the widget appears by itself once another widget is switched off.
+        Set plugin.LAYER.language = lambda: settings()["Language"] for the page language."""
+        text = str(exc)
+        if "at most three" not in text.lower():
+            return text
+        lang = "en"
+        try:
+            lang = str(self.language() if callable(self.language) else self.language or "en")[:2].lower()
+        except Exception:  # noqa: BLE001
+            pass
+        shared = _read(self.state_file, {}) or {}
+        others = [self.NAMES.get(m, m) for m in shared.get("members") or [] if m != self.layer_id]
+        return self.TOO_MANY.get(lang, self.TOO_MANY["en"]).format(names=f" ({', '.join(others)})" if others else "")
 
     def _schedule_retry(self):
         """The engine sometimes does not find a freshly saved design for a while (Küche, 06.12.2026):

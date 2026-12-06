@@ -64,3 +64,6 @@ def check_layer():
 Die alten Funktionen `save_design`, `borrowed_elements`, `strip_from_design`, `set_global`
 usw. fallen weg. Neue Widget-Plugins: Namen in `LEGACY_NAMES` ergänzen (damit ihre Elemente
 als Widgets zählen) und dieses Verzeichnis neu verteilen.
+
+## Too many widgets (06.12.2026)
+DynaFrame takes at most 3 widgets in one overlay (Engine 2026.12.05: "An overlay variant can contain at most three video layers"). The block then shows a plain note in the page language (set `LAYER.language = lambda: settings()["Language"]` in plugin.py) naming the widgets that are on, and keeps retrying, so the widget appears by itself once another one is switched off.
