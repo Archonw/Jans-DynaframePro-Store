@@ -43,7 +43,7 @@ CANVASES = ("landscape", "portrait")
 SHARED_DIR = Path.home() / ".local" / "share" / "jans-widgets"
 # Every widget plugin's own design from before the shared one (taken over as a base, never restored to).
 LEGACY_NAMES = ["FootballScoreWidget", "AmericanFootballScoreWidget", "BiathlonScoreWidget", "PhotoLocationWidget",
-                "HomeAssistantWidget", "NfcTagWidget", "InfoAlertsWidget"]
+                "HomeAssistantWidget", "NfcTagWidget", "InfoAlertsWidget", "SystemLoadWidget"]
 LEGACY_IDS = {hashlib.md5(f"{n}.design".encode()).hexdigest() for n in LEGACY_NAMES}
 
 
