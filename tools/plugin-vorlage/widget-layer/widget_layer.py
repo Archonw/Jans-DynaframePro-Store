@@ -23,6 +23,8 @@ Use (in plugin.py):
                                      legacy_design_ids=[OLD_DESIGN_ID], own_state=LAYER_STATE)
     LAYER.sync(on=True)   # or on=False
     LAYER.check()         # every 5 min while switched on
+    LAYER.show_for(20)    # test button while switched off: on for 20 s, then off again
+    LAYER.end_leftover_test()  # at start while switched off (plugin was stopped during a test)
 where layer_for_values(orientation) returns the widget element for "landscape"/"portrait".
 """
 
@@ -98,6 +100,9 @@ class WidgetLayer:
         self._retry = None
         self._retries = 0
         self._retry_lock = threading.Lock()
+        self._test_lock = threading.Lock()
+        self._test_gen = 0
+        self._test_timer = None
 
     # ---- engine helpers ------------------------------------------------------
     @contextmanager
@@ -195,6 +200,7 @@ class WidgetLayer:
     def sync(self, on, _retry=False):
         if not _retry:
             self._wanted, self._retries = on, 0
+            self._cancel_test()  # switched on or off for real: a running test does not take it off later
         try:
             with self._lock():
                 self._sync(on)
@@ -209,7 +215,7 @@ class WidgetLayer:
     NAMES = {"football-score-widget": "Football", "american-football-score-widget": "American Football",
              "biathlon-score-widget": "Biathlon", "photo-location-widget": "Photo Location",
              "home-assistant-widget": "Home Assistant", "nfc-tag-widget": "NFC Tag",
-             "info-alerts-widget": "Info Alerts"}
+             "info-alerts-widget": "Info Alerts", "system-load-widget": "System Load"}
     TOO_MANY = {
         "de": "DynaFrame zeigt höchstens 3 Widgets gleichzeitig, und 3 sind schon an{names}. Schalte eins davon aus, "
               "dann erscheint dieses Widget von selbst.",
@@ -219,7 +225,30 @@ class WidgetLayer:
               "este widget aparecerá solo.",
     }
 
-    def _explain(self, exc):
+    TOO_MANY_TEST = {
+        "de": "DynaFrame zeigt höchstens 3 Widgets gleichzeitig, und 3 sind schon an{names}. Zum Testen eins davon "
+              "ausschalten.",
+        "en": "DynaFrame shows at most 3 widgets at the same time and 3 are already on{names}. Switch one of them off "
+              "to try this one.",
+        "es": "DynaFrame muestra como máximo 3 widgets a la vez y ya hay 3 activos{names}. Desactiva uno para probar "
+              "este.",
+    }
+    TEST_SHOWN = {
+        "de": "Zum Testen {s} s auf dem Rahmen, danach verschwindet es wieder. Damit es bleibt, das Widget oben "
+              "auf dem Bildschirm einschalten.",
+        "en": "On the frame for {s} s as a test, then it goes away again. To keep it, switch the widget on the "
+              "screen further up.",
+        "es": "En el marco {s} s como prueba; después desaparece. Para que se quede, activa el widget en la "
+              "pantalla más arriba.",
+    }
+
+    def _lang(self):
+        try:
+            return str(self.language() if callable(self.language) else self.language or "en")[:2].lower()
+        except Exception:  # noqa: BLE001
+            return "en"
+
+    def _explain(self, exc, test=False):
         """Küche 06.12.2026: DynaFrame takes at most three widgets in one overlay and refuses a fourth with
         "An overlay variant can contain at most three video layers". Say that plainly on the plugin page;
         the retries keep going, so the widget appears by itself once another widget is switched off.
@@ -227,14 +256,11 @@ class WidgetLayer:
         text = str(exc)
         if "at most three" not in text.lower():
             return text
-        lang = "en"
-        try:
-            lang = str(self.language() if callable(self.language) else self.language or "en")[:2].lower()
-        except Exception:  # noqa: BLE001
-            pass
+        lang = self._lang()
         shared = _read(self.state_file, {}) or {}
         others = [self.NAMES.get(m, m) for m in shared.get("members") or [] if m != self.layer_id]
-        return self.TOO_MANY.get(lang, self.TOO_MANY["en"]).format(names=f" ({', '.join(others)})" if others else "")
+        texts = self.TOO_MANY_TEST if test else self.TOO_MANY
+        return texts.get(lang, texts["en"]).format(names=f" ({', '.join(others)})" if others else "")
 
     def _schedule_retry(self):
         """The engine sometimes does not find a freshly saved design for a while (Küche, 06.12.2026):
@@ -262,8 +288,85 @@ class WidgetLayer:
             except Exception:  # noqa: BLE001
                 pass
 
-    def _sync(self, on):
+    # ---- test button while the widget is switched off (Jan, 07.12.2026) ------------
+    def show_for(self, seconds):
+        """The plugin's "Show now"/try button while the widget is NOT switched on: put it into the shared
+        overlay for `seconds`, then take it out again (the last widget out restores what ran before).
+        Blocks until the widget is on the screen (a few seconds). Returns (ok, note in page language).
+        Switched on for real meanwhile (sync(True)): stays. Pressed again: the time starts again.
+        Does not touch ok/note (the page's "on the screen" line) and starts no background retries."""
+        seconds = max(3, int(seconds or 20))
+        if self._wanted is True:
+            return True, ""
+        with self._test_lock:
+            self._test_gen += 1
+            gen = self._test_gen
+            if self._test_timer:
+                self._test_timer.cancel()
+                self._test_timer = None
+        ok, note = True, ""
+        try:
+            with self._lock():
+                self._sync(True, test=True)
+            self.log(f"Widget {self.layer_id} on the screen for {seconds} s as a test (switched off otherwise).")
+        except Exception as exc:  # noqa: BLE001
+            self.log(f"Overlay layer (test): {exc}", "warning")
+            ok, note = False, self._explain(exc, test=True)
+        with self._test_lock:
+            if gen == self._test_gen:
+                # Also after a failure: a half-done change (element saved, assigning failed) is taken out again.
+                self._test_timer = threading.Timer(seconds + 1 if ok else 1, self._end_test, args=(gen,))
+                self._test_timer.daemon = True
+                self._test_timer.start()
+        if ok:
+            note = self.TEST_SHOWN.get(self._lang(), self.TEST_SHOWN["en"]).format(s=seconds)
+        return ok, note
+
+    def _cancel_test(self):
+        with self._test_lock:
+            self._test_gen += 1
+            if self._test_timer:
+                self._test_timer.cancel()
+                self._test_timer = None
+
+    def _end_test(self, gen):
+        with self._test_lock:
+            if gen != self._test_gen:
+                return
+            self._test_timer = None
+        if self._wanted is True:
+            return
+        try:
+            with self._lock():
+                if gen != self._test_gen or self._wanted is True:
+                    return
+                self._sync(False)
+            self.log(f"Test over: widget {self.layer_id} taken off the screen again.")
+        except Exception as exc:  # noqa: BLE001
+            self.log(f"Overlay layer (end of test): {exc}", "warning")
+
+    def end_leftover_test(self):
+        """At plugin start while switched off: the plugin was stopped during a test, so the widget may still be
+        in the shared overlay. Only reads a local file unless that is the case."""
         shared = _read(self.state_file, {}) or {}
+        if self.layer_id not in (shared.get("testing") or []) or self._wanted is True:
+            return False
+        try:
+            with self._lock():
+                self._sync(False)
+            self.log(f"Widget {self.layer_id} was left on the screen by a test: taken off again.")
+            return True
+        except Exception as exc:  # noqa: BLE001
+            self.log(f"Overlay layer (leftover test): {exc}", "warning")
+            return False
+
+    def _sync(self, on, test=False):
+        shared = _read(self.state_file, {}) or {}
+        was_testing = self.layer_id in (shared.get("testing") or [])
+        testing = [m for m in shared.get("testing") or [] if m != self.layer_id]
+        if on and test:
+            testing.append(self.layer_id)
+        shared["testing"] = testing
         was_member = self.layer_id in (shared.get("members") or [])
         members = [m for m in shared.get("members") or [] if m != self.layer_id]
         current = self._global()
@@ -276,7 +379,7 @@ class WidgetLayer:
                 if own.get("prevEnabled") is False:
                     self._set_master(False)
                 self.log("Widget taken off the screen, overlay settings restored.")
-            if was_member:
+            if was_member or was_testing:
                 shared["members"] = members
                 _write(self.state_file, shared)
             if self.own_state and own.get("active"):

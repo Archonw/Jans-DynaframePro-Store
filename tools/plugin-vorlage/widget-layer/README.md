@@ -67,3 +67,20 @@ als Widgets zählen) und dieses Verzeichnis neu verteilen.
 
 ## Too many widgets (06.12.2026)
 DynaFrame takes at most 3 widgets in one overlay (Engine 2026.12.05: "An overlay variant can contain at most three video layers"). The block then shows a plain note in the page language (set `LAYER.language = lambda: settings()["Language"]` in plugin.py) naming the widgets that are on, and keeps retrying, so the widget appears by itself once another one is switched off.
+
+## Test button while switched off (07.12.2026, Jan)
+"Show now" (and try/test buttons) must work without switching the widget on first. `LAYER.show_for(seconds)` puts the widget into the shared overlay for that time and takes it out again afterwards (the last widget out restores what ran before). It blocks until the widget is on the screen and returns `(ok, note)`; `note` is in the page language (set `LAYER.language`) and says it is only a test, or names the 3 widgets that are on when DynaFrame's limit is reached. No background retries for a test. Switching on for real during a test keeps the widget (`sync(True)` cancels the test's end). Shared state lists running tests in `testing`; at plugin start while switched off call `LAYER.end_leftover_test()` in a thread (only reads a local file unless the plugin was stopped during a test).
+
+In plugin.py:
+
+```python
+def test_on_screen(seconds):
+    if settings()["ShowOnScreen"]:
+        return True, ""
+    ok, note = LAYER.show_for(seconds)
+    _pub["last"] = None  # publish the state again for the freshly added widget
+    _wake.set()
+    return ok, note
+```
+
+`show_now()` calls it before setting `forceUntil` again and returns `{"success": ok, "note": note}`; the page shows `answer.note` in the status line.
