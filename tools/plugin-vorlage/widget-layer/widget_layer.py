@@ -79,6 +79,7 @@ class WidgetLayer:
     FULL_RETRY_SECONDS = 300   # DynaFrame's 3-widget limit: only look again every 5 minutes (Küche 07.12.2026:
                                # retrying every 20 s just filled the log; a slot only frees when someone acts)
     # DynaFrame refuses a 4th widget in one overlay ("at most three video layers", Engine 2026.12.05).
+    MAX_WIDGETS = 3          # when full, widgets of disabled plugins are taken out (_drop_disabled)
 
     def __init__(self, engine_call, log, layer_id, element, legacy_design_ids=(), own_state=None, shared_dir=None,
                  on_result=None, avoid_overlap=False):
@@ -416,6 +417,11 @@ class WidgetLayer:
         for orientation in CANVASES:
             base[orientation] = [e for e in base.get(orientation, []) if not self._mine(e)]
         if on:
+            gone = self._drop_disabled(base)
+            if gone:
+                members = [m for m in members if m not in gone]
+                testing = [m for m in testing if m not in gone]
+                shared["testing"] = testing
             for orientation in CANVASES:
                 own = self.element(orientation)
                 base[orientation].append(self._make_room(own, base[orientation], orientation) if self.avoid_overlap else own)
@@ -448,6 +454,48 @@ class WidgetLayer:
         _write(self.state_file, shared)
         if self.own_state:
             _write(self.own_state, {"active": False, "shared": True})
+
+    def _drop_disabled(self, base):
+        """Jan, 07.12.2026: a widget plugin that is disabled in DynaFrame is killed at once and cannot take its
+        element out of the shared overlay, so it kept one of the 3 places. When the overlay is full, take out the
+        widgets of our plugins that are disabled; a waiting widget then gets the free place. The
+        disabled plugin puts its widget back itself when it is enabled again (if there is room)."""
+        def ours(e):
+            return str(_field(e, "$type") or "") == "widget" and not self._mine(e) and (
+                str(_field(e, "pluginName") or "") in LEGACY_NAMES or str(_field(e, "id") or "") in self.NAMES)
+        if max(sum(1 for e in els if str(_field(e, "$type") or "") == "widget" and not self._mine(e))
+               for els in list(base.values()) + [[]]) < self.MAX_WIDGETS:
+            return set()
+        try:
+            data = self.call("GET", "/plugins")
+        except Exception as exc:  # noqa: BLE001
+            self.log(f"Could not read the plugin list: {exc}", "warning")
+            return set()
+        rows = data if isinstance(data, list) else next(
+            (data[k] for k in ("plugins", "items") if isinstance(data, dict) and isinstance(data.get(k), list)), [])
+        rows = [r for r in rows if isinstance(r, dict)]
+        if not rows:
+            return set()
+        on, off = set(), set()
+        for row in rows:
+            keys = {str(row.get(k) or "") for k in ("name", "id", "folderName")} | {
+                str((row.get("installation") or {}).get("storePackId") or "")}
+            keys.discard("")
+            (off if row.get("enabled") is False else on).update(keys)
+        gone = set()
+        for orientation in CANVASES:
+            keep = []
+            for e in base.get(orientation, []):
+                keys = {str(_field(e, "pluginName") or ""), str(_field(e, "id") or "")} - {""}
+                if ours(e) and keys & off and not keys & on:
+                    gone.add(str(_field(e, "id") or ""))
+                    continue
+                keep.append(e)
+            base[orientation] = keep
+        if gone:
+            names = ", ".join(sorted(self.NAMES.get(g, g) for g in gone))
+            self.log(f"Overlay full: took out the widget(s) of disabled plugin(s) ({names}) to make room.")
+        return gone
 
     def _make_room(self, element, others, orientation):
         """Widgets at the same place would lie on top of each other: stack ours below (top half of the

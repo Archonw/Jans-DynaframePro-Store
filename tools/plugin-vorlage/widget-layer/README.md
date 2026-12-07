@@ -84,3 +84,6 @@ def test_on_screen(seconds):
 ```
 
 `show_now()` calls it before setting `forceUntil` again and returns `{"success": ok, "note": note}`; the page shows `answer.note` in the status line.
+
+## Disabled widget plugins free their place (07.12.2026, Jan)
+Disabling a plugin in DynaFrame kills it at once, so its widget element stayed in the shared overlay and kept one of the 3 places. When a widget wants on and the overlay already holds 3 widgets, `_drop_disabled()` reads GET /plugins once and takes out the elements of our widget plugins whose row has `enabled: false` (matched by plugin name or store pack id); the waiting widget then takes the place on its next try (every 5 min while full). The disabled plugin puts its widget back itself when enabled again, if there is room. /plugins is only read when the overlay is full.
