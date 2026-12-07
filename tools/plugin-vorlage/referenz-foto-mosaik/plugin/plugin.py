@@ -33,6 +33,13 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:  # Ressourcen-Check 07.12.2026: große Bildpuffer nach Gebrauch ans System zurückgeben
+    import ctypes as _ctypes
+    _libc = _ctypes.CDLL("libc.so.6")
+    _libc.mallopt(-8, 2)          # M_ARENA_MAX: höchstens 2 Speicherbereiche für alle Threads
+    _libc.mallopt(-3, 1 << 20)    # M_MMAP_THRESHOLD: Puffer ab 1 MB direkt vom System, beim Freigeben zurück
+except Exception:  # noqa: BLE001 - kein glibc (z. B. Test auf einem anderen System)
+    pass
 from dynaframe_plugin_base import create_plugin  # noqa: E402
 
 import mosaic  # noqa: E402
