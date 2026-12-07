@@ -76,6 +76,8 @@ def _write(path, payload):
 class WidgetLayer:
     RETRY_SECONDS = 20     # switching on failed (e.g. design not found yet): try again this often ...
     RETRY_TIMES = 30       # ... this many times (10 min); after that the plugin's 5-minute check() takes over
+    FULL_RETRY_SECONDS = 300   # DynaFrame's 3-widget limit: only look again every 5 minutes (Küche 07.12.2026:
+                               # retrying every 20 s just filled the log; a slot only frees when someone acts)
     # DynaFrame refuses a 4th widget in one overlay ("at most three video layers", Engine 2026.12.05).
 
     def __init__(self, engine_call, log, layer_id, element, legacy_design_ids=(), own_state=None, shared_dir=None,
@@ -99,6 +101,8 @@ class WidgetLayer:
         self._wanted = None
         self._retry = None
         self._retries = 0
+        self._full = False              # last failure was DynaFrame's 3-widget limit
+        self._last_error = ""           # logged once until it changes
         self._retry_lock = threading.Lock()
         self._test_lock = threading.Lock()
         self._test_gen = 0
@@ -205,8 +209,14 @@ class WidgetLayer:
             with self._lock():
                 self._sync(on)
             self.ok, self.note = True, ""
+            self._full, self._last_error = False, ""
         except Exception as exc:  # noqa: BLE001
-            self.log(f"Overlay layer: {exc}", "warning")
+            text = str(exc)
+            self._full = "at most three" in text.lower()
+            if text != self._last_error:      # the same error again is not logged again
+                self.log(f"Overlay layer: {text}" + (" (looking again every 5 minutes)" if self._full else ""),
+                         "warning")
+                self._last_error = text
             self.ok, self.note = False, self._explain(exc)
             if on:
                 self._schedule_retry()
@@ -269,7 +279,10 @@ class WidgetLayer:
             if self._retries >= self.RETRY_TIMES or (self._retry and self._retry.is_alive()):
                 return
             self._retries += 1
-            self._retry = threading.Timer(self.RETRY_SECONDS, self._run_retry)
+            if self._full:
+                self._retries = 0           # the limit can last for hours: no count, just slow
+            delay = self.FULL_RETRY_SECONDS if self._full else self.RETRY_SECONDS
+            self._retry = threading.Timer(delay, self._run_retry)
             self._retry.daemon = True
             self._retry.start()
 
@@ -278,7 +291,8 @@ class WidgetLayer:
             self._retry = None          # this timer is done; a failure below may schedule the next one
         if self._wanted is not True or self.ok is not False:
             return
-        self.log(f"Overlay layer: trying again ({self._retries}/{self.RETRY_TIMES}).")
+        if not self._full:
+            self.log(f"Overlay layer: trying again ({self._retries}/{self.RETRY_TIMES}).")
         ok = self.sync(True, _retry=True)
         if ok:
             self.log("Overlay layer: the widget is on the screen now.")
@@ -467,12 +481,15 @@ class WidgetLayer:
 
     def check(self):
         """Switched on: put the widget back if the overlay for everything lost it."""
+        if self._retry is not None and self._retry.is_alive():
+            return False                    # a retry is already waiting (e.g. the 3-widget limit)
         try:
             current = _field(self._global(), "designId")
             if current == DESIGN_ID and any(self._mine(e) for els in self._elements(DESIGN_ID).values() for e in els):
                 return False
         except Exception:  # noqa: BLE001
             return False
-        self.log("The overlay for everything no longer shows the widget: putting it back.")
+        if not self._full:
+            self.log("The overlay for everything no longer shows the widget: putting it back.")
         self.sync(True)
         return True
