@@ -16,6 +16,7 @@ import datetime
 import json
 import os
 import re
+import sys
 import time
 from pathlib import Path
 import requests
@@ -370,6 +371,22 @@ def _quick_mix(row):
     return False
 
 
+_SLIM_KEYS = ("p", "mk", "md", "ln", "pl", "place", "city", "country", "camera")
+
+
+def _slim(row):
+    """Gleiche Texte (Ort, Kamera, Objektiv) nur einmal im Speicher halten."""
+    if isinstance(row, dict):
+        for key in _SLIM_KEYS:
+            value = row.get(key)
+            if type(value) is str and value:
+                row[key] = sys.intern(value)
+        meta = row.get("m")
+        if isinstance(meta, dict):
+            _slim(meta)
+    return row
+
+
 class DynaFrame:
     def __init__(self, engine_call, engine_error, log, heif=False):
         self.engine_call = engine_call
@@ -485,6 +502,62 @@ class DynaFrame:
         self.library_way = ""
         return []
 
+
+    def _iter_pages(self, path_for_page, stop):
+        """Wie _page_through, aber Seite für Seite: die vollen Zeilen der Datenbank
+        liegen nie alle gleichzeitig im Speicher (Ressourcen-Check 07.12.2026).
+        Antwortet die Engine kurz nicht, wird die Seite bis zu zweimal neu geholt."""
+        seen, page = set(), 1
+        while page <= 2000 and not stop.is_set():
+            for attempt in range(3):
+                try:
+                    data = self.engine_call("GET", path_for_page(page))
+                    break
+                except self.EngineError as exc:
+                    if attempt == 2 or stop.is_set() or getattr(exc, "status", None) in (404, 405, 501):
+                        raise
+                    stop.wait(20)
+            batch = _rows(data)
+            fresh = 0
+            for row in batch:
+                path = _find(row, PATH_KEYS)
+                if path and path not in seen:
+                    seen.add(path)
+                    fresh += 1
+                    yield row
+            del batch, data
+            if not fresh:
+                break
+            page += 1
+
+    def iter_library_rows(self, stop):
+        """Wie library_rows, aber als Generator (spart die Liste aller Rohzeilen).
+        Bricht die Datenbank mittendrin ab, gibt es einen Fehler statt halber Daten:
+        dann behält das Plugin seinen alten Stand."""
+        ways = [
+            ("database", lambda p: f"/media/database?page={p}&pageSize=500&limit=500&offset={(p - 1) * 500}"),
+            ("search", lambda p: f"/media/database/search?query=&page={p}&pageSize=500&limit=500"
+                                 f"&offset={(p - 1) * 500}"),
+        ]
+        for name, way in ways:
+            count = 0
+            try:
+                for row in self._iter_pages(way, stop):
+                    if not count and self.library_way != name:
+                        self._log_keys("Datenbank", row)
+                    count += 1
+                    yield row
+            except self.EngineError as exc:
+                if count or (name == "database" and getattr(exc, "status", None) not in (404, 405, 501)):
+                    raise
+                continue
+            if count:
+                if self.library_way != name:
+                    self.library_way = name
+                    self.log(f"Mediendatenbank über /media/database ({name}): {count} Einträge.")
+                return
+        self.library_way = ""
+
     def media_folders(self):
         found = []
 
@@ -535,13 +608,13 @@ class DynaFrame:
 
     def library(self, extra_folders, stop):
         out, seen = [], set()
-        for row in self.library_rows(stop):
+        for row in self.iter_library_rows(stop):
             if stop.is_set():
                 break
             if not self._is_photo(row):
                 continue
             seen.add(str(_find(row, PATH_KEYS)))
-            out.append(self._row(row))
+            out.append(_slim(self._row(row)))
         folders = list(dict.fromkeys(list(extra_folders) + self.media_folders()))
         if not folders and not seen:
             home = Path.home() / "Pictures"
@@ -581,7 +654,7 @@ class DynaFrame:
                 # Die Mediendatenbank kennt Datum, Ort und Größe
                 if by_id is None:
                     by_id, by_path = {}, {}
-                    for lib in self.library_rows(stop):
+                    for lib in self.iter_library_rows(stop):
                         if lib.get("id") is not None:
                             by_id[str(lib["id"])] = lib
                         lib_path = _find(lib, PATH_KEYS)

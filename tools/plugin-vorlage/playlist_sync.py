@@ -35,7 +35,7 @@ import time
 from pathlib import Path
 
 VERSION = 1
-EVERY = 60
+EVERY = 120                     # Sekunden; 120 statt 60 seit dem Ressourcen-Check 07.12.2026
 HOME = Path(__file__).resolve().parent.parent   # .../dfr/plugins (Ordner aller Plugins)
 if not os.access(HOME, os.W_OK):
     HOME = Path.home() / ".cache"

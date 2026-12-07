@@ -17,7 +17,7 @@ Einbau im Plugin (Beispiel in README.md daneben):
     scan_signature(): dynaframe_filters.signature(values) mit hineinnehmen
     beim Einlesen einer DynaFrame-Quelle (alle Fotos, Playlist, Ordner):
         if dynaframe_filters.active(values):
-            match = dynaframe_filters.Matcher(values, lambda: dynaframe.library_rows(stop),
+            match = dynaframe_filters.Matcher(values, lambda: dynaframe.iter_library_rows(stop),
                                               cache_file=DATA_DIR / "file_meta.json", log=log)
             rows = [r for r in rows if match.keep(key_of(r))]
             match.save(); _data["dfCount"] = match.counts()      # für die Seite

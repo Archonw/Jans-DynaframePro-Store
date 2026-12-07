@@ -760,7 +760,18 @@ def library_cached(values, stop=None):
         if now() - _library["at"] > 600 or _library["folders"] != values["Folders"]:
             rows = dynaframe.library([f for f in values["Folders"].splitlines() if f], stop or threading.Event())
             _library.update(at=now(), rows=rows, folders=values["Folders"])
+            forget = threading.Timer(660, _forget_library)
+            forget.daemon = True
+            forget.start()
         return _library["rows"]
+
+
+def _forget_library():
+    """Nach 10 Minuten wieder freigeben, sonst liegt die ganze Mediendatenbank
+    dauerhaft ein zweites Mal im Speicher (Ressourcen-Check 07.12.2026)."""
+    with _library_lock:
+        if now() - _library["at"] >= 600:
+            _library.update(at=0.0, rows=[], folders="")
 
 
 def row_dir(row):
