@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-09T07:39:59Z",
+  "generated": "2026-12-09T07:43:56Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1049,6 +1049,12 @@
       "version": "0.1.11",
       "updated": "2026-12-09T07:39:59Z",
       "thumbnails": [
+        "plugin_packs/photobomber/thumb.webp",
+        "plugin_packs/photobomber/thumb-tv.webp",
+        "plugin_packs/photobomber/thumb-hint.webp",
+        "plugin_packs/photobomber/thumb-found.webp",
+        "plugin_packs/photobomber/thumb-board.webp",
+        "plugin_packs/photobomber/thumb-phone.webp",
         "plugin_packs/photobomber/thumb-figures.webp"
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photobomber-0.1.11/Photobomber.zip",
