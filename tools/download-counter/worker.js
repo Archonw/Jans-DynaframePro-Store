@@ -94,7 +94,7 @@ export default {
     if (parts[0] === "stats" || parts[0] === "stats.json") {
       if (!allowed(url, env)) return new Response("Forbidden", { status: 403 });
       const s = await stats(env, url);
-      if (parts[0] === "stats.json") return Response.json(s, { headers: { "cache-control": "no-store" } });
+      if (parts[0] === "stats.json") return Response.json(s, { headers: { "cache-control": "no-store", "access-control-allow-origin": "*" } });
       return new Response(html(s, url.searchParams.get("key")), {
         headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
     }
