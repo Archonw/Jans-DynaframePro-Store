@@ -120,7 +120,7 @@ More (adb, Android TV, updates): [apps/remote-frame-tv](apps/remote-frame-tv/REA
 
 ## Frame Companion: your frame on the phone
 
-An **Android** app for DynaFrame. It finds your frames in the home network by itself. Send photos and videos (also from the gallery's Share menu), control what is playing, pick playlists and Quick Mix sources, set up photo sources, open Remote Frames, and manage plugins and the store, all in one place. Frames with DynaFrame's login need a Frame API key once.
+An **Android** app for DynaFrame. It finds your frames in the home network by itself. Send photos and videos (also from the gallery's Share menu), control what is playing, pick playlists and Quick Mix sources, set up photo sources, set up and open Remote Frames, switch all frames on or off at once, and manage plugins and the store, all in one place. Frames with DynaFrame's login need a Frame API key once.
 
 Install: open this link on the phone and allow installing from your browser (Android 7 or newer):
 `https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/frame-companion-latest/FrameCompanion.apk`
