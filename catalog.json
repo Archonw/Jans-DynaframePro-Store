@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-09T07:43:56Z",
+  "generated": "2026-12-09T21:25:56Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1060,6 +1060,22 @@
       "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photobomber-0.1.11/Photobomber.zip",
       "size": 323460,
       "checksum": "8df45fce27ae839f6fdbd288237338c51c698f35f59b99baf567b95b420d030d"
+    },
+    {
+      "id": "neon-weather-clock",
+      "type": "plugin",
+      "title": "Neon Weather Clock",
+      "author": "Jan",
+      "description": "A big neon HUD clock with the weather, as an overlay widget: seven-segment clock with seconds and date, a turning ring with the weather right now (animated icon, temperature, today's high and low), humidity, wind and air pressure, and the next four days. Bottom left a wireframe landscape of the temperature over the last 6 and next 18 hours with a 'now' line: rolling, radar sweep, breathing with the wind, rain chance with falling drops, or still. Bottom right hourly bars for rain, rain chance, wind or temperature. Any accent colour, glow strength, dark panel or straight over the photo; wide layout for landscape and tall layout for portrait frames; °C/°F, 24 h/12 h. Weather from Open-Meteo (free, no key), place from DynaFrame's own location or searched on the plugin page. All movement is played by DynaFrame itself, so the plugin stays light. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.1.1",
+      "updated": "2026-12-09T21:25:56Z",
+      "thumbnails": [
+        "plugin_packs/neon-weather-clock/thumb.webp",
+        "plugin_packs/neon-weather-clock/thumb-landscape.webp"
+      ],
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/neon-weather-clock-0.1.1/NeonWeatherClock.zip",
+      "size": 142490,
+      "checksum": "b4c0798a37eae97e818f8b741e025b3a58d39da56bdbbc00137dd6b368d9b158"
     }
   ]
 }
