@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-08T07:40:13Z",
+  "generated": "2026-12-09T07:39:59Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1039,6 +1039,21 @@
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/living-planet-0.1.7/LivingPlanet.zip",
       "size": 1604494,
       "checksum": "73f6c6092ee26256569eb545b10127a1ba96eb54f400cdce43d0f7a5df9545a2"
+    },
+    {
+      "id": "photobomber",
+      "type": "integration",
+      "title": "Photobomber",
+      "author": "Jan",
+      "description": "Hide and seek in your own photos. Now and then a little figure sneaks into a photo of your slideshow, well camouflaged in a bush, on a roof or among the clouds: Ringo the hiker (bobble hat, striped jumper, rucksack), Rex the dino, Zippy the UFO, Gustav the garden gnome, Quackers the rubber duck or Mimi the cat. Whoever spots it first taps the place on their phone (scan the QR code on the screen, no app needed; a magnifier helps to aim). Fast finders get more points, there is a weekly and an all-time leaderboard, and if nobody finds it a spotlight gives a hint. Three difficulty levels: easy, medium (the figure takes on the colours around it) and hard (small and well hidden). Plays inside your normal slideshow (the plugin briefly takes over the screen with exactly the photo that was showing; needs 'Allow takeover') or as its own playlist with photos from the DynaFrame library (filters for stars, dates, camera and more), a playlist, folders or an Immich server. Phones join on port 8120. Installs the plugin together with its scene. English, German or Spanish.",
+      "version": "0.1.11",
+      "updated": "2026-12-09T07:39:59Z",
+      "thumbnails": [
+        "plugin_packs/photobomber/thumb-figures.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photobomber-0.1.11/Photobomber.zip",
+      "size": 323460,
+      "checksum": "8df45fce27ae839f6fdbd288237338c51c698f35f59b99baf567b95b420d030d"
     }
   ]
 }
