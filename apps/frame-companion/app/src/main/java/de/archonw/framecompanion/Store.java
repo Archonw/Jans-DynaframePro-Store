@@ -110,6 +110,15 @@ final class Store {
 
     void setStartTab(int k) { p.edit().putInt("startTab", k).apply(); }
 
+    /** Power button for all frames on the Frames page (on by default). */
+    boolean powerAll() { return p.getBoolean("powerAll", true); }
+
+    void setPowerAll(boolean on) { p.edit().putBoolean("powerAll", on).apply(); }
+
+    boolean lastPowerAllOn() { return p.getBoolean("lastPowerAllOn", true); }
+
+    void setLastPowerAllOn(boolean on) { p.edit().putBoolean("lastPowerAllOn", on).apply(); }
+
     String folder() { return p.getString("folder", null); }
 
     void setFolder(String f) { p.edit().putString("folder", f).apply(); }

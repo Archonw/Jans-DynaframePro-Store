@@ -53,6 +53,9 @@ final class Discovery {
 
     private static final String[] MDNS_TYPES = {"_device-info._tcp.", "_smb._tcp.", "_http._tcp.", "_workstation._tcp."};
 
+    /** Ports a DynaFrame in Docker is often mapped to (checked only on hosts that answered on 80/443). */
+    static final int[] EXTRA_PORTS = {8080, 8081, 8000, 8003, 8008, 8090, 8443, 8888, 9080, 5000};
+
     private final Context ctx;
     private final Listener listener;
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -139,6 +142,9 @@ final class Discovery {
                         });
                         submitProbe(h[0]);
                     }
+                    // Something answered on port 80/443 but it is not a DynaFrame (e.g. a Unraid/NAS
+                    // web page): DynaFrame may run there in Docker on another port.
+                    if (f == null && !host.contains(":")) for (int p : EXTRA_PORTS) submitProbe(host + ":" + p);
                     if (f != null && !stopped.get()) {
                         main.post(new Runnable() {
                             @Override public void run() { if (!stopped.get()) listener.onFrame(f); }
@@ -257,7 +263,7 @@ final class Discovery {
 
     static Frame probe(String host, int connectMs, int readMs, java.util.List<String[]> hints) {
         boolean answered = false;
-        String[] schemes = {"http", "https"};
+        String[] schemes = host.matches(".*:(8443|9443|4443)$") ? new String[]{"https", "http"} : new String[]{"http", "https"};
         for (String scheme : schemes) {
             HttpURLConnection c = null;
             try {
@@ -276,8 +282,12 @@ final class Discovery {
                 }
                 if (code >= 300 && code < 400) {
                     String loc = String.valueOf(c.getHeaderField("Location"));
-                    if (loc.contains("/dfr-login") || loc.contains("/Connect") || loc.contains("/Account/Login")
-                            || loc.contains("/Login")) {
+                    // DynaFrame's own login (/Connect) and the Web Login plugin (/dfr-login) are clear signs;
+                    // a general login page could be any web app, so then the page must say "DynaFrame".
+                    boolean ours = loc.contains("/dfr-login") || loc.contains("/Connect");
+                    boolean someLogin = loc.contains("/Account/Login") || loc.contains("/Login");
+                    if (ours || someLogin && (isDynaFramePage(scheme, host, connectMs, readMs)
+                            || isDynaFramePage("https", host, connectMs, readMs))) {
                         Frame f = new Frame(host, host);
                         f.state = Frame.LOGIN;
                         f.https = true;
@@ -320,30 +330,70 @@ final class Discovery {
     private static final java.util.regex.Pattern IPV4 =
             java.util.regex.Pattern.compile("\\b(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\\b");
 
-    /** sync/status lists the other frames a frame knows; take their IP, name and id, whatever the keys are called. */
+    /**
+     * sync/status lists the other frames a frame knows: take every LAN address it has for them
+     * (ipAddress and endpoints), plus name and id. A frame in Docker with host networking often
+     * reports the Docker bridge (172.17.0.1) first, so bridge gateways are skipped and the other
+     * endpoints are used. Their port is the engine (8001); the app needs the web UI, so it probes
+     * the plain address, which then tries the usual Docker ports (8003 etc.) as well.
+     */
     static void collectHints(Object list, java.util.List<String[]> out) {
         if (!(list instanceof org.json.JSONArray)) return;
         org.json.JSONArray a = (org.json.JSONArray) list;
         for (int i = 0; i < a.length(); i++) {
             JSONObject o = a.optJSONObject(i);
             if (o == null) continue;
-            String ip = null, name = null, id = null;
+            String name = null, id = null;
+            int port = 0;
+            Set<String> ips = new LinkedHashSet<>();
             java.util.Iterator<String> keys = o.keys();
             while (keys.hasNext()) {
                 String k = keys.next();
                 Object v = o.opt(k);
-                if (!(v instanceof String)) continue;
-                String sv = (String) v;
                 String lk = k.toLowerCase();
-                if (ip == null) {
-                    java.util.regex.Matcher m = IPV4.matcher(sv);
-                    if (m.find() && !m.group(1).startsWith("127.")) ip = m.group(1);
+                if (port == 0 && (lk.equals("webport") || lk.equals("httpport") || lk.equals("webuiport"))) {
+                    int pv = v instanceof Number ? ((Number) v).intValue() : 0;
+                    if (v instanceof String) try { pv = Integer.parseInt(((String) v).trim()); } catch (NumberFormatException ignored) { }
+                    if (pv > 0 && pv < 65536) port = pv;
                 }
-                if (name == null && (lk.equals("framename") || lk.equals("name") || lk.equals("displayname"))) name = sv;
-                if (id == null && (lk.equals("frameid") || lk.equals("id"))) id = sv;
+                if (v instanceof String) {
+                    String sv = (String) v;
+                    if (name == null && (lk.equals("framename") || lk.equals("name") || lk.equals("displayname"))) name = sv;
+                    if (id == null && (lk.equals("frameid") || lk.equals("id"))) id = sv;
+                }
+                addIps(v, ips, 0);
             }
-            if (ip != null) out.add(new String[]{ip, name, id});
+            for (String ip : ips) out.add(new String[]{port > 0 && port != 80 && port != 443 ? ip + ":" + port : ip, name, id});
         }
+    }
+
+    /** All usable IPv4 addresses in a value (strings, arrays, nested objects such as endpoints). */
+    private static void addIps(Object v, Set<String> ips, int depth) {
+        if (depth > 3 || v == null) return;
+        if (v instanceof String) {
+            java.util.regex.Matcher m = IPV4.matcher((String) v);
+            while (m.find()) if (usable(m.group(1))) ips.add(m.group(1));
+        } else if (v instanceof org.json.JSONArray) {
+            org.json.JSONArray a = (org.json.JSONArray) v;
+            for (int i = 0; i < a.length(); i++) addIps(a.opt(i), ips, depth + 1);
+        } else if (v instanceof JSONObject) {
+            JSONObject o = (JSONObject) v;
+            java.util.Iterator<String> it = o.keys();
+            while (it.hasNext()) addIps(o.opt(it.next()), ips, depth + 1);
+        }
+    }
+
+    /** Not loopback, link-local or a Docker/VM bridge gateway (172.16-31.x.1). */
+    static boolean usable(String ip) {
+        if (ip.startsWith("127.") || ip.startsWith("169.254.") || ip.startsWith("0.")) return false;
+        String[] p = ip.split("\\.");
+        if (p.length != 4) return false;
+        try {
+            int a = Integer.parseInt(p[0]), b = Integer.parseInt(p[1]), d = Integer.parseInt(p[3]);
+            if (a > 255 || b > 255 || d > 255) return false;
+            if (a == 172 && b >= 16 && b <= 31 && d == 1) return false;
+        } catch (NumberFormatException e) { return false; }
+        return true;
     }
 
     private static boolean isDynaFramePage(String scheme, String host, int connectMs, int readMs) {

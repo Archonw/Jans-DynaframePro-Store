@@ -51,6 +51,20 @@ final class Frame {
         return f;
     }
 
+    /** The same frame under another address (it moved, or answers better there). */
+    Frame movedTo(String newHost) {
+        Frame f = new Frame(newHost, name.equals(host) ? newHost : name);
+        f.id = id;
+        f.state = state;
+        f.saved = saved;
+        f.https = https;
+        f.apiKey = apiKey;
+        f.fingerprint = fingerprint;
+        f.user = user;
+        f.password = password;
+        return f;
+    }
+
     /** Takes over what discovery learned, keeping the saved login. */
     void merge(Frame found) {
         if (found.name != null && !found.name.equals(found.host)) name = found.name;

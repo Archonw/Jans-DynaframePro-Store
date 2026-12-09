@@ -430,9 +430,9 @@ final class Ui {
 
     // ------------------------------------------------------------------ pages, tab bar, window
 
-    static final int TAB_SEND = 0, TAB_CONTROL = 1, TAB_PLAYLISTS = 2, TAB_SOURCES = 3, TAB_MORE = 4, TABS = 5;
-    private static final int[] TAB_ICONS = {I_UPLOAD, I_PLAY_CIRCLE, I_PLAYLIST, I_CLOUD_PLUS, I_DOTS};
-    private static final int[] TAB_LABELS = {R.string.tab_send, R.string.tab_control, R.string.tab_playlists, R.string.tab_sources, R.string.tab_more};
+    static final int TAB_SEND = 0, TAB_CONTROL = 1, TAB_PLAYLISTS = 2, TAB_REMOTE = 3, TAB_SOURCES = 4, TAB_MORE = 5, TABS = 6;
+    private static final int[] TAB_ICONS = {I_UPLOAD, I_PLAY_CIRCLE, I_PLAYLIST, I_LAYERS, I_CLOUD_PLUS, I_DOTS};
+    private static final int[] TAB_LABELS = {R.string.tab_send, R.string.tab_control, R.string.tab_playlists, R.string.tab_remote, R.string.tab_sources, R.string.tab_more};
 
     /** Called before switching to another screen; return true when the activity shows that tab itself. */
     interface Tabs { boolean show(int tab); }
@@ -482,7 +482,8 @@ final class Ui {
     static void go(Activity a, Frame f, int tab, Tabs local) {
         if (local != null && local.show(tab)) return;
         Intent i;
-        if (tab == TAB_SOURCES) i = new Intent(a, SourcesActivity.class);
+        if (tab == TAB_REMOTE) i = new Intent(a, RemoteFramesActivity.class);
+        else if (tab == TAB_SOURCES) i = new Intent(a, SourcesActivity.class);
         else if (tab == TAB_MORE) i = new Intent(a, MoreActivity.class);
         else i = new Intent(a, FrameActivity.class).putExtra("tab", tab)
                     .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);

@@ -120,6 +120,21 @@ final class FramePicker implements Discovery.Listener {
         for (Frame f : frames) {
             if (f.host.equals(found.host) || (found.id != null && found.id.equals(f.id))) { known = f; break; }
         }
+        if (known != null && !known.host.equals(found.host)) {
+            // The same frame (same id) answers under another address, e.g. a DynaFrame in Docker
+            // that first showed up with an address the phone cannot reach (other network, VPN).
+            // Keep a working address; switch only when the remembered one does not answer.
+            if (found.state != Frame.OK && found.state != Frame.LOGIN) return;
+            if (known.state == Frame.OK || known.state == Frame.LOGIN && known.hasLogin()) return;
+            boolean wasLast = known.host.equals(store.last());
+            Frame moved = known.movedTo(found.host);
+            moved.merge(found);
+            frames.set(frames.indexOf(known), moved);
+            if (known.saved) store.save(moved, wasLast);
+            lookForRemotes(moved);
+            render();
+            return;
+        }
         if (known == null) {
             if (found.state == Frame.OFFLINE) return;   // only show unknown hosts that are really frames
             frames.add(found);

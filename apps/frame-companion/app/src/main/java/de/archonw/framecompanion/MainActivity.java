@@ -16,6 +16,8 @@ import android.widget.TextView;
 public class MainActivity extends Activity {
 
     private Store store;
+    private TextView power;
+    private boolean switching;
     private FramePicker picker;
 
     @Override
@@ -26,14 +28,25 @@ public class MainActivity extends Activity {
         // big title, search and add as round glass buttons
         LinearLayout head = Ui.row(this);
         head.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 18));
-        head.addView(Ui.title(this, getString(R.string.frames_title), 34), new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView ttl = Ui.title(this, getString(R.string.frames_title), 32);
+        ttl.setSingleLine(true);
+        ttl.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        head.addView(ttl, new LinearLayout.LayoutParams(0, -2, 1f));
+        // gold power button: all found frames' screens on or off (can be hidden in the app settings)
+        power = Ui.glassCircle(this, Ui.I_POWER, 18);
+        power.setTextColor(Ui.ACCENT);
+        power.setContentDescription(getString(R.string.power_all));
+        power.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { powerAll(); }
+        });
         TextView rescan = Ui.glassCircle(this, Ui.I_REFRESH, 17);
         rescan.setContentDescription(getString(R.string.rescan));
         rescan.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { picker.scan(); }
         });
-        LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(Ui.dp(this, 42), Ui.dp(this, 42));
-        cl.setMargins(Ui.dp(this, 10), 0, 0, 0);
+        LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(Ui.dp(this, 40), Ui.dp(this, 40));
+        cl.setMargins(Ui.dp(this, 8), 0, 0, 0);
+        head.addView(power, new LinearLayout.LayoutParams(cl));
         head.addView(rescan, cl);
         TextView manual = Ui.glassCircle(this, Ui.I_PLUS, 20);
         manual.setContentDescription(getString(R.string.add_manual));
@@ -71,6 +84,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         picker.reload();
+        power.setVisibility(store.powerAll() ? View.VISIBLE : View.GONE);
     }
 
     @Override
@@ -122,19 +136,61 @@ public class MainActivity extends Activity {
                 .show();
     }
 
-    /** App settings: which page a frame opens with. */
     private void appSettings() {
-        final int[] tabs = {Ui.TAB_CONTROL, Ui.TAB_SEND, Ui.TAB_PLAYLISTS};
-        CharSequence[] names = {getString(R.string.tab_control), getString(R.string.tab_send), getString(R.string.tab_playlists)};
-        int cur = 0;
-        for (int i = 0; i < tabs.length; i++) if (tabs[i] == store.startTab()) cur = i;
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.start_page)
-                .setSingleChoiceItems(names, cur, new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int w) { store.setStartTab(tabs[w]); d.dismiss(); }
-                })
-                .setNegativeButton(R.string.cancel, null)
-                .show();
+        startActivity(new Intent(this, AppSettingsActivity.class));
+    }
+
+    /** Asks every reachable frame whether its screen is on; if any is on, all go off, otherwise all go on. */
+    private void powerAll() {
+        if (switching) return;
+        final java.util.List<Frame> targets = new java.util.ArrayList<>();
+        for (Frame f : picker.frames) if (f.state == Frame.OK || f.state == Frame.LOGIN && f.hasLogin()) targets.add(f);
+        if (targets.isEmpty()) { Ui.toast(this, getString(R.string.power_none)); return; }
+        switching = true;
+        power.setAlpha(0.5f);
+        new Thread(new Runnable() {
+            @Override public void run() {
+                // same test as the Control page: display power "off" or the slideshow sleeping
+                int known = 0;
+                boolean anyOn = false;
+                for (Frame f : targets) {
+                    try {
+                        final Api api = new Api(f);
+                        Boolean off = api.with(new Api.Call<Boolean>() {
+                            @Override public Boolean run() throws java.io.IOException {
+                                String s = api.displayPower();
+                                boolean sleeping = false;
+                                try { sleeping = api.status().optBoolean("isSleeping", false); } catch (java.io.IOException ignored) { }
+                                if (s.isEmpty() && !sleeping) return null;
+                                return sleeping || !s.isEmpty() && !"on".equals(s);
+                            }
+                        });
+                        if (off == null) continue;
+                        known++;
+                        if (!off) anyOn = true;
+                    } catch (Exception ignored) { }
+                }
+                // nobody says: just do the opposite of the last press
+                final boolean on = known == 0 ? !store.lastPowerAllOn() : !anyOn;
+                store.setLastPowerAllOn(on);
+                int ok = 0;
+                for (Frame f : targets) {
+                    try {
+                        final Api api = new Api(f);
+                        api.with(new Api.Call<Void>() { @Override public Void run() throws java.io.IOException { api.setDisplay(on); return null; } });
+                        ok++;
+                    } catch (Exception ignored) { }
+                }
+                final int done = ok;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        switching = false;
+                        power.setAlpha(1f);
+                        Ui.toast(MainActivity.this, getString(on ? R.string.power_all_on : R.string.power_all_off, done, targets.size()));
+                    }
+                });
+            }
+        }).start();
     }
 
     private void askAddress() {

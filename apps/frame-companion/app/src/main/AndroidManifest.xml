@@ -20,8 +20,10 @@
         android:allowBackup="false">
 
         <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".AppSettingsActivity" android:exported="false" />
         <activity android:name=".SourcesActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".MoreActivity" android:exported="false" />
+        <activity android:name=".RemoteFramesActivity" android:exported="false" />
         <activity android:name=".PluginsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".StoreActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".WebActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
