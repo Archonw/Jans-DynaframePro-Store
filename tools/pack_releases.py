@@ -16,6 +16,10 @@ import sys
 STORE = "DynaframPro/Jans-store" if os.path.isdir("DynaframPro/Jans-store") else "."
 CATALOG = f"{STORE}/catalog.json"
 REPO = os.environ.get("GITHUB_REPOSITORY", "Archonw/Jans-DynaframePro-Store")
+# Download-Zähler mit Land (Cloudflare Worker, tools/download-counter/): zählt Paket, Version,
+# Land und leitet per 302 auf genau das GitHub Release weiter. Leer = direkt auf GitHub.
+COUNTER = os.environ.get("DOWNLOAD_COUNTER", "https://dynaframe-downloads.store-geo-counter.workers.dev")
+COUNTER_STORE = {"Archonw/Jans-DynaframePro-Store": "p", "Archonw/Dynaframe-Testing": "t"}
 
 
 def gh(*args):
@@ -67,6 +71,8 @@ def main():
                 failed = True
                 continue
         url = f"https://github.com/{REPO}/releases/download/{tag}/{name}"
+        if COUNTER and REPO in COUNTER_STORE:
+            url = f"{COUNTER.rstrip('/')}/{COUNTER_STORE[REPO]}/{tag}/{name}"
         if p["download_url"] != url:
             old = f'"download_url": "{p["download_url"]}"'
             if text.count(old) != 1:
@@ -82,7 +88,7 @@ def main():
             git = lambda *a: subprocess.run(["git", *a], check=True)
             git("config", "user.name", "github-actions[bot]")
             git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
-            git("commit", "-am", "Katalog: download_url auf GitHub Releases")
+            git("commit", "-am", "Katalog: download_url auf Download-Zähler/GitHub Releases")
             git("push")
     sys.exit(1 if failed else 0)
 

@@ -19,7 +19,7 @@
       "thumbnails": [
         "plugin_packs/playlist-button/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/playlist-button-1.12.7/playlist-button.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/playlist-button-1.12.7/playlist-button.zip",
       "size": 572909,
       "checksum": "a1e57b9ecf0421c8ed02fa3fa30465f9f2e24d8bd6f04e4f534d23e69293b9df"
     },
@@ -34,7 +34,7 @@
       "thumbnails": [
         "plugin_packs/Webpages/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/webpage-button-0.9.5/webpages.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/webpage-button-0.9.5/webpages.zip",
       "size": 29058,
       "checksum": "d66f001fb4a926146c45323f1d86d46346636a6b91f360cf9d21fecaed36f60e"
     },
@@ -51,7 +51,7 @@
         "plugin_packs/jellyfin/thumb-film.webp",
         "plugin_packs/jellyfin/thumb-serie-hoch.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/jellyfin-now-playing-0.4.6/JellyfinNowPlaying.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/jellyfin-now-playing-0.4.6/JellyfinNowPlaying.zip",
       "size": 99928,
       "checksum": "9f52ada73f78598edc7bb15a0e60b489c9115bf34222f78f81d5c3b38d117a10"
     },
@@ -70,7 +70,7 @@
         "plugin_packs/fussball-live/thumb-bl2.webp",
         "plugin_packs/fussball-live/thumb-ucl.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/fussball-live-0.4.28/FussballLive.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/fussball-live-0.4.28/FussballLive.zip",
       "size": 1116028,
       "checksum": "0bf82ed04f4dfc17f3bd79d4b9dcfef690a7465c3688e894fe9771b2da4b10ef"
     },
@@ -87,7 +87,7 @@
         "plugin_packs/american-football-live/thumb-landscape.webp",
         "plugin_packs/american-football-live/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/american-football-live-0.2.18/AmericanFootballLive.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/american-football-live-0.2.18/AmericanFootballLive.zip",
       "size": 87947,
       "checksum": "a41ef003f8b02523d0be00b56759e4749aa1191df912846fdb6f467589fa2c86"
     },
@@ -102,7 +102,7 @@
       "thumbnails": [
         "plugin_packs/world-map-live/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/world-map-live-0.4.8/WorldMapLive.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/world-map-live-0.4.8/WorldMapLive.zip",
       "size": 192334,
       "checksum": "d8486bc0b2e48771c4a7455e020eb425e8b91f76932bcf474e89fa5fa53265be"
     },
@@ -120,7 +120,7 @@
         "plugin_packs/biathlon-live/thumb-live.webp",
         "plugin_packs/biathlon-live/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/biathlon-live-0.1.15/BiathlonLive.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/biathlon-live-0.1.15/BiathlonLive.zip",
       "size": 222434,
       "checksum": "112f9a669364ad416d88d9553316f180755a0a62475b03d52dc02ede1b4ad54d"
     },
@@ -135,7 +135,7 @@
       "thumbnails": [
         "plugin_packs/travel-map/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/travel-map-0.1.33/TravelMap.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/travel-map-0.1.33/TravelMap.zip",
       "size": 1657047,
       "checksum": "f75b2664ddf2ee8bdf9fa53275ee8a4bad8106aa134c0f4780bc9bfaf932b75e"
     },
@@ -150,7 +150,7 @@
       "thumbnails": [
         "plugin_packs/foto-cast/thumb-foto-cast.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/phone-photos-0.4.7/FotoCast.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/phone-photos-0.4.7/FotoCast.zip",
       "size": 115756,
       "checksum": "e5c4bf7d9b95983be2baa084b2c78b36b9ef1b7a0a509429a62dc9a6bcea4bd1"
     },
@@ -165,7 +165,7 @@
       "thumbnails": [
         "plugin_packs/youtube-cast/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/youtube-cast-0.1.6/YouTubeCast.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/youtube-cast-0.1.6/YouTubeCast.zip",
       "size": 102073,
       "checksum": "9c5ec8cb7a3b719a4a246e7dae96479d74e2c2c9a64c079213cfbbb35ff1fbd0"
     },
@@ -180,7 +180,7 @@
       "thumbnails": [
         "plugin_packs/magic-frame/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/magic-frame-0.7.5/MagicFrame.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/magic-frame-0.7.5/MagicFrame.zip",
       "size": 164401,
       "checksum": "4e7f03173fc72ce5887c7828d7bca707b59dccfb1ef54124b42dc4a8b08246c4"
     },
@@ -195,7 +195,7 @@
       "thumbnails": [
         "plugin_packs/magic-frame/thumbs/homeassistant.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/magic-mirror-module-homeassistant-1.0.1/homeassistant.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/magic-mirror-module-homeassistant-1.0.1/homeassistant.zip",
       "size": 17103,
       "checksum": "4006ee86617d59cfcefbd94c4c21c561edfc2b49fbff4035986c73da5cd19941"
     },
@@ -210,7 +210,7 @@
       "thumbnails": [
         "plugin_packs/magic-frame/thumbs/pegelstand.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/magic-mirror-module-pegelstand-1.0.4/pegelstand.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/magic-mirror-module-pegelstand-1.0.4/pegelstand.zip",
       "size": 2601,
       "checksum": "b27d5e2d63d906da5ed0c32788fc620f89bb55ca80871baa3ec7d45a2a67a064"
     },
@@ -225,7 +225,7 @@
       "thumbnails": [
         "plugin_packs/magic-frame/thumbs/wifi.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/magic-mirror-module-wifi-1.0.3/wifi.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/magic-mirror-module-wifi-1.0.3/wifi.zip",
       "size": 11065,
       "checksum": "b6ee5731e6d987c3ad7b0e7d8773f41dccd0bf12daf8e4e1e4f60a0c083f4a50"
     },
@@ -240,7 +240,7 @@
       "thumbnails": [
         "plugin_packs/magic-frame/thumbs/webuntis.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/magic-mirror-module-webuntis-1.0.3/webuntis.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/magic-mirror-module-webuntis-1.0.3/webuntis.zip",
       "size": 12225,
       "checksum": "dfe7ae8bfb3450db198e2f5dc8288191bc604fafa6fde11e0698c4663b771db8"
     },
@@ -255,7 +255,7 @@
       "thumbnails": [
         "plugin_packs/magic-frame/thumbs/musicassistant.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/magic-mirror-module-musicassistant-1.0.2/musicassistant.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/magic-mirror-module-musicassistant-1.0.2/musicassistant.zip",
       "size": 7883,
       "checksum": "2a30f26813b400b54f0b1902d9662dd9318aede5426f15a3f2b3a96669b4cff8"
     },
@@ -270,7 +270,7 @@
       "thumbnails": [
         "plugin_packs/magic-frame/thumbs/jellyfin.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/magic-mirror-module-jellyfin-1.0.1/jellyfin.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/magic-mirror-module-jellyfin-1.0.1/jellyfin.zip",
       "size": 7540,
       "checksum": "1aa7cb7367387496caff68eb75dcede58d16a08babc411563b92a646f289d959"
     },
@@ -285,7 +285,7 @@
       "thumbnails": [
         "plugin_packs/magic-frame/thumbs/traveltime.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/magic-mirror-module-traveltime-1.0.1/traveltime.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/magic-mirror-module-traveltime-1.0.1/traveltime.zip",
       "size": 11496,
       "checksum": "a5d9c1ca5f378b699fabcf2c1287eee1269e79451014216268f3c18ad54ed68f"
     },
@@ -300,7 +300,7 @@
       "thumbnails": [
         "plugin_packs/magic-frame/thumbs/bordcomputer.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/magic-mirror-skin-bordcomputer-1.2.1/bordcomputer.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/magic-mirror-skin-bordcomputer-1.2.1/bordcomputer.zip",
       "size": 32582,
       "checksum": "ce4aba4ff9adfebc1f06e6018eb3c8f36eab6c89b617a56761fe891252e4d479"
     },
@@ -315,7 +315,7 @@
       "thumbnails": [
         "plugin_packs/settings-backup/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/settings-backup-0.3.3/SettingsBackup.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/settings-backup-0.3.3/SettingsBackup.zip",
       "size": 56829,
       "checksum": "c232689007cfd69314ec1e7b2df899e8dce8d4f7ee988ebf8e1abf25053af1bf"
     },
@@ -330,7 +330,7 @@
       "thumbnails": [
         "plugin_packs/immich/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/immich-0.2.7/ImmichSlideshow.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/immich-0.2.7/ImmichSlideshow.zip",
       "size": 80980,
       "checksum": "d0916012755a9958556038f65ab83fda0f402285d6758ee6d207d25841984ad5"
     },
@@ -347,7 +347,7 @@
         "plugin_packs/network-overview/thumb-landscape.webp",
         "plugin_packs/network-overview/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/network-overview-0.1.8/NetworkOverview.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/network-overview-0.1.8/NetworkOverview.zip",
       "size": 154757,
       "checksum": "294e4883ba06557452dd3dcb3478b0ad8d2d36f566d4f8043b5816682e2217f2"
     },
@@ -362,7 +362,7 @@
       "thumbnails": [
         "plugin_packs/magic-frame/thumbs/fuelprices.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/magic-mirror-module-fuelprices-1.0.1/fuelprices.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/magic-mirror-module-fuelprices-1.0.1/fuelprices.zip",
       "size": 12602,
       "checksum": "01ff71c8cc02e95045abaf272f82b669641df5641d3df957cb55219fc1fb6657"
     },
@@ -381,7 +381,7 @@
         "plugin_packs/ticker-wall/thumb-alert.webp",
         "plugin_packs/ticker-wall/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/ticker-wall-0.1.10/TickerWall.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/ticker-wall-0.1.10/TickerWall.zip",
       "size": 249709,
       "checksum": "3b108ec2a999e319d8816bd5a5610ba0013488f21b5ed07f82e8bad971e2d117"
     },
@@ -401,7 +401,7 @@
         "plugin_packs/halloween-scare/thumb-monster.webp",
         "plugin_packs/halloween-scare/thumb-gentle.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/halloween-scare-0.1.9/HalloweenScare.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/halloween-scare-0.1.9/HalloweenScare.zip",
       "size": 1712640,
       "checksum": "739ae9bfd29f53769a4094659384a9723bad276d5c677f4e289986cfdff3ae23"
     },
@@ -420,7 +420,7 @@
         "plugin_packs/growing-up/thumb-sameage.webp",
         "plugin_packs/growing-up/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/growing-up-0.1.9/GrowingUp.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/growing-up-0.1.9/GrowingUp.zip",
       "size": 88733,
       "checksum": "472a333a9eba697e6340bbfe06726ee66192800bf6a25293b1c1b41295e3cbe4"
     },
@@ -439,7 +439,7 @@
         "plugin_packs/photo-mosaic/thumb-zoom.webp",
         "plugin_packs/photo-mosaic/thumb-original.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-mosaic-0.1.18/PhotoMosaic.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-mosaic-0.1.18/PhotoMosaic.zip",
       "size": 118956,
       "checksum": "a6270c56052e44670bde7f46ede98ff6ca36a3f989aecefb2692d187c5543c4e"
     },
@@ -458,7 +458,7 @@
         "plugin_packs/on-this-day/thumb-wall.webp",
         "plugin_packs/on-this-day/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/on-this-day-0.1.12/OnThisDay.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/on-this-day-0.1.12/OnThisDay.zip",
       "size": 243728,
       "checksum": "7d0066eb3c0a3838283def0d859a18da4dcbda5c6881ccd841ebebcd941bdc6c"
     },
@@ -478,7 +478,7 @@
         "plugin_packs/color-calendar/thumb-weeks.webp",
         "plugin_packs/color-calendar/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/color-calendar-0.1.14/ColorCalendar.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/color-calendar-0.1.14/ColorCalendar.zip",
       "size": 231294,
       "checksum": "57c79f71f9479caf43566f6f31d31c38708bd2877cfb43ea3968c04ddee0e681"
     },
@@ -493,7 +493,7 @@
       "thumbnails": [
         "plugin_packs/playlist-music/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/playlist-music-0.2.4/PlaylistMusic.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/playlist-music-0.2.4/PlaylistMusic.zip",
       "size": 103455,
       "checksum": "2a8d31ac43079a90eb027e1afc510add252d3ce4dfa5f34f24419560392094b7"
     },
@@ -511,7 +511,7 @@
         "plugin_packs/photo-universe/thumb-photo.webp",
         "plugin_packs/photo-universe/thumb-places.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-universe-0.1.7/PhotoUniverse.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-universe-0.1.7/PhotoUniverse.zip",
       "size": 167566,
       "checksum": "b636b39ec6f5edde1c4d1883308d459c2801076c64b45a2e747d5f2ec9ed090a"
     },
@@ -531,7 +531,7 @@
         "plugin_packs/photo-quiz/thumb-final.webp",
         "plugin_packs/photo-quiz/thumb-tv.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-quiz-0.1.10/PhotoQuiz.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-quiz-0.1.10/PhotoQuiz.zip",
       "size": 591138,
       "checksum": "ef73a0cad105e3158c7653b576d9ef566c6a9c4f4b6e59f924840d751d101a0d"
     },
@@ -550,7 +550,7 @@
         "plugin_packs/travel-scrapbook/thumb-black.webp",
         "plugin_packs/travel-scrapbook/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/travel-scrapbook-0.1.7/TravelScrapbook.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/travel-scrapbook-0.1.7/TravelScrapbook.zip",
       "size": 1511319,
       "checksum": "29b89ed7064961f4bf610c70b49c92dbef3a9287af87da82b1f50bc9329c16f2"
     },
@@ -570,7 +570,7 @@
         "plugin_packs/party-wall/thumb-recap.webp",
         "plugin_packs/party-wall/thumb-end.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/party-wall-0.1.7/PartyWall.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/party-wall-0.1.7/PartyWall.zip",
       "size": 332298,
       "checksum": "1a9f15a88b01e927c5b4ff26a1d450e06ea7366671a2a5b1f1346d334dfe8074"
     },
@@ -587,7 +587,7 @@
         "plugin_packs/sing-along/thumb-backdrop.webp",
         "plugin_packs/sing-along/thumb-lyrics.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/sing-along-0.1.8/SingAlong.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/sing-along-0.1.8/SingAlong.zip",
       "size": 111359,
       "checksum": "9c31dcfa2aa864b450ab8dfe2473d8cc12d904bb338d4a8650573324d90ba25c"
     },
@@ -606,7 +606,7 @@
         "plugin_packs/contact-sheet/thumb-wood.webp",
         "plugin_packs/contact-sheet/thumb-dark.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/contact-sheet-0.1.7/ContactSheet.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/contact-sheet-0.1.7/ContactSheet.zip",
       "size": 192577,
       "checksum": "cca92d0e0712182251948dbc495ae0104d274b9915093aae4e22eb1a138166c1"
     },
@@ -621,7 +621,7 @@
       "thumbnails": [
         "plugin_packs/cloud-folder-sync/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/cloud-folder-sync-0.1.11/CloudFolderSync.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/cloud-folder-sync-0.1.11/CloudFolderSync.zip",
       "size": 72127,
       "checksum": "da4d927a15faaf9961f6f8ef8d7bf39f2ce2e4c5c5e4e0953b774670e3277239"
     },
@@ -640,7 +640,7 @@
         "plugin_packs/secret-santa/thumb-phone.webp",
         "plugin_packs/secret-santa/thumb-ring.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/secret-santa-0.1.5/SecretSanta.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/secret-santa-0.1.5/SecretSanta.zip",
       "size": 1713937,
       "checksum": "308817980ce9155fefc42c646fcabad91ccd7501b5751916aa2af6bb7ab7633f"
     },
@@ -658,7 +658,7 @@
         "plugin_packs/photo-table/thumb-linen.webp",
         "plugin_packs/photo-table/thumb-dark.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-table-0.1.5/PhotoTable.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-table-0.1.5/PhotoTable.zip",
       "size": 214235,
       "checksum": "f84a198e7f79d0baaf989a37bba520e335109ae19b4d25d047946278884f1c94"
     },
@@ -675,7 +675,7 @@
         "plugin_packs/wikipedia-breathes/thumb-portrait.webp",
         "plugin_packs/wikipedia-breathes/thumb-page.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/wikipedia-breathes-0.1.2/WikipediaBreathes.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/wikipedia-breathes-0.1.2/WikipediaBreathes.zip",
       "size": 188811,
       "checksum": "52baf48144fb8a3610e2cc4bbc34f3a1347edcbc216d89170ccb3f952d831d20"
     },
@@ -695,7 +695,7 @@
         "plugin_packs/solar-system-live/thumb-earth.webp",
         "plugin_packs/solar-system-live/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/solar-system-live-0.1.5/SolarSystemLive.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/solar-system-live-0.1.5/SolarSystemLive.zip",
       "size": 652437,
       "checksum": "0c7205a9aef4419bce1eb25aca7985e0c04ee9d5b000e61beb361bd535bb27ca"
     },
@@ -714,7 +714,7 @@
         "plugin_packs/guestbook/thumb-party.webp",
         "plugin_packs/guestbook/thumb-recap.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/guestbook-0.1.6/Guestbook.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/guestbook-0.1.6/Guestbook.zip",
       "size": 395493,
       "checksum": "3ce40ba0ed415e0efc82ec76a788bb2e5bced815e914a26641f459382cc4a8e8"
     },
@@ -732,7 +732,7 @@
         "plugin_packs/back-then/thumb-newspaper.webp",
         "plugin_packs/back-then/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/back-then-0.1.6/BackThen.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/back-then-0.1.6/BackThen.zip",
       "size": 491208,
       "checksum": "51775c9fa7fd3b169a86db0b84991a008232570e55cef84ed6332226ece7ab51"
     },
@@ -754,7 +754,7 @@
         "plugin_packs/color-reveal/thumb-gallery.webp",
         "plugin_packs/color-reveal/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/color-reveal-0.1.4/ColorReveal.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/color-reveal-0.1.4/ColorReveal.zip",
       "size": 227464,
       "checksum": "9e93a133327873cdab0707795ba8d61d5297ecfd3bc67345b0088266dfac50eb"
     },
@@ -772,7 +772,7 @@
         "plugin_packs/endless-stairs/thumb-turn.webp",
         "plugin_packs/endless-stairs/thumb-stop.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/endless-stairs-0.1.3/EndlessStairs.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/endless-stairs-0.1.3/EndlessStairs.zip",
       "size": 313304,
       "checksum": "aeb23ba259aac3acf46446265ebabc8fe6a81b33c9c8c9da3d06d8e1bc174a09"
     },
@@ -790,7 +790,7 @@
         "plugin_packs/photo-scanner/thumb-green.webp",
         "plugin_packs/photo-scanner/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-scanner-0.1.2/PhotoScanner.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-scanner-0.1.2/PhotoScanner.zip",
       "size": 305863,
       "checksum": "ca2aa8fa69841c223b16e24af8f3038bbf63ef14e36a2341514def2ab46d8a67"
     },
@@ -808,7 +808,7 @@
         "plugin_packs/satellite-swarm/thumb-far.webp",
         "plugin_packs/satellite-swarm/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/satellite-swarm-0.1.4/SatelliteSwarm.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/satellite-swarm-0.1.4/SatelliteSwarm.zip",
       "size": 214011,
       "checksum": "40090edad2342bd1fb9c9251df833edf4e3b68d124dc2c57eb61079be7a3dfb4"
     },
@@ -828,7 +828,7 @@
         "plugin_packs/life-lines/thumb-dark.webp",
         "plugin_packs/life-lines/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/life-lines-0.1.9/LifeLines.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/life-lines-0.1.9/LifeLines.zip",
       "size": 181153,
       "checksum": "53c7836e9bda284f25dde2c33857b2ca3170a6709d790cb2c42eedf6e5dd26ca"
     },
@@ -848,7 +848,7 @@
         "plugin_packs/calendar-page/thumb-night.webp",
         "plugin_packs/calendar-page/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/calendar-page-0.1.8/CalendarPage.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/calendar-page-0.1.8/CalendarPage.zip",
       "size": 273357,
       "checksum": "3136e399b97d0c026b7d529a489094c98d0685b427560f694729d79de60989fa"
     },
@@ -868,7 +868,7 @@
         "plugin_packs/comic-day/thumb-cover.webp",
         "plugin_packs/comic-day/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/comic-day-0.1.6/ComicDay.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/comic-day-0.1.6/ComicDay.zip",
       "size": 256965,
       "checksum": "c54f7966fa0e749dc5c2f303498645b8ee995ae738341ec59f159b888163a33d"
     },
@@ -885,7 +885,7 @@
         "plugin_packs/what-the-world-writes/thumb-goal.webp",
         "plugin_packs/what-the-world-writes/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/what-the-world-writes-0.1.2/WhatTheWorldWrites.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/what-the-world-writes-0.1.2/WhatTheWorldWrites.zip",
       "size": 108900,
       "checksum": "ee6a748e4c97c183a2db40b2a00a64cdfda2155e1b8e21a556070fc095adac0b"
     },
@@ -902,7 +902,7 @@
         "plugin_packs/photo-stories/thumb-scene.webp",
         "plugin_packs/photo-stories/thumb-overlay.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-stories-0.2.0/PhotoStories.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-stories-0.2.0/PhotoStories.zip",
       "size": 213590,
       "checksum": "7aedff7638a3469923f2d7818880091beef2b25d8d49fd404054729825d77901"
     },
@@ -921,7 +921,7 @@
         "plugin_packs/photo-particles/thumb-snow.webp",
         "plugin_packs/photo-particles/thumb-storm.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-particles-0.1.9/PhotoParticles.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-particles-0.1.9/PhotoParticles.zip",
       "size": 151361,
       "checksum": "80757fa80e8a920c1a405f9e0c050ff34ca80da1dd68ebfea104af111f837f22"
     },
@@ -940,7 +940,7 @@
         "plugin_packs/travel-guide/thumb-history.webp",
         "plugin_packs/travel-guide/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/travel-guide-0.1.7/TravelGuide.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/travel-guide-0.1.7/TravelGuide.zip",
       "size": 263443,
       "checksum": "858dfe15087d3142e9fb1c6506b80e513bef68594b94f0723326f4d510b0cee7"
     },
@@ -959,7 +959,7 @@
         "plugin_packs/music-quiz/thumb-reveal.webp",
         "plugin_packs/music-quiz/thumb-final.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/music-quiz-0.1.6/MusicQuiz.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/music-quiz-0.1.6/MusicQuiz.zip",
       "size": 317521,
       "checksum": "0bcaf34de575cf296d9b4d033bcd6b850b5a050b70c74fc2f60bfc9e9b10b0ba"
     },
@@ -979,7 +979,7 @@
         "plugin_packs/photo-gala/thumb-phone.webp",
         "plugin_packs/photo-gala/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-gala-0.1.7/PhotoGala.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-gala-0.1.7/PhotoGala.zip",
       "size": 3097308,
       "checksum": "0303db24246ea6c714540162b387d3e93ee7dd443d84300c54b6c4851e32cd1c"
     },
@@ -999,7 +999,7 @@
         "plugin_packs/trivia-night/thumb-result.webp",
         "plugin_packs/trivia-night/thumb-lobby.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/trivia-night-0.1.9/TriviaNight.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/trivia-night-0.1.9/TriviaNight.zip",
       "size": 425175,
       "checksum": "cbe7dd1ba7c31d0573feaec3b82d47abdf83c5367cbe32c5f45476de82d5ed5d"
     },
@@ -1018,7 +1018,7 @@
         "plugin_packs/gift-roulette/thumb-reveal.webp",
         "plugin_packs/gift-roulette/thumb-result.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/gift-roulette-0.1.3/GiftRoulette.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/gift-roulette-0.1.3/GiftRoulette.zip",
       "size": 258216,
       "checksum": "0e42836d65abc52fd4a8492972a7ad9277bd17e36a220903591aaf8169ab3feb"
     },
@@ -1036,7 +1036,7 @@
         "plugin_packs/living-planet/thumb-quake.webp",
         "plugin_packs/living-planet/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/living-planet-0.1.7/LivingPlanet.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/living-planet-0.1.7/LivingPlanet.zip",
       "size": 1604494,
       "checksum": "73f6c6092ee26256569eb545b10127a1ba96eb54f400cdce43d0f7a5df9545a2"
     },
@@ -1057,7 +1057,7 @@
         "plugin_packs/photobomber/thumb-phone.webp",
         "plugin_packs/photobomber/thumb-figures.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photobomber-0.1.11/Photobomber.zip",
+      "download_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photobomber-0.1.11/Photobomber.zip",
       "size": 323460,
       "checksum": "8df45fce27ae839f6fdbd288237338c51c698f35f59b99baf567b95b420d030d"
     }

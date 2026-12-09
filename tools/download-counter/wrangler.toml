@@ -1,0 +1,9 @@
+name = "dynaframe-downloads"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dynaframe-downloads"
+database_id = "8b59b069-058a-4259-810d-f1f26525dee4"
