@@ -1,7 +1,7 @@
 // Jans DynaFrame Store: Download-Zähler mit Land.
 // Aufruf:  /p/<pack-id>-<version>/<Datei>.zip  (öffentlicher Store)
 //          /t/<pack-id>-<version>/<Datei>.zip  (Test-Store)
-// Zählt Paket, Version, Land und Tag und leitet sofort auf das GitHub-Release weiter.
+// Zählt Paket, Version, Land und Tag und reicht die Datei vom GitHub-Release direkt durch (kein Redirect).
 // Gespeichert wird KEINE IP-Adresse.
 // Statistik: /stats (HTML), /stats.json (Daten). Optional mit Secret STATS_KEY: /stats?key=...
 
@@ -102,12 +102,41 @@ export default {
     if (parts.length === 3 && REPOS[parts[0]] && SAFE.test(parts[1]) && SAFE.test(parts[2]) && parts[2].toLowerCase().endsWith(".zip")) {
       const target = `https://github.com/${REPOS[parts[0]]}/releases/download/${parts[1]}/${parts[2]}`;
       const m = TAG.exec(parts[1]);
-      if (request.method === "GET" && m) {
+      if (request.method === "OPTIONS") {
+        return new Response(null, { status: 204, headers: {
+          "access-control-allow-origin": "*", "access-control-allow-methods": "GET, HEAD, OPTIONS",
+          "access-control-allow-headers": "*", "access-control-max-age": "86400" } });
+      }
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return new Response("Method not allowed", { status: 405, headers: { allow: "GET, HEAD, OPTIONS" } });
+      }
+      // Kein Redirect mehr: manche DynaFrame-Builds folgen 302 nicht. Datei wird durchgereicht.
+      const range = request.headers.get("range");
+      const up = await fetch(target, { method: request.method, redirect: "follow",
+        headers: range ? { range } : {} });
+      const headers = new Headers({
+        "content-type": up.headers.get("content-type") || "application/zip",
+        "cache-control": "no-store",
+        "access-control-allow-origin": "*",
+        "access-control-expose-headers": "*",
+        "content-disposition": `attachment; filename="${parts[2]}"`,
+      });
+      for (const h of ["content-length", "content-range", "accept-ranges", "etag", "last-modified"]) {
+        const v = up.headers.get(h);
+        if (v) headers.set(h, v);
+      }
+      if (!up.ok) {
+        return new Response(request.method === "HEAD" ? null : `Upstream ${up.status}\n`, {
+          status: up.status, headers: { "content-type": "text/plain", "cache-control": "no-store", "access-control-allow-origin": "*" } });
+      }
+      // Gezählt wird nur ein erfolgreicher GET; Range-Fortsetzungen (nicht ab Byte 0) nicht doppelt.
+      const firstPart = !range || /^bytes=0-/.test(range.trim());
+      if (request.method === "GET" && m && firstPart) {
         const country = (request.cf && request.cf.country) || "XX";
         // Zählen darf den Download nie aufhalten oder kaputt machen.
         ctx.waitUntil(count(env, parts[0], m[1], m[2], country).catch((e) => console.log("count failed", e)));
       }
-      return Response.redirect(target, 302);
+      return new Response(request.method === "HEAD" ? null : up.body, { status: up.status, headers });
     }
 
     if (parts.length === 0) return new Response("Jans DynaFrame Store download counter. Stats: /stats\n");
