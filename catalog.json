@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-09T21:25:56Z",
+  "generated": "2026-12-10T07:40:04Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1137,6 +1137,22 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/neon-weather-clock-0.1.1/NeonWeatherClock.zip",
       "size": 142490,
       "checksum": "b4c0798a37eae97e818f8b741e025b3a58d39da56bdbbc00137dd6b368d9b158"
+    },
+    {
+      "id": "home-assistant-live",
+      "type": "integration",
+      "title": "Home Assistant Live",
+      "author": "Jan",
+      "description": "Shows what happens at home the moment it happens: a window or door opens, someone rings the doorbell (with the camera picture), the washing machine is done. Connects to your own Home Assistant with its address and a long-lived access token, finds windows, doors, doorbell and appliances by itself, and hands the screen back to your playlist afterwards. German, English or Spanish.",
+      "version": "0.1.4",
+      "updated": "2026-12-10T07:40:04Z",
+      "thumbnails": [
+        "plugin_packs/home-assistant-live/thumb.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/home-assistant-live-0.1.4/HomeAssistantLive.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/t/home-assistant-live-0.1.4/HomeAssistantLive.zip",
+      "size": 93674,
+      "checksum": "0a8c1209364d012f43347f099b8bb9ebb6c57bdd47a7d481b73f724c5cb98ad8"
     }
   ]
 }
