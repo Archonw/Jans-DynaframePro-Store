@@ -15,4 +15,4 @@ Läuft im Cloudflare-Konto von Jan unter `https://dynaframe-downloads.store-geo-
 cd tools/download-counter && npx wrangler deploy
 ```
 
-`download_url` im Katalog setzt `tools/pack_releases.py` (Konstante `COUNTER`). Leer setzen = wieder direkt auf GitHub.
+`tracking_url` im Katalog setzt `tools/pack_releases.py` (Konstante `COUNTER`); `download_url` bleibt immer GitHub.

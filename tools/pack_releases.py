@@ -17,7 +17,8 @@ STORE = "DynaframPro/Jans-store" if os.path.isdir("DynaframPro/Jans-store") else
 CATALOG = f"{STORE}/catalog.json"
 REPO = os.environ.get("GITHUB_REPOSITORY", "Archonw/Jans-DynaframePro-Store")
 # Download-Zähler mit Land (Cloudflare Worker, tools/download-counter/): zählt Paket, Version,
-# Land und leitet per 302 auf genau das GitHub Release weiter. Leer = direkt auf GitHub.
+# Land und leitet per 302 auf genau das GitHub Release weiter. Steht als tracking_url im
+# Katalog, download_url bleibt GitHub. Leer = kein tracking_url mehr setzen.
 COUNTER = os.environ.get("DOWNLOAD_COUNTER", "https://dynaframe-downloads.store-geo-counter.workers.dev")
 COUNTER_STORE = {"Archonw/Jans-DynaframePro-Store": "p", "Archonw/Dynaframe-Testing": "t"}
 
@@ -71,8 +72,6 @@ def main():
                 failed = True
                 continue
         url = f"https://github.com/{REPO}/releases/download/{tag}/{name}"
-        if COUNTER and REPO in COUNTER_STORE:
-            url = f"{COUNTER.rstrip('/')}/{COUNTER_STORE[REPO]}/{tag}/{name}"
         if p["download_url"] != url:
             old = f'"download_url": "{p["download_url"]}"'
             if text.count(old) != 1:
@@ -81,6 +80,29 @@ def main():
                 continue
             text = text.replace(old, f'"download_url": "{url}"')
             print(f"{tag}: download_url -> {url}")
+        # tracking_url: DynaFrame lädt zuerst hierüber (Zähler) und fällt bei einem Fehler
+        # selbst auf download_url (GitHub) zurück. Installationen hängen so nie am Zähler.
+        if COUNTER and REPO in COUNTER_STORE:
+            turl = f"{COUNTER.rstrip('/')}/{COUNTER_STORE[REPO]}/{tag}/{name}"
+            if p.get("tracking_url") != turl:
+                line = f'"download_url": "{url}",'
+                if "tracking_url" in p:
+                    old = f'"tracking_url": "{p["tracking_url"]}"'
+                    ok = text.count(old) == 1
+                    if ok:
+                        text = text.replace(old, f'"tracking_url": "{turl}"')
+                elif text.count(line) == 1:
+                    i = text.index(line)
+                    indent = text[text.rindex("\n", 0, i) + 1:i]
+                    text = text.replace(line, f'{line}\n{indent}"tracking_url": "{turl}",')
+                    ok = True
+                else:
+                    ok = False
+                if not ok:
+                    print(f"{tag}: tracking_url nicht eindeutig setzbar", file=sys.stderr)
+                    failed = True
+                    continue
+                print(f"{tag}: tracking_url -> {turl}")
     json.loads(text)
     if text != open(CATALOG, encoding="utf-8").read():
         open(CATALOG, "w", encoding="utf-8").write(text)
