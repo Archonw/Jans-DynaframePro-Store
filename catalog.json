@@ -1150,7 +1150,7 @@
         "plugin_packs/home-assistant-live/thumb.webp"
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/home-assistant-live-0.1.4/HomeAssistantLive.zip",
-      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/t/home-assistant-live-0.1.4/HomeAssistantLive.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/home-assistant-live-0.1.4/HomeAssistantLive.zip",
       "size": 93674,
       "checksum": "0a8c1209364d012f43347f099b8bb9ebb6c57bdd47a7d481b73f724c5cb98ad8"
     }
