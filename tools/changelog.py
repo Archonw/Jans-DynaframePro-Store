@@ -167,7 +167,8 @@ def notes(pid, version, prev=None, with_about=None):
 def gh_api(*args):
     r = subprocess.run(["gh", "api", *args], capture_output=True, text=True)
     if r.returncode != 0:
-        raise RuntimeError(r.stderr.strip())
+        # gh schreibt die Antwort von GitHub (mit den Details zu "Validation Failed") nach stdout
+        raise RuntimeError(" ".join(x for x in (r.stderr.strip(), r.stdout.strip()[:500]) if x))
     return json.loads(r.stdout) if r.stdout.strip() else None
 
 
@@ -196,7 +197,7 @@ def sync_releases():
         pid, ver = split_tag(r["tag_name"], ids)
         if pid:
             by_pack.setdefault(pid, []).append((ver, r))
-    n = 0
+    n, failed = 0, []
     for pid, items in by_pack.items():
         if not path(pid).exists():
             continue
@@ -205,10 +206,16 @@ def sync_releases():
             prev = items[i - 1][0] if i else None
             body = notes(pid, ver, prev)
             if (r.get("body") or "").strip() != body.strip():
-                gh_api("-X", "PATCH", f"repos/{REPO}/releases/{r['id']}", "-f", f"body={body}")
+                try:
+                    gh_api("-X", "PATCH", f"repos/{REPO}/releases/{r['id']}", "-f", f"body={body}")
+                except RuntimeError as exc:
+                    # Ein einzelnes kaputtes Release (z. B. 422) soll die anderen nicht aufhalten (11.12.2026)
+                    failed.append(r["tag_name"])
+                    print(f"::warning::{r['tag_name']}: Release-Text nicht gesetzt: {exc}")
+                    continue
                 n += 1
                 print(f"{r['tag_name']}: Release-Text aktualisiert")
-    print(f"{n} Release-Texte aktualisiert")
+    print(f"{n} Release-Texte aktualisiert" + (f", {len(failed)} fehlgeschlagen: {', '.join(failed)}" if failed else ""))
 
 
 def main():
