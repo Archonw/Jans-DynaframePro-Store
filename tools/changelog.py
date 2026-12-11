@@ -209,6 +209,16 @@ def sync_releases():
                 try:
                     gh_api("-X", "PATCH", f"repos/{REPO}/releases/{r['id']}", "-f", f"body={body}")
                 except RuntimeError as exc:
+                    twins = [x for x in rels if x["tag_name"] == r["tag_name"] and x["id"] != r["id"]]
+                    unused = all(not a.get("download_count") for a in r.get("assets") or [])
+                    if "already_exists" in str(exc) and twins and unused:
+                        # Doppeltes Release zum selben Tag (gleichzeitige Workflow-Laeufe am 07.12.2026):
+                        # GitHub laesst es nicht mehr bearbeiten. Das ungenutzte Doppel wird entfernt,
+                        # das andere Release mit derselben ZIP bleibt.
+                        gh_api("-X", "DELETE", f"repos/{REPO}/releases/{r['id']}")
+                        rels.remove(r)
+                        print(f"{r['tag_name']}: doppeltes Release {r['id']} entfernt (bleibt: {twins[0]['id']})")
+                        continue
                     # Ein einzelnes kaputtes Release (z. B. 422) soll die anderen nicht aufhalten (11.12.2026)
                     failed.append(r["tag_name"])
                     print(f"::warning::{r['tag_name']}: Release-Text nicht gesetzt: {exc}")
