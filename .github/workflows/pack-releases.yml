@@ -16,6 +16,11 @@ on:
 permissions:
   contents: write
 
+# Nie zwei Laeufe gleichzeitig: sonst legen beide dasselbe Release an (Doppel-Releases im Test-Store am 07.12.2026)
+concurrency:
+  group: pack-releases
+  cancel-in-progress: false
+
 jobs:
   releases:
     runs-on: ubuntu-latest
