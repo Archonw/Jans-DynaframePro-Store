@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-11T07:40:06Z",
+  "generated": "2026-12-11T20:11:31Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -13,16 +13,16 @@
       "type": "integration",
       "title": "Playlist Button",
       "author": "Jan",
-      "description": "Playlist menu on the screen: open it, pick a playlist and start it with the TV remote (HDMI-CEC), a keyboard/USB remote or a GPIO button. Shows as its own screen, also over scenes, with font, size, colours and background adjustable on the plugin page. New: a menu for your DynaFrame automations on a key of your choice, and any remote key (colour keys, digits) can run an automation, start a playlist or open a menu, and one key can switch off all your frames at once.",
-      "version": "1.12.7",
-      "updated": "2026-12-02T21:32:07Z",
+      "description": "Playlist menu on the screen: open it, pick a playlist, a scene or a game and start it with the TV remote (HDMI-CEC), a keyboard/USB remote or a GPIO button. Shows as its own screen, also over scenes, with font, size, colours and background adjustable on the plugin page. New: a menu for your DynaFrame automations on a key of your choice, and any remote key (colour keys, digits) can run an automation, start a playlist or open a menu, and one key can switch off all your frames at once.",
+      "version": "1.17.0",
+      "updated": "2026-12-11T20:11:31Z",
       "thumbnails": [
         "plugin_packs/playlist-button/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/playlist-button-1.12.7/playlist-button.zip",
-      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/playlist-button-1.12.7/playlist-button.zip",
-      "size": 572909,
-      "checksum": "a1e57b9ecf0421c8ed02fa3fa30465f9f2e24d8bd6f04e4f534d23e69293b9df"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/playlist-button-1.17.0/playlist-button.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/playlist-button-1.17.0/playlist-button.zip",
+      "size": 586117,
+      "checksum": "7f5549d4363c4f1f515f073aaebe0f6b644d48cd435c8d482484949adcb1e6e2"
     },
     {
       "id": "webpage-button",
