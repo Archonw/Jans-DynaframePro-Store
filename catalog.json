@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-10T07:40:04Z",
+  "generated": "2026-12-11T07:40:06Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1153,6 +1153,27 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/home-assistant-live-0.1.4/HomeAssistantLive.zip",
       "size": 93674,
       "checksum": "0a8c1209364d012f43347f099b8bb9ebb6c57bdd47a7d481b73f724c5cb98ad8"
+    },
+    {
+      "id": "gaming-stats",
+      "type": "integration",
+      "title": "Gaming Stats",
+      "author": "Jan",
+      "description": "Your gaming statistics from Steam, PlayStation, Xbox (via OpenXBL) and RetroAchievements on the frame: total playtime, this week against last week, most played games, latest and rarest achievements, when you play (weekday × hour), your year in months, streaks, pile of shame and records across all platforms. Gaming Stats keeps its own playtime diary, so trends appear that no platform shows. Optionally shown over the playlist on a schedule or when a new achievement, platinum trophy or 100 % comes in. Your keys stay on the frame. Installs the plugin together with its scene. English, German or Spanish.",
+      "version": "0.1.8",
+      "updated": "2026-12-11T07:40:06Z",
+      "thumbnails": [
+        "plugin_packs/gaming-stats/thumb.webp",
+        "plugin_packs/gaming-stats/thumb-week.webp",
+        "plugin_packs/gaming-stats/thumb-achievements.webp",
+        "plugin_packs/gaming-stats/thumb-rhythm.webp",
+        "plugin_packs/gaming-stats/thumb-year.webp",
+        "plugin_packs/gaming-stats/thumb-portrait.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/gaming-stats-0.1.8/GamingStats.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/gaming-stats-0.1.8/GamingStats.zip",
+      "size": 115092,
+      "checksum": "7a87818f50e191c02234d318734ab07f5c441901dd96537aa538cc0a3ece38c6"
     }
   ]
 }
