@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-11T20:11:31Z",
+  "generated": "2026-12-12T07:39:54Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1174,6 +1174,26 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/gaming-stats-0.1.8/GamingStats.zip",
       "size": 115092,
       "checksum": "7a87818f50e191c02234d318734ab07f5c441901dd96537aa538cc0a3ece38c6"
+    },
+    {
+      "id": "photo-booth",
+      "type": "integration",
+      "title": "Photo Booth",
+      "author": "Jan",
+      "description": "A party photo booth on your frame. Guests scan the QR code on the TV (no app needed) and their phone becomes the booth's remote: the TV counts down 3, 2, 1 for four photos in a row, with a flash and a live picture of the phone camera, then guests dress up the photos on their phone with over 130 stickers (St. Nicholas, Christmas, New Year, hats and wigs, glasses and moustaches, animal ears, speech bubbles and more) while the TV watches with a visible countdown, and the classic photo strip drops out of the slot. Every guest can download or share their strip right away. All strips land in their own 'Photo Booth' playlist and in DynaFrame's photo library. Several phones queue up in turn. Four strip styles (classic, black, film, party) and colour, black and white, sepia or retro filters, which guests may pick on their phone if you allow it, an optional name and event title on the strip, and a party mode that keeps the booth on the TV for the evening. Download all strips as a ZIP. Opens on its own with 'Allow takeover'. Phones connect on port 8145 (8146 for the live camera over https; the phone warns once about the frame's own certificate). Installs the plugin together with its scene. English, German or Spanish.",
+      "version": "0.1.13",
+      "updated": "2026-12-12T07:39:54Z",
+      "thumbnails": [
+        "plugin_packs/photo-booth/thumb.webp",
+        "plugin_packs/photo-booth/thumb-stickers.webp",
+        "plugin_packs/photo-booth/thumb-booth.webp",
+        "plugin_packs/photo-booth/thumb-phone.webp",
+        "plugin_packs/photo-booth/thumb-result.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-booth-0.1.13/PhotoBooth.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-booth-0.1.13/PhotoBooth.zip",
+      "size": 626722,
+      "checksum": "452cba6b2dde1d1ee1a1b0da5b0f427298892cecb892a802126c2b94a0f37319"
     }
   ]
 }
