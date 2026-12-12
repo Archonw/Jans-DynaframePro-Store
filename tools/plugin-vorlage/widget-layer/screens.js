@@ -1,10 +1,12 @@
 // "Where to show" picker for Jan's widget plugins (tools/plugin-vorlage/widget-layer/screens.js, 12.12.2026).
 // Page: <div id="Screens" class="screens"></div>, load this file before the page's own script, then on every
 // state: WidgetScreens.render(el("Screens"), state.screens, state.settings.Screens, langIndex, (v) => save({ Screens: v }));
+// Optional title: <span data-screens-title></span> next to the div (filled in the page language).
 // state.screens comes from the plugin: [{id: "main"}, {id: "rf:0", name: "Kitchen TV", enabled: true}, ...].
 "use strict";
 window.WidgetScreens = (() => {
   const T = {
+    title: ["Wo anzeigen", "Where to show", "Dónde mostrar"],
     main: ["Hauptbildschirm (dieser Rahmen)", "Main screen (this frame)", "Pantalla principal (este marco)"],
     off: ["ausgeschaltet", "switched off", "apagado"],
     none: ["Keine Remote Frames eingerichtet. Die gibt es in DynaFrame unter Remote Frames.",
@@ -17,6 +19,8 @@ window.WidgetScreens = (() => {
   function render(box, screens, value, lang, onChange) {
     if (!box) return;
     const li = Math.max(0, Math.min(2, Number(lang) || 0));
+    const title = box.parentElement && box.parentElement.querySelector("[data-screens-title]");
+    if (title) title.textContent = T.title[li];
     const picked = String(value || "main").split(",").map((s) => s.trim()).filter(Boolean);
     const list = (screens && screens.length ? screens : [{ id: "main" }]);
     const sig = JSON.stringify([list, picked, li]);
