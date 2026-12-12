@@ -87,3 +87,15 @@ def test_on_screen(seconds):
 
 ## Disabled widget plugins free their place (07.12.2026, Jan)
 Disabling a plugin in DynaFrame kills it at once, so its widget element stayed in the shared overlay and kept one of the 3 places. When a widget wants on and the overlay already holds 3 widgets, `_drop_disabled()` reads GET /plugins once and takes out the elements of our widget plugins whose row has `enabled: false` (matched by plugin name or store pack id); the waiting widget then takes the place on its next try (every 5 min while full). The disabled plugin puts its widget back itself when enabled again, if there is room. /plugins is only read when the overlay is full.
+
+## Wo anzeigen: Hauptbildschirm und Remote Frames (12.12.2026, Jan)
+
+Statt nur Ja/Nein wählt man auf der Plugin-Seite, **wo** das Widget läuft: Hauptbildschirm (der Rahmen selbst) und/oder einzelne Remote Frames.
+
+- Setting `Screens` (Text, Standard `"main"`, sonst z. B. `"main,rf:0,rf:3"`), säubern mit `widget_layer.clean_screens(raw)`.
+- `WidgetLayer(..., screens=lambda: settings()["Screens"])`. `"main"` = gemeinsames Design wie bisher (für alles zugewiesen). `"rf:<id>"` = Remote Frame: jeder bekommt ein **eigenes** Design „DynaFrame widgets Remote Frame <id>“ (`remote_design(id)`), nur mit den Widgets, die für ihn angekreuzt sind. Das Plugin schaltet beim Remote Frame „Show overlay“ ein und setzt dieses Design (`PUT /remote-frame/frames/<id>` mit der ganzen Definition aus `GET /remote-frame/settings`). Das Overlay, das der Remote Frame vorher hatte, wird übernommen (seine Ebenen bleiben) und vom letzten Widget wieder zurückgestellt. Stand in `layer.json` unter `remote`.
+- Remote Frames verwalten Overlays selbst (nicht über die Zuweisungen), deshalb taucht „DynaFrame widgets“ dort erst auf, wenn ein Widget es angelegt hat.
+- `LAYER.remote_frames()` liefert die Liste für die Seite (60 s Cache). Im State: `"screens": [{"id": "main"}] + LAYER.remote_frames()`.
+- Seite: `screens.js` (kopiert `apply.py` mit) laden, `<div id="Screens" class="screens"></div>` in die Bildschirm-Karte, bei jedem State `WidgetScreens.render(el("Screens"), state.screens, s.Screens, LANGS.indexOf(s.Language), (v) => save({ Screens: v }))`. Mindestens ein Bildschirm bleibt angekreuzt. Änderung an `Screens` löst `sync_layer()` aus wie `ShowOnScreen`.
+- `check()` prüft auch die Remote Frames. Testknopf (`show_for`) zeigt auf allen gewählten Bildschirmen.
+- Referenz: Neon Weather Clock 0.1.3.

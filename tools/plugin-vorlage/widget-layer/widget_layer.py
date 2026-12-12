@@ -26,6 +26,12 @@ Use (in plugin.py):
     LAYER.show_for(20)    # test button while switched off: on for 20 s, then off again
     LAYER.end_leftover_test()  # at start while switched off (plugin was stopped during a test)
 where layer_for_values(orientation) returns the widget element for "landscape"/"portrait".
+
+Where to show (Jan, 12.12.2026): optional screens=lambda: ["main", "rf:1", ...]. "main" = the frame's own
+screen (shared design, assigned to everything, as above). "rf:<id>" = a Remote Frame: each Remote Frame gets
+its own design "DynaFrame widgets Remote Frame <id>" holding only the widgets picked for it, set as that
+Remote Frame's overlay (its overlay that ran before is taken as base and restored by the last widget out).
+LAYER.remote_frames() lists the Remote Frames for the plugin page. Without screens= it is ["main"].
 """
 
 import fcntl
@@ -48,6 +54,25 @@ LEGACY_NAMES = ["FootballScoreWidget", "AmericanFootballScoreWidget", "BiathlonS
                 "HomeAssistantWidget", "NfcTagWidget", "InfoAlertsWidget", "SystemLoadWidget",
                 "NeonWeatherClock"]
 LEGACY_IDS = {hashlib.md5(f"{n}.design".encode()).hexdigest() for n in LEGACY_NAMES}
+MAIN = "main"
+
+
+def remote_design(frame_id):
+    """(design id, name, folder) of the widgets design of one Remote Frame."""
+    design_id = hashlib.md5(f"jans-widgets.remote-frame-{frame_id}".encode()).hexdigest()
+    return design_id, f"DynaFrame widgets Remote Frame {frame_id}", \
+        f"User/dynaframe-widgets-remote-frame-{frame_id}-{design_id}"
+
+
+def clean_screens(raw):
+    """Setting value (list or "main,rf:1") -> list of screen ids, in order, without doubles."""
+    items = raw if isinstance(raw, (list, tuple)) else str(raw or "").split(",")
+    out = []
+    for item in items:
+        item = str(item).strip().lower()
+        if (item == MAIN or (item.startswith("rf:") and item[3:].isdigit())) and item not in out:
+            out.append(item)
+    return out
 
 
 def _field(obj, name):
@@ -83,11 +108,13 @@ class WidgetLayer:
     MAX_WIDGETS = 3          # when full, widgets of disabled plugins are taken out (_drop_disabled)
 
     def __init__(self, engine_call, log, layer_id, element, legacy_design_ids=(), own_state=None, shared_dir=None,
-                 on_result=None, avoid_overlap=False):
+                 on_result=None, avoid_overlap=False, screens=None):
         self.call = engine_call
         self.log = log
         self.layer_id = layer_id
         self.element = element
+        self.screens = screens          # optional: callable -> ["main", "rf:<id>", ...] (where to show)
+        self._frames_cache = (0.0, [])
         self.own_legacy = set(legacy_design_ids)
         self.legacy = self.own_legacy | LEGACY_IDS
         self.own_state = Path(own_state) if own_state else None
@@ -172,22 +199,23 @@ class WidgetLayer:
     def _mine(self, element):
         return str(_field(element, "id") or "") == self.layer_id
 
-    def _save(self, elements):
+    def _save(self, elements, design=(DESIGN_ID, DESIGN_NAME, DESIGN_DIR)):
+        design_id, name, folder = design
         for orientation in CANVASES:
-            config = {"DesignId": DESIGN_ID,
-                      "VariantId": hashlib.md5(f"{DESIGN_ID}-{orientation}".encode()).hexdigest(),
-                      "Name": DESIGN_NAME, "Description": "Shared by Jan's widget plugins. Switch widgets on and off "
-                                                          "on their plugin pages.",
+            config = {"DesignId": design_id,
+                      "VariantId": hashlib.md5(f"{design_id}-{orientation}".encode()).hexdigest(),
+                      "Name": name, "Description": "Shared by Jan's widget plugins. Switch widgets on and off "
+                                                   "on their plugin pages.",
                       "Orientation": orientation, "Elements": elements.get(orientation) or []}
-            answer = self.call("POST", "/overlay/save", {"Config": config, "FileName": f"{DESIGN_DIR}/{orientation}.json"})
+            answer = self.call("POST", "/overlay/save", {"Config": config, "FileName": f"{folder}/{orientation}.json"})
             # The engine may answer HTTP 200 with {"success": false, ...}: that is a failed save, too.
             if isinstance(answer, dict) and (answer.get("success") is False or answer.get("Success") is False):
                 raise RuntimeError(f"Saving the shared overlay ({orientation}) was refused: {json.dumps(answer)[:300]}")
 
-    def _verify(self, on):
+    def _verify(self, on, design_id=DESIGN_ID):
         """Read the design back: is our element really in it (or really gone)? Küche 06.12.2026: a save
         reported success but the file kept its old elements."""
-        for orientation, elements in self._elements(DESIGN_ID).items():
+        for orientation, elements in self._elements(design_id).items():
             if any(self._mine(e) for e in elements) != on:
                 raise RuntimeError(f"The shared overlay ({orientation}) did not take the change; trying again.")
 
@@ -253,6 +281,133 @@ class WidgetLayer:
         "es": "En el marco {s} s como prueba; después desaparece. Para que se quede, activa el widget en la "
               "pantalla más arriba.",
     }
+
+    # ---- Remote Frames (Jan, 12.12.2026) ---------------------------------------
+    def _frames(self, fresh=False):
+        """Remote Frame definitions from the engine (GET /remote-frame/settings)."""
+        at, frames = self._frames_cache
+        if fresh or time.time() - at > 60:
+            data = self.call("GET", "/remote-frame/settings") or {}
+            frames = [f for f in (_field(data, "frames") or []) if isinstance(f, dict) and _field(f, "id") is not None]
+            self._frames_cache = (time.time(), frames)
+        return frames
+
+    def remote_frames(self):
+        """For the plugin page: [{"id": "rf:<n>", "name": ..., "enabled": bool}]; [] if there are none."""
+        try:
+            return [{"id": f"rf:{_field(f, 'id')}", "name": str(_field(f, "name") or f"Remote Frame {_field(f, 'id')}"),
+                     "enabled": _field(f, "enabled") is not False} for f in self._frames()]
+        except Exception:  # noqa: BLE001
+            return []
+
+    def _set_frame_overlay(self, frame, enabled, design_id):
+        """PUT the whole Remote Frame definition back with only the overlay changed (keeps all other fields)."""
+        body = dict(frame)
+        for key in list(body):
+            if key.lower() == "overlayenabled":
+                body.pop(key)
+            if key.lower() == "overlaydesignid":
+                body.pop(key)
+        body["overlayEnabled"], body["overlayDesignId"] = bool(enabled), design_id
+        fid = _field(frame, "id")
+        for attempt in range(6):        # a freshly saved design can take a few seconds until the engine lists it
+            try:
+                self.call("PUT", f"/remote-frame/frames/{fid}", body)
+                return
+            except Exception:  # noqa: BLE001
+                if attempt == 5:
+                    raise
+                time.sleep(2)
+
+    def _ours(self, element):
+        return str(_field(element, "$type") or "") == "widget" and (
+            str(_field(element, "pluginName") or "") in LEGACY_NAMES or str(_field(element, "id") or "") in self.NAMES)
+
+    def _sync_remote(self, wanted, test=False):
+        """Put our element into the widgets design of every Remote Frame in `wanted` ("rf:<id>") and take it out
+        of all others. Remote Frames have their own overlay switch + design (not the assignments)."""
+        shared = _read(self.state_file, {}) or {}
+        remote = shared.get("remote") or {}
+        if not wanted and not any(self.layer_id in (st.get("members") or []) for st in remote.values()):
+            return                              # never on a Remote Frame: no engine call at all
+        try:
+            frames = self._frames(fresh=True)
+        except Exception:  # noqa: BLE001
+            if not wanted:
+                return                          # engine without Remote Frames: nothing to take off
+            raise
+        errors = []
+        for frame in frames:
+            fid = _field(frame, "id")
+            key = f"rf:{fid}"
+            design = remote_design(fid)
+            did = design[0]
+            st = remote.setdefault(str(fid), {})
+            members = [m for m in st.get("members") or [] if m != self.layer_id]
+            current = _field(frame, "overlayDesignId") if _field(frame, "overlayEnabled") else None
+            try:
+                if key in wanted:
+                    if current == did:
+                        base = self._elements(did)
+                    else:
+                        # The Remote Frame shows another overlay (or none): it becomes the base, restored later.
+                        base = self._elements(current) if current else {}
+                        st["prevEnabled"] = bool(_field(frame, "overlayEnabled"))
+                        st["prevDesign"] = _field(frame, "overlayDesignId")
+                        members = []
+                    for orientation in CANVASES:
+                        els = [e for e in base.get(orientation, []) if not self._mine(e)]
+                        els.append(self.element(orientation))
+                        base[orientation] = els
+                    self._save(base, design)
+                    self._verify(True, did)
+                    if current != did:
+                        self._set_frame_overlay(frame, True, did)
+                    members.append(self.layer_id)
+                    self.log(f"Widget {self.layer_id} is on Remote Frame {fid} ({len(members)} widget(s) there).")
+                elif current == did:
+                    base = self._elements(did)
+                    if any(self._mine(e) for els in base.values() for e in els):
+                        for orientation in CANVASES:
+                            base[orientation] = [e for e in base.get(orientation, []) if not self._mine(e)]
+                        self._save(base, design)
+                        self.log(f"Widget {self.layer_id} taken off Remote Frame {fid}.")
+                    if not members and not any(self._ours(e) for els in base.values() for e in els):
+                        self._set_frame_overlay(frame, st.get("prevEnabled", False), st.get("prevDesign"))
+                        self.log(f"Last widget off Remote Frame {fid}: its overlay from before is back.")
+                        st.pop("prevEnabled", None)
+                        st.pop("prevDesign", None)
+            except Exception as exc:  # noqa: BLE001
+                errors.append(exc)
+            st["members"] = members
+        # Remote Frames that were deleted: forget them.
+        ids = {str(_field(f, "id")) for f in frames}
+        shared = _read(self.state_file, {}) or {}
+        shared["remote"] = {k: v for k, v in remote.items() if k in ids}
+        _write(self.state_file, shared)
+        missing = [w for w in wanted if w[3:] not in ids]
+        if missing:
+            self.log(f"Remote Frame(s) {', '.join(missing)} no longer exist: skipped.", "warning")
+        if errors:
+            raise errors[0]
+
+    def _remote_ok(self):
+        """Switched on: is our element in the design of every Remote Frame it should be on, and is that design
+        the Remote Frame's overlay?"""
+        wanted = [s for s in self.wanted_screens() if s != MAIN]
+        if not wanted:
+            return True
+        frames = {f"rf:{_field(f, 'id')}": f for f in self._frames(fresh=True)}
+        for key in wanted:
+            frame = frames.get(key)
+            if frame is None:
+                continue
+            did = remote_design(_field(frame, "id"))[0]
+            if not _field(frame, "overlayEnabled") or _field(frame, "overlayDesignId") != did:
+                return False
+            if not any(self._mine(e) for els in self._elements(did).values() for e in els):
+                return False
+        return True
 
     def _lang(self):
         try:
@@ -376,7 +531,19 @@ class WidgetLayer:
             self.log(f"Overlay layer (leftover test): {exc}", "warning")
             return False
 
+    def wanted_screens(self):
+        try:
+            screens = clean_screens(self.screens() if callable(self.screens) else self.screens or [MAIN])
+        except Exception:  # noqa: BLE001
+            screens = [MAIN]
+        return screens or [MAIN]
+
     def _sync(self, on, test=False):
+        screens = self.wanted_screens() if on else []
+        self._sync_main(on and MAIN in screens, test)
+        self._sync_remote([s for s in screens if s != MAIN], test)
+
+    def _sync_main(self, on, test=False):
         shared = _read(self.state_file, {}) or {}
         was_testing = self.layer_id in (shared.get("testing") or [])
         testing = [m for m in shared.get("testing") or [] if m != self.layer_id]
@@ -533,12 +700,16 @@ class WidgetLayer:
         if self._retry is not None and self._retry.is_alive():
             return False                    # a retry is already waiting (e.g. the 3-widget limit)
         try:
-            current = _field(self._global(), "designId")
-            if current == DESIGN_ID and any(self._mine(e) for els in self._elements(DESIGN_ID).values() for e in els):
+            main_ok = True
+            if MAIN in self.wanted_screens():
+                current = _field(self._global(), "designId")
+                main_ok = current == DESIGN_ID and any(self._mine(e) for els in self._elements(DESIGN_ID).values()
+                                                       for e in els)
+            if main_ok and self._remote_ok():
                 return False
         except Exception:  # noqa: BLE001
             return False
         if not self._full:
-            self.log("The overlay for everything no longer shows the widget: putting it back.")
+            self.log("The widget is missing on a screen it should be on: putting it back.")
         self.sync(True)
         return True

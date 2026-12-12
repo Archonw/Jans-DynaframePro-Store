@@ -16,6 +16,7 @@ target = pack / "plugin" if (pack / "plugin" / "plugin.py").exists() else pack
 if not (target / "plugin.py").exists():
     sys.exit(f"{pack}: no plugin.py found")
 shutil.copyfile(HERE / "widget_layer.py", target / "widget_layer.py")
+shutil.copyfile(HERE / "screens.js", target / "screens.js")   # "Where to show" picker for the plugin page
 text = (target / "plugin.py").read_text(encoding="utf-8")
 print(f"{target}/widget_layer.py updated.")
 if "widget_layer.WidgetLayer(" not in text:
