@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-12T07:39:54Z",
+  "generated": "2026-12-13T07:40:57Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1194,6 +1194,23 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-booth-0.1.13/PhotoBooth.zip",
       "size": 626722,
       "checksum": "452cba6b2dde1d1ee1a1b0da5b0f427298892cecb892a802126c2b94a0f37319"
+    },
+    {
+      "id": "time-capsule",
+      "type": "integration",
+      "title": "Time Capsule",
+      "author": "Jan",
+      "description": "Letters to the future. On your phone you write a letter, add photos or record a voice message and pick the day it may be opened, for example your daughter's 18th birthday (in 1, 5 or 10 years, on a birthday or any date and time; scan the QR code, no app needed). You choose the colour and letter of the wax seal. Until then the frame shows a sealed envelope with recipient, sender and a live countdown, and nobody can see what is inside: the contents stay encrypted on the frame, not visible on the settings page or the phone either. On the day the seal breaks with a little bell fanfare, the envelope opens, the letter comes out line by line, then the photos and the voice message, and confetti at the end. Opens right in your normal slideshow (needs 'Allow takeover', waits for the morning during quiet hours) or the next time the playlist runs; optional countdown reminders now and then. Opened capsules stay readable on the plugin page. Phones connect on ports 8130/8131. Installs the plugin together with its scene. English, German or Spanish.",
+      "version": "0.1.10",
+      "updated": "2026-12-13T07:40:57Z",
+      "thumbnails": [
+        "plugin_packs/time-capsule/thumb-open.webp",
+        "plugin_packs/time-capsule/thumb-photo.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/time-capsule-0.1.10/TimeCapsule.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/time-capsule-0.1.10/TimeCapsule.zip",
+      "size": 403444,
+      "checksum": "2a5ccf551c6cf60c7a6e5239b7d9c04787e07496f067a8ed133f9aa0a6bbb44a"
     }
   ]
 }
