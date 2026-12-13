@@ -176,6 +176,40 @@ class WidgetLayer:
                                                   "orientation": None, "mode": mode, "designId": design_id,
                                                   "recursive": False})
 
+    def _orient_rows(self):
+        """Global assignments for ONE orientation (dfvm 13.12.2026: a "landscape only" row with mode none wins over
+        the row for both, so the widgets never showed although the shared design was assigned)."""
+        data = self.call("GET", "/overlay/assignments") or []
+        if isinstance(data, dict):
+            data = data.get("assignments") or []
+        return [r for r in data if _field(r, "scopeType") == "global" and _field(r, "orientation")]
+
+    def _set_orient(self, orientation, mode, design_id):
+        self.call("PUT", "/overlay/assignments", {"scopeType": "global", "scopeId": "global", "scopeLabel": "Everything",
+                                                  "orientation": orientation, "mode": mode, "designId": design_id,
+                                                  "recursive": False})
+
+    def _take_orient(self, shared):
+        """Point global per-orientation rows at the shared design; remember what they were (once)."""
+        prev = shared.setdefault("prevOrient", {})
+        for row in self._orient_rows():
+            orientation = str(_field(row, "orientation"))
+            if _field(row, "mode") == "overlay" and _field(row, "designId") == DESIGN_ID:
+                continue
+            prev.setdefault(orientation, [_field(row, "mode") or "none", _field(row, "designId")])
+            self._set_orient(orientation, "overlay", DESIGN_ID)
+            self.log(f"The overlay for {orientation} frames had its own setting; it now shows the widgets too.")
+
+    def _give_back_orient(self, shared):
+        for orientation, (mode, design_id) in (shared.pop("prevOrient", None) or {}).items():
+            try:
+                self._set_orient(orientation, mode, design_id)
+            except Exception as exc:  # noqa: BLE001
+                self.log(f"Could not restore the overlay for {orientation} frames: {exc}", "warning")
+
+    def _orient_ok(self):
+        return all(_field(r, "mode") == "overlay" and _field(r, "designId") == DESIGN_ID for r in self._orient_rows())
+
     def _master(self):
         data = self.call("GET", "/renderer/overlay/settings") or {}
         return bool(_field(data, "enabled")), str(_field(data, "current_overlay") or _field(data, "currentOverlay") or "")
@@ -613,6 +647,7 @@ class WidgetLayer:
             self._save(base)
             self._verify(True)
             self._assign_shared()
+            self._take_orient(shared)
             if not self._master()[0]:
                 self._set_master(True)
             self.log(f"Widget {self.layer_id} is in the shared overlay ({len(members)} widget(s) on).")
@@ -629,10 +664,12 @@ class WidgetLayer:
                     self.log("Last widget off: the overlay that ran before is back.")
                 if shared.get("prevEnabled") is False:
                     self._set_master(False)
+                self._give_back_orient(shared)
                 for key in ("prevMode", "prevDesign", "prevEnabled"):
                     shared.pop(key, None)
             else:
                 self.log(f"Widget {self.layer_id} taken out of the shared overlay.")
+            (shared.get("labels") or {}).pop(self.layer_id, None)
         shared["members"] = members
         _write(self.state_file, shared)
         if self.own_state:
@@ -721,8 +758,8 @@ class WidgetLayer:
             main_ok = True
             if MAIN in self.wanted_screens():
                 current = _field(self._global(), "designId")
-                main_ok = current == DESIGN_ID and any(self._mine(e) for els in self._elements(DESIGN_ID).values()
-                                                       for e in els)
+                main_ok = current == DESIGN_ID and self._orient_ok() and any(
+                    self._mine(e) for els in self._elements(DESIGN_ID).values() for e in els)
             if main_ok and self._remote_ok():
                 return False
         except Exception:  # noqa: BLE001
