@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-13T07:40:57Z",
+  "generated": "2026-12-13T07:50:36Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1204,8 +1204,14 @@
       "version": "0.1.10",
       "updated": "2026-12-13T07:40:57Z",
       "thumbnails": [
+        "plugin_packs/time-capsule/thumb.webp",
+        "plugin_packs/time-capsule/thumb-sealed.webp",
+        "plugin_packs/time-capsule/thumb-seal.webp",
         "plugin_packs/time-capsule/thumb-open.webp",
-        "plugin_packs/time-capsule/thumb-photo.webp"
+        "plugin_packs/time-capsule/thumb-letter.webp",
+        "plugin_packs/time-capsule/thumb-photo.webp",
+        "plugin_packs/time-capsule/thumb-finale.webp",
+        "plugin_packs/time-capsule/thumb-phone.webp"
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/time-capsule-0.1.10/TimeCapsule.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/time-capsule-0.1.10/TimeCapsule.zip",
