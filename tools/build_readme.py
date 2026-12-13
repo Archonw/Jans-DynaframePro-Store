@@ -27,6 +27,10 @@ SECTIONS = [
      "slideshow every few minutes or when something happens. All of them speak "
      "German, English and Spanish.", "Pack", "What it does", 220),
     ("plugin", "Plugins", None, "Pack", "What it does", 220),
+    ("widget", "Widgets",
+     "Overlay widgets: switch them on in their plugin page and they appear over the slideshow, or place them "
+     "yourself in Overlay Studio (Add Item > Widget). In the DynaFrame store they are under Widgets.",
+     "Widget", "What it shows", 220),
     ("magic-mirror-module", "Magic Mirror modules",
      "Add-ons for **Dynaframe's Magic Mirror** (install that first). They appear in "
      "the Store and in the Magic Mirror plugin page under \"More modules\", not as "

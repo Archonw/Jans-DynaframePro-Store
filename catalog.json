@@ -1123,7 +1123,8 @@
     },
     {
       "id": "neon-weather-clock",
-      "type": "plugin",
+      "type": "widget",
+      "providerPluginId": "NeonWeatherClock",
       "title": "Neon Weather Clock",
       "author": "Jan",
       "description": "A big neon HUD clock with the weather, as an overlay widget: seven-segment clock with seconds and date, a turning ring with the weather right now (animated icon, temperature, today's high and low), humidity, wind and air pressure, and the next four days. Bottom left a wireframe landscape of the temperature over the last 6 and next 18 hours with a 'now' line: rolling, radar sweep, breathing with the wind, rain chance with falling drops, or still. Bottom right hourly bars for rain, rain chance, wind or temperature. Any accent colour, glow strength, dark panel or straight over the photo; wide layout for landscape and tall layout for portrait frames; °C/°F, 24 h/12 h. Weather from Open-Meteo (free, no key), place from DynaFrame's own location or searched on the plugin page. All movement is played by DynaFrame itself, so the plugin stays light. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
