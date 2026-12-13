@@ -55,6 +55,19 @@ LEGACY_NAMES = ["FootballScoreWidget", "AmericanFootballScoreWidget", "BiathlonS
                 "NeonWeatherClock"]
 LEGACY_IDS = {hashlib.md5(f"{n}.design".encode()).hexdigest() for n in LEGACY_NAMES}
 MAIN = "main"
+# Widget Placer (13.12.2026): puts widgets of OTHER plugins (e.g. the DynaFrame developer's Word Clock) into the
+# shared overlay. Its elements carry the provider's PluginName and an Id starting with this prefix.
+PLACER_PREFIX = "widget-placer-"
+PLACER_PLUGIN = "WidgetPlacer"
+
+
+def is_ours(element):
+    """A widget element put there by one of Jan's widget plugins (incl. Widget Placer)."""
+    if str(_field(element, "$type") or "") != "widget":
+        return False
+    eid = str(_field(element, "id") or "")
+    return (str(_field(element, "pluginName") or "") in LEGACY_NAMES or eid in WidgetLayer.NAMES
+            or eid.startswith(PLACER_PREFIX))
 
 
 def remote_design(frame_id):
@@ -125,6 +138,7 @@ class WidgetLayer:
         # True: move below/above another widget instead of covering it. Off by default (Jan, 06.12.2026):
         # a widget sits exactly where it was put, even if a mostly hidden widget is there too.
         self.avoid_overlap = avoid_overlap
+        self.label = None               # optional: name for the "3 widgets are on" note (Widget Placer)
         self.language = None            # optional: callable returning "de"/"en"/"es" for page notes
         self.on_result = on_result      # optional: called with (ok, note) after a retry in the background
         self._wanted = None
@@ -320,8 +334,7 @@ class WidgetLayer:
                 time.sleep(2)
 
     def _ours(self, element):
-        return str(_field(element, "$type") or "") == "widget" and (
-            str(_field(element, "pluginName") or "") in LEGACY_NAMES or str(_field(element, "id") or "") in self.NAMES)
+        return is_ours(element)
 
     def _sync_remote(self, wanted, test=False):
         """Put our element into the widgets design of every Remote Frame in `wanted` ("rf:<id>") and take it out
@@ -425,7 +438,8 @@ class WidgetLayer:
             return text
         lang = self._lang()
         shared = _read(self.state_file, {}) or {}
-        others = [self.NAMES.get(m, m) for m in shared.get("members") or [] if m != self.layer_id]
+        labels = shared.get("labels") or {}
+        others = [self.NAMES.get(m) or labels.get(m) or m for m in shared.get("members") or [] if m != self.layer_id]
         texts = self.TOO_MANY_TEST if test else self.TOO_MANY
         return texts.get(lang, texts["en"]).format(names=f" ({', '.join(others)})" if others else "")
 
@@ -594,6 +608,8 @@ class WidgetLayer:
                 own = self.element(orientation)
                 base[orientation].append(self._make_room(own, base[orientation], orientation) if self.avoid_overlap else own)
             members.append(self.layer_id)
+            if self.label:
+                shared.setdefault("labels", {})[self.layer_id] = str(self.label)[:40]
             self._save(base)
             self._verify(True)
             self._assign_shared()
@@ -603,8 +619,7 @@ class WidgetLayer:
         else:
             self._save(base)
             # Widgets of plugins that do not use this block yet stay as they are, so they count too.
-            ours = [e for els in base.values() for e in els
-                    if str(_field(e, "$type") or "") == "widget" and str(_field(e, "pluginName") or "") in LEGACY_NAMES]
+            ours = [e for els in base.values() for e in els if is_ours(e) and not self._mine(e)]
             if not members and not ours and _field(self._global(), "designId") == DESIGN_ID:
                 if shared.get("prevDesign") in self.legacy:
                     # What ran before was an old per-widget overlay: keep its other layers (now without widgets).
@@ -629,8 +644,7 @@ class WidgetLayer:
         widgets of our plugins that are disabled; a waiting widget then gets the free place. The
         disabled plugin puts its widget back itself when it is enabled again (if there is room)."""
         def ours(e):
-            return str(_field(e, "$type") or "") == "widget" and not self._mine(e) and (
-                str(_field(e, "pluginName") or "") in LEGACY_NAMES or str(_field(e, "id") or "") in self.NAMES)
+            return is_ours(e) and not self._mine(e)
         if max(sum(1 for e in els if str(_field(e, "$type") or "") == "widget" and not self._mine(e))
                for els in list(base.values()) + [[]]) < self.MAX_WIDGETS:
             return set()
@@ -655,13 +669,17 @@ class WidgetLayer:
             keep = []
             for e in base.get(orientation, []):
                 keys = {str(_field(e, "pluginName") or ""), str(_field(e, "id") or "")} - {""}
-                if ours(e) and keys & off and not keys & on:
+                placed = str(_field(e, "id") or "").startswith(PLACER_PREFIX)
+                # Widget Placer: gone when Widget Placer itself or the widget's own plugin is disabled
+                dead = (PLACER_PLUGIN in off or bool(keys & off)) if placed else (keys & off and not keys & on)
+                if ours(e) and dead:
                     gone.add(str(_field(e, "id") or ""))
                     continue
                 keep.append(e)
             base[orientation] = keep
         if gone:
-            names = ", ".join(sorted(self.NAMES.get(g, g) for g in gone))
+            labels = (_read(self.state_file, {}) or {}).get("labels") or {}
+            names = ", ".join(sorted(self.NAMES.get(g) or labels.get(g) or g for g in gone))
             self.log(f"Overlay full: took out the widget(s) of disabled plugin(s) ({names}) to make room.")
         return gone
 

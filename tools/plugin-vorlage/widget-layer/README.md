@@ -99,3 +99,11 @@ Statt nur Ja/Nein wählt man auf der Plugin-Seite, **wo** das Widget läuft: Hau
 - Seite: `screens.js` (kopiert `apply.py` mit) laden, `<div id="Screens" class="screens"></div>` in die Bildschirm-Karte, bei jedem State `WidgetScreens.render(el("Screens"), state.screens, s.Screens, LANGS.indexOf(s.Language), (v) => save({ Screens: v }))`. Mindestens ein Bildschirm bleibt angekreuzt. Änderung an `Screens` löst `sync_layer()` aus wie `ShowOnScreen`.
 - `check()` prüft auch die Remote Frames. Testknopf (`show_for`) zeigt auf allen gewählten Bildschirmen.
 - Referenz: Neon Weather Clock 0.1.3.
+
+## Widgets anderer Plugins: Widget Placer (13.12.2026, Jan)
+
+Das Plugin **Widget Placer** (`widget-placer`, Plugin `WidgetPlacer`) setzt Widgets **fremder** Plugins (z. B. Word Clock, Clock Faces, Clock of Clocks, Animated Weather des DynaFrame-Entwicklers aus dem Patreon-Store) in dasselbe gemeinsame Overlay. Es nutzt pro platziertem Widget eine eigene `WidgetLayer`-Instanz.
+
+- Element-`Id` beginnt mit `PLACER_PREFIX` (`widget-placer-`), `PluginName` ist der fremde Anbieter. `is_ours(element)` zählt solche Elemente mit (für „letztes Widget aus“ und für `_drop_disabled`).
+- `_drop_disabled`: ein Placer-Element fliegt raus, wenn Widget Placer selbst **oder** das Anbieter-Plugin ausgeschaltet ist.
+- Optional `LAYER.label = "Word Clock"`: Name für den Hinweis „3 Widgets sind an (…)“; steht in `layer.json` unter `labels`.
