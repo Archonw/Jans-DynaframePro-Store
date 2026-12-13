@@ -52,7 +52,7 @@ SHARED_DIR = Path.home() / ".local" / "share" / "jans-widgets"
 # Every widget plugin's own design from before the shared one (taken over as a base, never restored to).
 LEGACY_NAMES = ["FootballScoreWidget", "AmericanFootballScoreWidget", "BiathlonScoreWidget", "PhotoLocationWidget",
                 "HomeAssistantWidget", "NfcTagWidget", "InfoAlertsWidget", "SystemLoadWidget",
-                "NeonWeatherClock", "AnimatedBorder", "NowPlayingWidget", "LiveNowWidget", "SongWishes"]
+                "NeonWeatherClock", "AnimatedBorder", "NowPlayingWidget", "LiveNowWidget", "SongWishes", "PartyCards"]
 LEGACY_IDS = {hashlib.md5(f"{n}.design".encode()).hexdigest() for n in LEGACY_NAMES}
 MAIN = "main"
 # Widget Placer (13.12.2026): puts widgets of OTHER plugins (e.g. the DynaFrame developer's Word Clock) into the
@@ -300,7 +300,7 @@ class WidgetLayer:
                 self._schedule_retry()
         return self.ok
 
-    NAMES = {"song-wishes": "Song Wishes", "now-playing-widget": "Now Playing", "football-score-widget": "Football", "american-football-score-widget": "American Football",
+    NAMES = {"song-wishes": "Song Wishes", "party-cards": "Party Cards", "now-playing-widget": "Now Playing", "football-score-widget": "Football", "american-football-score-widget": "American Football",
              "biathlon-score-widget": "Biathlon", "photo-location-widget": "Photo Location",
              "home-assistant-widget": "Home Assistant", "nfc-tag-widget": "NFC Tag",
              "info-alerts-widget": "Info Alerts", "system-load-widget": "System Load", "animated-border": "Animated Border", "live-now-widget": "Live Now"}
