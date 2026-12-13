@@ -10,7 +10,8 @@
     "guide": "Achtung: Der Reiseführer lebt von diesen Infos. Mit Haken gibt es sie nur noch zu Orten, die er schon kennt; neue Orte zeigt er nur mit dem Namen aus dem Foto.",
     "on": "An: keine Fotoposition verlässt den Rahmen.",
     "off": "",
-    "map": "Kartenkacheln am Fotoort (CARTO; die Karte zeigt dann nur Küstenlinien)"
+    "map": "Kartenkacheln am Fotoort (CARTO; die Karte zeigt dann nur Küstenlinien)",
+    "ai": "den Ortsnamen des Fotos an einen KI-Dienst außerhalb deines Zuhauses (das Foto selbst geht trotzdem dorthin; mit „Eingebaut“ oder eigenem Ollama bleibt alles zu Hause)"
   },
   "en": {
     "title": "Photo locations",
@@ -23,7 +24,8 @@
     "guide": "Note: the travel guide lives on this info. When ticked it only has it for places it already knows; new places show just the name stored in the photo.",
     "on": "On: no photo location leaves the frame.",
     "off": "",
-    "map": "map tiles at the photo place (CARTO; the map then shows coastlines only)"
+    "map": "map tiles at the photo place (CARTO; the map then shows coastlines only)",
+    "ai": "the place name of the photo to an AI service outside your home (the photo itself still goes there; with “Built in” or your own Ollama everything stays at home)"
   },
   "es": {
     "title": "Ubicaciones de las fotos",
@@ -36,6 +38,7 @@
     "guide": "Ojo: la guía de viaje vive de esta información. Con la casilla marcada solo la tiene para lugares que ya conoce; los lugares nuevos muestran solo el nombre guardado en la foto.",
     "on": "Activado: ninguna ubicación de foto sale del marco.",
     "off": "",
-    "map": "teselas del mapa en el lugar de la foto (CARTO; el mapa muestra entonces solo las costas)"
+    "map": "teselas del mapa en el lugar de la foto (CARTO; el mapa muestra entonces solo las costas)",
+    "ai": "el nombre del lugar de la foto a un servicio de IA fuera de tu casa (la foto en sí se envía igualmente; con «Integrada» o tu propio Ollama todo se queda en casa)"
   }
 }
