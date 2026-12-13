@@ -100,7 +100,7 @@ Overlay widgets: switch them on in their plugin page and they appear over the sl
 
 | | Widget | What it shows |
 |---|---|---|
-| <img src="plugin_packs/neon-weather-clock/thumb.webp" width="220"> | **Neon Weather Clock**<br><sub>v0.1.1 · [what's new](changelogs/neon-weather-clock.md)</sub> | A big neon HUD clock with the weather, as an overlay widget: seven-segment clock with seconds and date, a turning ring with the weather right now (animated icon, temperature, today's high and low), humidity, wind and air pressure, and the next four days. |
+| <img src="plugin_packs/neon-weather-clock/thumb.webp" width="220"> | **Neon Weather Clock**<br><sub>v0.1.8 · [what's new](changelogs/neon-weather-clock.md)</sub> | A big neon HUD clock with the weather, as an overlay widget: seven-segment clock with seconds and date, a turning ring with the weather right now (animated icon, temperature, today's high and low), humidity, wind and air pressure, and the next four days. |
 
 ### Magic Mirror modules
 
