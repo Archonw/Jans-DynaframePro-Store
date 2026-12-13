@@ -1,6 +1,7 @@
 // "Where to show" picker for Jan's widget plugins (tools/plugin-vorlage/widget-layer/screens.js, 12.12.2026).
 // Page: <div id="Screens" class="screens"></div>, load this file before the page's own script, then on every
 // state: WidgetScreens.render(el("Screens"), state.screens, state.settings.Screens, langIndex, (v) => save({ Screens: v }));
+//   (save() taking ONE object; if your page has save(name, value), pass (v) => save("Screens", v) instead.)
 // Optional title: <span data-screens-title></span> next to the div (filled in the page language).
 // state.screens comes from the plugin: [{id: "main"}, {id: "rf:0", name: "Kitchen TV", enabled: true}, ...].
 "use strict";
