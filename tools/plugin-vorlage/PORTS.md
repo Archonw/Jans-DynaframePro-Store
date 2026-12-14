@@ -2,7 +2,7 @@
 
 Welche Ports DynaFrame und die Plugins aus Jans Store belegen. Unsere Plugins nehmen
 ihren Standard-Port aus dieser Liste. Ist er belegt, weichen sie selbst aus (erst im
-eigenen Block, dann ab 8180) und zeigen den Port auf ihrer Plugin-Seite; dort lässt er
+eigenen Block, dann ab 8220) und zeigen den Port auf ihrer Plugin-Seite; dort lässt er
 sich auch von Hand festlegen. Technik: `ports/` (Baustein `plugin_ports.py`).
 
 **Für andere Plugin-Autoren:** Bitte nehmt für eure Plugins Ports außerhalb von 8090
@@ -50,12 +50,21 @@ ohne Login erreichbar, die Weboberfläche nicht mehr (Szenen: `scene-bridge/`).
 | 8170–8174 | 8170 | Trivia Night | Handy-Seite im WLAN (Mitspielen, Antworten, Runde einstellen) |
 | 8175–8179 | 8175 | Music Quiz | Handy-Seite im WLAN (Jahr und Künstler raten, Thema wählen) |
 | 8165–8169 | 8165 | Dynaframe's Magic Mirror | Handy-Seiten von Zusatzmodulen (Knowledge of the Day: Quiz am Handy) |
-| 8180–8999 | | Ausweichbereich | wenn ein Block voll ist |
+| 8180–8184 | 8180 | Gift Roulette | Handy-Seite im WLAN (Mitspielen beim Geschenke-Tauschen) |
+| 8185–8189 | 8185 | Movie Quiz | Handy-Seite im WLAN (Filmtitel antippen, Thema wählen) |
+| 8190–8194 | 8190 | Song Wishes | Handy-Seite im WLAN (Musikwünsche auf der Party: Song suchen und wünschen) |
+| 8195–8199 | 8195 | Emoji Reactions | Handy-Seite im WLAN (Gäste tippen Emojis, die über den Rahmen fliegen) |
+| 8200–8204 | 8200 | Guest Bingo | Handy-Seite im WLAN (eigene Bingokarte der Gäste, Felder abhaken) |
+| 8205–8209 | 8205 | Star Rating | Handy-Seite im WLAN (Sterne des Fotos auf dem Rahmen ändern) |
+| 8210–8214 | 8210 | Share Photo | Handy-Seite im WLAN (Foto vom Rahmen in voller Auflösung ansehen und laden) |
+| 8215–8219 | 8215 | Photo Wish | Handy-Seite im WLAN (Fotos wünschen: Jahr, Ort, Person, Album, Suche) |
+| 8220–8999 | | Ausweichbereich | wenn ein Block voll ist (Kopien von `plugin_ports.py` vor dem 21.11.2026 weichen noch ab 8180 aus, vor dem 05.12.2026 ab 8185, vor dem 13.12.2026 ab 8190, 8195, 8200, 8205, 8210 oder 8215; das schadet nicht, weil jedes Plugin den Port wirklich öffnet und sonst weiterzieht) |
 
 Nur auf dem Rahmen selbst (127.0.0.1), nicht im WLAN:
 
 | Port | Plugin |
 |---|---|
+| 8093 (8094–8096) | Connections (Zugangsdaten für andere Plugins, `connections/`) |
 | 8097 | Web Login (Anmeldedienst) |
 | 9333 / 9334 | Web Page Button (Browser, YouTube-Seite) |
 | 36783 | Playlist Music (Spotify-Player go-librespot) |
