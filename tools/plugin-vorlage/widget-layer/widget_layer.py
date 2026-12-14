@@ -53,7 +53,7 @@ SHARED_DIR = Path.home() / ".local" / "share" / "jans-widgets"
 LEGACY_NAMES = ["FootballScoreWidget", "AmericanFootballScoreWidget", "BiathlonScoreWidget", "PhotoLocationWidget",
                 "HomeAssistantWidget", "NfcTagWidget", "InfoAlertsWidget", "SystemLoadWidget",
                 "NeonWeatherClock", "AnimatedBorder", "NowPlayingWidget", "LiveNowWidget", "SongWishes", "EmojiReactions", "PartyCards",
-                "PhotoCaptionWidget", "SharePhoto", "PhotoWish"]
+                "PhotoCaptionWidget", "SharePhoto", "PhotoWish", "SportsScoreWidgets"]
 LEGACY_IDS = {hashlib.md5(f"{n}.design".encode()).hexdigest() for n in LEGACY_NAMES}
 MAIN = "main"
 # Widget Placer (13.12.2026): puts widgets of OTHER plugins (e.g. the DynaFrame developer's Word Clock) into the
