@@ -2,6 +2,12 @@
 
 ## Changes
 
+### 0.2.1 (2026-12-14)
+- Shared Home Assistant values now appear in DynaFrame under their real names (e.g. "Kitchen temperature") instead of 120 numbered places, and only the ones you picked.
+- Numbers, on/off states and text are shared with the right type, numbers with their unit.
+- No more setting for the number of places: pick up to 64 values.
+- After you change the choice, Connections restarts once by itself so DynaFrame learns the new names.
+
 ### 0.2.0 (2026-12-14)
 - Published in the public store on 2026-12-14.
 - New: Plex, Audiobookshelf and Ollama servers.
