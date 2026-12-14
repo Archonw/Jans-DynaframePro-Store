@@ -16,8 +16,13 @@ Einbau in ein Plugin (eigene Felder bleiben als Rückfall, nichts geht kaputt oh
            values.update(Url=hub["url"], Token=hub["token"])   # NICHT speichern
    ```
    Referenz: Home Assistant Widget 0.1.15, `settings(raw=False)`; die Seite zeigt `settings(raw=True)`.
-3. Auf der Plugin-Seite: Hinweis „Du hast das Plugin Connections? Lass die Felder leer …“ und den Zustand
-   `dfr_connections.STATUS[dfr_connections.status(service)][sprache]` (z. B. „Wartet auf dein OK in Connections“).
+3. **Hinweis in jeder Login-Karte (Pflicht, Jan 14.12.2026):** `python3 apply.py <studio> <dienst>=<input-id> …` baut Absatz, CSS und JS ein; dann in plugin.py `state["hub"] = dfr_connections.hints(values, {"<dienst>": "<eigenes Feld>"}, values["Language"])` und in studio.js nach dem Laden `hubNotes(state)`. Von Hand: `hub_note.js` + `hub_note.css` in die Seite,
+   in die Karte `<p class="note hub-note" id="hubNote-<dienst>" hidden></p>`, im Seitenzustand
+   `state["hub"] = {"<dienst>": dfr_connections.hint("<dienst>", dfr_connections.lang_index(sprache), eigene_felder_gesetzt)}`
+   und nach jedem Laden `hubNote(el("hubNote-<dienst>"), state.hub.<dienst>)`. Zeigt je nach Lage:
+   ohne Connections „Tipp: Mit dem Plugin Connections … nur einmal eingeben“, installiert aber leer „trag es dort ein“,
+   „Erlaube dieses Plugin auf der Connections-Seite“, „Nutzt … aus Connections“ oder bei eigenen Feldern
+   „Leer lassen, um die aus Connections zu nehmen“ (fragt dann Connections nicht, legt also keine Anfrage an).
 4. Nach einem 401 vom Server `dfr_connections.forget(service)` aufrufen (Zugang evtl. geändert).
 
 Dienste: `homeassistant {url, token}`, `musicassistant {url, token}`, `jellyfin {url, apiKey, user}`,

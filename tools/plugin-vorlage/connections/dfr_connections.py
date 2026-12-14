@@ -105,3 +105,85 @@ def forget(service=None):
         _cache.clear()
     else:
         _cache.pop(service, None)
+
+
+# Hint for the plugin page, shown in each login card (Jan, 14.12.2026): tells people they can
+# enter the login once in Connections instead. Put it in the page state, e.g.
+#     state["hub"] = {"musicassistant": dfr_connections.hint("musicassistant", lang, bool(values["MaUrl"]))}
+# and show it with hub_note.js (hubNote(el("hubNote-musicassistant"), state.hub.musicassistant)).
+HINTS = {
+    "missing": [
+        "Tipp: Mit dem Plugin „Connections“ aus dem Store gibst du diese Zugangsdaten nur einmal für alle Plugins ein. Dann kannst du die Felder hier leer lassen.",
+        "Tip: with the \"Connections\" plugin from the store you enter this login only once for all plugins. Then you can leave these fields empty.",
+        "Consejo: con el plugin \"Connections\" de la tienda introduces este acceso una sola vez para todos los plugins. Así puedes dejar vacíos estos campos.",
+    ],
+    "not-set-up": [
+        "Connections ist installiert: Trag {name} einmal dort ein und lass die Felder hier leer.",
+        "Connections is installed: enter {name} there once and leave these fields empty.",
+        "Connections está instalado: introduce {name} allí una vez y deja vacíos estos campos.",
+    ],
+    "pending": [
+        "Erlaube dieses Plugin auf der Connections-Seite, dann nutzt es {name} von dort und du kannst die Felder hier leer lassen.",
+        "Allow this plugin on the Connections page, then it uses {name} from there and you can leave these fields empty.",
+        "Permite este plugin en la página de Connections; así usa {name} de allí y puedes dejar vacíos estos campos.",
+    ],
+    "denied": [
+        "Du hast diesem Plugin {name} in Connections verweigert. Auf der Connections-Seite kannst du das ändern.",
+        "You denied {name} to this plugin in Connections. You can change that on the Connections page.",
+        "Has denegado {name} a este plugin en Connections. Puedes cambiarlo en la página de Connections.",
+    ],
+    "ok": [
+        "Nutzt {name} aus Connections. Was du hier einträgst, hat Vorrang.",
+        "Uses {name} from Connections. Anything you enter here takes priority.",
+        "Usa {name} de Connections. Lo que introduzcas aquí tiene prioridad.",
+    ],
+    "own": [
+        "Nutzt die eigenen Zugangsdaten hier. Leer lassen, um die aus Connections zu nehmen.",
+        "Uses the login entered here. Leave it empty to use the one from Connections.",
+        "Usa el acceso introducido aquí. Déjalo vacío para usar el de Connections.",
+    ],
+}
+NAMES = {"homeassistant": "Home Assistant", "musicassistant": "Music Assistant", "jellyfin": "Jellyfin",
+         "webdav": "WebDAV", "immich": "Immich", "plex": "Plex", "ollama": "Ollama",
+         "audiobookshelf": "Audiobookshelf", "spotify": "Spotify", "tmdb": "TMDB", "tankerkoenig": "Tankerkönig",
+         "aisstream": "aisstream.io", "opensky": "OpenSky", "googlemaps": "Google Maps", "mapbox": "Mapbox",
+         "windy": "Windy", "twitch": "Twitch", "kick": "Kick", "youtube": "YouTube", "telegram": "Telegram",
+         "trakt": "Trakt", "hardcover": "Hardcover", "anthropic": "Claude", "gemini": "Gemini"}
+
+
+def hint(service, lang_index=1, own_set=False):
+    """{"state", "text"} for the page. own_set = the plugin's own fields are filled.
+    With empty own fields it asks Connections (cached), so the plugin shows up there to be allowed.
+    With own fields it asks nothing and only says that Connections could take over."""
+    lang_index = lang_index if lang_index in (0, 1, 2) else 1
+    name = NAMES.get(service, service)
+    if own_set:
+        if not installed():
+            return {"state": "own", "text": ""}
+        return {"state": "own", "text": HINTS["own"][lang_index].format(name=name)}
+    login(service, timeout=1.5)
+    state = status(service)
+    if state not in HINTS:
+        state = "missing"
+    return {"state": state, "text": HINTS[state][lang_index].format(name=name)}
+
+
+def installed():
+    """Is the Connections plugin in the plugins folder (next to this plugin)?"""
+    try:
+        return (Path(__file__).resolve().parent.parent / "Connections" / "plugin.py").exists()
+    except OSError:
+        return False
+
+
+def lang_index(language):
+    """'de' -> 0, 'en' -> 1, 'es' -> 2 (anything else: English)."""
+    return {"de": 0, "en": 1, "es": 2}.get(str(language or "").lower()[:2], 1)
+
+
+def hints(values, fields, language="en"):
+    """state["hub"] in one go: fields = {"musicassistant": "MaUrl", "spotify": "SpotifyClientId"}
+    (the plugin's own setting that, when filled, means it uses its own login)."""
+    index = lang_index(language)
+    return {service: hint(service, index, bool(str(values.get(field) or "").strip()))
+            for service, field in fields.items()}
