@@ -122,12 +122,15 @@ class WidgetLayer:
     MAX_WIDGETS = 3          # when full, widgets of disabled plugins are taken out (_drop_disabled)
 
     def __init__(self, engine_call, log, layer_id, element, legacy_design_ids=(), own_state=None, shared_dir=None,
-                 on_result=None, avoid_overlap=False, screens=None):
+                 on_result=None, avoid_overlap=False, screens=None, remote_element=None):
         self.call = engine_call
         self.log = log
         self.layer_id = layer_id
         self.element = element
         self.screens = screens          # optional: callable -> ["main", "rf:<id>", ...] (where to show)
+        # optional: callable(orientation) -> element for Remote Frames, if it must differ from the main screen's
+        # (Animated Border 14.12.2026: the Remote Frame page stretches part boxes per axis, see its plugin.py)
+        self.remote_element = remote_element
         self._frames_cache = (0.0, [])
         self.own_legacy = set(legacy_design_ids)
         self.legacy = self.own_legacy | LEGACY_IDS
@@ -405,7 +408,7 @@ class WidgetLayer:
                         members = []
                     for orientation in CANVASES:
                         els = [e for e in base.get(orientation, []) if not self._mine(e)]
-                        els.append(self.element(orientation))
+                        els.append((self.remote_element or self.element)(orientation))
                         base[orientation] = els
                     self._save(base, design)
                     self._verify(True, did)
