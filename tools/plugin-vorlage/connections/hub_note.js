@@ -15,3 +15,7 @@ function hubNotes(state) {
     hubNote(node, hub[node.id.slice(8)]);
   }
 }
+// true when the plugin's login for service comes from Connections (use it next to own-field checks)
+function hubOk(state, service) {
+  return !!(state && state.hub && state.hub[service] && state.hub[service].state === "ok");
+}

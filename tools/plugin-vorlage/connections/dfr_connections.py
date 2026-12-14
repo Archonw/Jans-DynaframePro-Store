@@ -187,3 +187,19 @@ def hints(values, fields, language="en"):
     index = lang_index(language)
     return {service: hint(service, index, bool(str(values.get(field) or "").strip()))
             for service, field in fields.items()}
+
+
+def fill(values, mapping):
+    """Copy of values with empty own login fields filled from Connections (never save the result!).
+    mapping = {"homeassistant": {"HaUrl": "url", "HaToken": "token"}}; the FIRST own field decides:
+    filled by the user -> their login stays; empty -> the whole login comes from Connections."""
+    out = dict(values)
+    for service, fields in mapping.items():
+        names = list(fields)
+        if not names or str(out.get(names[0]) or "").strip():
+            continue
+        hub = login(service)
+        if hub:
+            for own, theirs in fields.items():
+                out[own] = hub.get(theirs) or ""
+    return out
