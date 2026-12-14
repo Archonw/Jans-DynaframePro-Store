@@ -21,7 +21,15 @@ Einbau in ein Plugin (eigene Felder bleiben als Rückfall, nichts geht kaputt oh
 4. Nach einem 401 vom Server `dfr_connections.forget(service)` aufrufen (Zugang evtl. geändert).
 
 Dienste: `homeassistant {url, token}`, `musicassistant {url, token}`, `jellyfin {url, apiKey, user}`,
-`webdav {url, user, password}`, `immich {url, apiKey}` (Immich: DynaFrames eigenes Profil immich.v1 zuerst).
+`webdav {url, user, password}`, `immich {url, apiKey}` (Immich: DynaFrames eigenes Profil immich.v1 zuerst),
+`plex {url, token}`, `ollama {url}`, `audiobookshelf {url, token}`; API-Schlüssel (ab 0.2.0):
+`spotify`/`opensky`/`twitch`/`kick {clientId, clientSecret}`, `trakt {clientId}`,
+`tmdb`/`tankerkoenig`/`aisstream`/`googlemaps`/`windy`/`youtube`/`anthropic`/`gemini {apiKey}`,
+`mapbox`/`hardcover {token}`, `telegram {botToken}`.
+
+Regel (Jan 14.12.2026): eigene Felder haben Vorrang, Einstellungsnamen bleiben gleich, ohne Connections
+läuft alles wie bisher; Seite zeigt den Stand. Im öffentlichen Store erst umstellen, wenn Connections dort ist.
+Gerätebezogene Passwörter (FRITZ!Box, Pi-hole, Reolink, Kalender im Pendler Cockpit) bleiben im Plugin.
 
 Technik: Connections hört nur auf 127.0.0.1:8093 (sonst 8094-8096, steht in `Connections/data/endpoint.json`),
 `GET /v1/login/<dienst>`. Den Aufrufer erkennt es am Prozess (/proc), nicht an einem Schlüssel; Plugins

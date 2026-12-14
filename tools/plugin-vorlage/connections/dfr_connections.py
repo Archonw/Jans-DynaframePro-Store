@@ -14,6 +14,10 @@ Services and what comes back:
     jellyfin       {url, apiKey, user} user may be ""
     webdav         {url, user, password}
     immich         {url, apiKey}       DynaFrame's own Immich profile first
+    plex {url, token} · ollama {url} · audiobookshelf {url, token}
+    spotify / opensky / twitch / kick {clientId, clientSecret} · trakt {clientId}
+    tmdb / tankerkoenig / aisstream / googlemaps / windy / youtube / anthropic / gemini {apiKey}
+    mapbox / hardcover {token} · telegram {botToken}
 
 The first call of a plugin is "pending" until the owner allows it on the Connections page;
 call again later (the answer is cached for 60 s, a refusal for 20 s). Never store the login in
