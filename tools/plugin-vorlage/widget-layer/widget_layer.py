@@ -403,6 +403,9 @@ class WidgetLayer:
                     else:
                         # The Remote Frame shows another overlay (or none): it becomes the base, restored later.
                         base = self._elements(current) if current else {}
+                        # Only real layers come along, not our widgets in it (VM 14.12.2026: System Load sat in
+                        # the copied main overlay of Remote Frame 0 and could never take itself out again).
+                        base = {o: [e for e in els if not self._ours(e)] for o, els in base.items()}
                         st["prevEnabled"] = bool(_field(frame, "overlayEnabled"))
                         st["prevDesign"] = _field(frame, "overlayDesignId")
                         members = []
