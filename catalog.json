@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-14T07:40:29Z",
+  "generated": "2026-12-14T08:22:45Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1224,9 +1224,9 @@
       "type": "integration",
       "title": "Kids News",
       "author": "Jan",
-      "description": "News for children in simple language, with a big picture and large text. Every morning the plugin picks the stories of the day (three by default) from nachrichtenleicht by Deutschlandfunk, the news in easy German, and optionally from logo! by ZDF, and leaves out heavy topics such as war or murder if you want. The scene shows each story with its photo, short sentences in large letters and then explains the difficult words from the story's own word list, like a little dictionary. At breakfast it can come onto the screen by itself, on the days and at the times you choose, and hand the screen back after the round. Source and photo credit are always shown. The news is in German; the scene and the page speak English, German or Spanish. Needs www.nachrichtenleicht.de and bilder.deutschlandfunk.de (plus www.zdf.de and www.logo.de for logo!) to be reachable.",
-      "version": "0.1.9",
-      "updated": "2026-12-14T07:40:29Z",
+      "description": "News for children in simple language, with a big picture and large text. Every morning the plugin picks the stories of the day (three by default) from nachrichtenleicht by Deutschlandfunk, the news in easy German, and optionally from logo! by ZDF, adds stories from your own RSS or Atom feeds, and leaves out heavy topics such as war or murder if you want. The scene shows each story with its photo, short sentences in large letters and then explains the difficult words from the story's own word list, like a little dictionary. At breakfast it can come onto the screen by itself, on the days and at the times you choose, and hand the screen back after the round. You can also write your own news (a birthday, a school trip) with picture and explained words, shown first on the days you choose. Source and photo credit are always shown. The news is in German; the scene and the page speak English, German or Spanish. Needs www.nachrichtenleicht.de and bilder.deutschlandfunk.de (plus www.zdf.de and www.logo.de for logo!) to be reachable.",
+      "version": "0.1.10",
+      "updated": "2026-12-14T08:22:45Z",
       "thumbnails": [
         "plugin_packs/kids-news/thumb.webp",
         "plugin_packs/kids-news/thumb-hello.webp",
@@ -1235,10 +1235,10 @@
         "plugin_packs/kids-news/thumb-portrait.webp",
         "plugin_packs/kids-news/thumb-page.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/kids-news-0.1.9/KidsNews.zip",
-      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/kids-news-0.1.9/KidsNews.zip",
-      "size": 82066,
-      "checksum": "a61327b5af1e82d4643f1c14e4f434f30674ecbe221af58a151bfc4a17af0f16"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/kids-news-0.1.10/KidsNews.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/kids-news-0.1.10/KidsNews.zip",
+      "size": 90440,
+      "checksum": "cdaa0de0b81bd17c79aa11aadceef31392311ac638ebb1c94f07c889ee7f80b3"
     }
   ]
 }
