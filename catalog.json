@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-13T19:01:01Z",
+  "generated": "2026-12-14T07:40:29Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1218,6 +1218,27 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/time-capsule-0.1.10/TimeCapsule.zip",
       "size": 403444,
       "checksum": "2a5ccf551c6cf60c7a6e5239b7d9c04787e07496f067a8ed133f9aa0a6bbb44a"
+    },
+    {
+      "id": "kids-news",
+      "type": "integration",
+      "title": "Kids News",
+      "author": "Jan",
+      "description": "News for children in simple language, with a big picture and large text. Every morning the plugin picks the stories of the day (three by default) from nachrichtenleicht by Deutschlandfunk, the news in easy German, and optionally from logo! by ZDF, and leaves out heavy topics such as war or murder if you want. The scene shows each story with its photo, short sentences in large letters and then explains the difficult words from the story's own word list, like a little dictionary. At breakfast it can come onto the screen by itself, on the days and at the times you choose, and hand the screen back after the round. Source and photo credit are always shown. The news is in German; the scene and the page speak English, German or Spanish. Needs www.nachrichtenleicht.de and bilder.deutschlandfunk.de (plus www.zdf.de and www.logo.de for logo!) to be reachable.",
+      "version": "0.1.9",
+      "updated": "2026-12-14T07:40:29Z",
+      "thumbnails": [
+        "plugin_packs/kids-news/thumb.webp",
+        "plugin_packs/kids-news/thumb-hello.webp",
+        "plugin_packs/kids-news/thumb-word.webp",
+        "plugin_packs/kids-news/thumb-night.webp",
+        "plugin_packs/kids-news/thumb-portrait.webp",
+        "plugin_packs/kids-news/thumb-page.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/kids-news-0.1.9/KidsNews.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/kids-news-0.1.9/KidsNews.zip",
+      "size": 82066,
+      "checksum": "a61327b5af1e82d4643f1c14e4f434f30674ecbe221af58a151bfc4a17af0f16"
     }
   ]
 }
