@@ -1,0 +1,22 @@
+# Connections
+
+## Changes
+
+### 0.2.0 (2026-12-14)
+- Published in the public store on 2026-12-14.
+- New: Plex, Audiobookshelf and Ollama servers.
+- New card group "API keys of online services": Spotify, TMDB, Tankerkönig, aisstream.io, OpenSky, Google Maps, Mapbox, Windy Webcams, Twitch, Kick, YouTube, Telegram bot, Trakt, Hardcover, Claude and Gemini, each with a connection test where the service offers one.
+- Fix: switching the page language works again.
+
+### 0.1.2 (2026-12-14)
+- Fix: the plugin no longer crashes right at the start on a real frame.
+
+### 0.1.1 (2026-12-14)
+- Share as many Home Assistant values as you need, up to 40: set the number of places on the page and change it any time.
+- With many values, Connections reads them from Home Assistant in one go.
+
+### 0.1.0 (2026-12-14)
+- First test version: one page for the logins of Home Assistant, Music Assistant, Jellyfin, WebDAV/Nextcloud and Immich, each with "Test connection".
+- Other plugins ask Connections for a login; the first time, you allow or deny each plugin on the page, and you can take it back any time.
+- Immich uses DynaFrame's own Immich profile when there is one.
+- Up to 16 Home Assistant values you pick are shared as DynaFrame Shared Data for scenes, widgets, automations and other plugins.

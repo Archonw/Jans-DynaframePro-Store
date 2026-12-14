@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-14T08:22:45Z",
+  "generated": "2026-12-14T21:07:39Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1239,6 +1239,22 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/kids-news-0.1.10/KidsNews.zip",
       "size": 90440,
       "checksum": "cdaa0de0b81bd17c79aa11aadceef31392311ac638ebb1c94f07c889ee7f80b3"
+    },
+    {
+      "id": "connections",
+      "type": "plugin",
+      "title": "Connections",
+      "author": "Jan",
+      "description": "Enter your logins and API keys once, in one place: Home Assistant, Music Assistant, Jellyfin, Plex, WebDAV/Nextcloud, Immich, Audiobookshelf, Ollama, plus API keys for Spotify, TMDB, Tankerkönig, aisstream.io, OpenSky, Google Maps, Mapbox, Windy, Twitch, Kick, YouTube, Telegram, Trakt, Hardcover, Claude and Gemini. Other plugins on this frame use them from here instead of asking for their own: the first time a plugin asks, you allow it on the Connections page, and you can take it back any time. Plugins that already have their own login keep using it. Each entry has a 'Test connection' button. Immich uses DynaFrame's own Immich profile when there is one. Home Assistant values you pick (as many as you like, up to 40) are also shared as DynaFrame Shared Data, so scenes, widgets, automations and other plugins can show them without any login. Logins stay on the frame and are never shown again on the page. German, English or Spanish.",
+      "version": "0.2.0",
+      "updated": "2026-12-14T21:07:39Z",
+      "thumbnails": [
+        "plugin_packs/connections/thumb.webp",
+        "plugin_packs/connections/thumb-landscape.webp"
+      ],
+      "download_url": "plugin_packs/connections/Connections.zip",
+      "size": 39792,
+      "checksum": "9431f01088235b3a3fd0bdb449656656d7dd217cd30327b6f9ba228a38459ffb"
     }
   ]
 }
