@@ -2,6 +2,14 @@
 
 ## Changes
 
+### 0.3.0 (2026-12-15)
+- New card "Own services": add any other server or web service with its address and login (key in a header, bearer token, user name and password, key in the address or Jellyfin/Emby token), with a connection test. Plugins can ask for it like for the built-in services.
+- New card "Own values": read single values from your services or your servers above (read only), try the address and click the field you want, and share them as DynaFrame Shared Data under their own names, for widgets, scenes and other plugins.
+- Each own value has its own reading interval (from 1 minute).
+
+### 0.2.2 (2026-12-14)
+- Fix: "Test connection" for Jellyfin also sends the newer login header that current Jellyfin servers expect.
+
 ### 0.2.1 (2026-12-14)
 - Shared Home Assistant values now appear in DynaFrame under their real names (e.g. "Kitchen temperature") instead of 120 numbered places, and only the ones you picked.
 - Numbers, on/off states and text are shared with the right type, numbers with their unit.

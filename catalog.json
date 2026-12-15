@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-15T07:39:53Z",
+  "generated": "2026-12-15T15:48:09Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1245,17 +1245,17 @@
       "type": "plugin",
       "title": "Connections",
       "author": "Jan",
-      "description": "Enter your logins and API keys once, in one place: Home Assistant, Music Assistant, Jellyfin, Plex, WebDAV/Nextcloud, Immich, Audiobookshelf, Ollama, plus API keys for Spotify, TMDB, Tankerkönig, aisstream.io, OpenSky, Google Maps, Mapbox, Windy, Twitch, Kick, YouTube, Telegram, Trakt, Hardcover, Claude and Gemini. Other plugins on this frame use them from here instead of asking for their own: the first time a plugin asks, you allow it on the Connections page, and you can take it back any time. Plugins that already have their own login keep using it. Each entry has a 'Test connection' button. Immich uses DynaFrame's own Immich profile when there is one. Home Assistant values you pick (up to 64) are also shared as DynaFrame Shared Data under their own names, so scenes, widgets, automations and other plugins can show them without any login. Logins stay on the frame and are never shown again on the page. German, English or Spanish.",
-      "version": "0.2.1",
-      "updated": "2026-12-14T21:27:56Z",
+      "description": "Enter your logins and API keys once, in one place: Home Assistant, Music Assistant, Jellyfin, Plex, WebDAV/Nextcloud, Immich, Audiobookshelf, Ollama, plus API keys for Spotify, TMDB, Tankerkönig, aisstream.io, OpenSky, Google Maps, Mapbox, Windy, Twitch, Kick, YouTube, Telegram, Trakt, Hardcover, Claude and Gemini. Other plugins on this frame use them from here instead of asking for their own: the first time a plugin asks, you allow it on the Connections page, and you can take it back any time. Plugins that already have their own login keep using it. Each entry has a 'Test connection' button. Immich uses DynaFrame's own Immich profile when there is one. Home Assistant values you pick (up to 64) are also shared as DynaFrame Shared Data under their own names, so scenes, widgets, automations and other plugins can show them without any login. Own services: add any other server or web service with address and login; plugins can ask for it too. Own values: read single values from your services (GET only) and share them as DynaFrame Shared Data. Logins stay on the frame and are never shown again on the page. German, English or Spanish.",
+      "version": "0.3.0",
+      "updated": "2026-12-15T15:48:09Z",
       "thumbnails": [
         "plugin_packs/connections/thumb.webp",
         "plugin_packs/connections/thumb-landscape.webp"
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/connections-0.2.1/Connections.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/connections-0.2.1/Connections.zip",
-      "size": 40038,
-      "checksum": "e496682ae5350739b82fb954408378b49002e1bc3cf650fcedb5086c3eea386a"
+      "size": 50353,
+      "checksum": "76a75c88fa895a37bddc3cf2ed0e75ad6bcaedcad46d62fe755a95f1318febbd"
     },
     {
       "id": "game-night",
