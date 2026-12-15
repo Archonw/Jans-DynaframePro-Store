@@ -48,7 +48,12 @@ jobs:
           apk="FrameCompanion-$v.apk"
           cp apps/frame-companion/app/build/outputs/apk/release/app-release.apk "$apk"
           sha256sum "$apk"
-          if gh release view "$tag" >/dev/null 2>&1; then
+          if [ "$(gh release view "$tag" --json isPrerelease --jq .isPrerelease 2>/dev/null)" = "true" ]; then
+            # Test-Version aus dem Test-Store (Vorabversion fürs App-Update) wird jetzt öffentlich
+            gh release upload "$tag" "$apk" --clobber
+            gh release edit "$tag" --prerelease=false --title "Frame Companion $v" \
+              --notes "Android phone app for DynaFrame: finds frames on the network, sends photos and videos (also from the Share menu) and controls playback, screen, volume and playlists. Install: see apps/frame-companion/README.md"
+          elif gh release view "$tag" >/dev/null 2>&1; then
             echo "Release $tag gibt es schon, wird nicht überschrieben."
           else
             gh release create "$tag" "$apk" --target "$GITHUB_SHA" \
