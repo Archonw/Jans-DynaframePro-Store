@@ -1252,8 +1252,8 @@
         "plugin_packs/connections/thumb.webp",
         "plugin_packs/connections/thumb-landscape.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/connections-0.2.1/Connections.zip",
-      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/connections-0.2.1/Connections.zip",
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/connections-0.3.0/Connections.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/connections-0.3.0/Connections.zip",
       "size": 50353,
       "checksum": "76a75c88fa895a37bddc3cf2ed0e75ad6bcaedcad46d62fe755a95f1318febbd"
     },
