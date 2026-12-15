@@ -1,7 +1,7 @@
 # Living Planet
 
 <!-- about:start -->
-**Current version: 0.1.7** (2026-12-08) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Living%20Planet)
+**Current version: 0.1.9** (2026-12-15) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Living%20Planet)
 
 ## What it can do
 
@@ -19,9 +19,16 @@
 
 ## Changes
 
+### 0.1.9 (2026-12-14)
+- Can use the OpenSky and aisstream.io keys from the new Connections plugin (enter them once for all plugins); your own fields here still take priority.
+- The settings page shows whether a login comes from Connections, is waiting for your OK there, or how to set it up once.
+
+### 0.1.8 (2026-12-14)
+- Can use the Immich login from the new Connections plugin (enter it once for all plugins); your own fields here still take priority.
+- The login card shows whether the login comes from Connections, is waiting for your OK there, or how to set it up once.
+
 ### 0.1.7 (2026-12-07)
 - Gives memory back to the system after working with big pictures, so the plugin stays smaller over time.
-- Published in the public store on 2026-12-08.
 
 ### 0.1.6 (2026-12-07)
 - Uses less memory while reading your photo library, and keeps its previous photo list if DynaFrame stops answering halfway through.

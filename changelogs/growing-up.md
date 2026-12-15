@@ -1,7 +1,7 @@
 # Growing Up
 
 <!-- about:start -->
-**Current version: 0.1.9** (2026-11-21) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Growing%20Up)
+**Current version: 0.1.11** (2026-12-15) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Growing%20Up)
 
 ## What it can do
 
@@ -18,6 +18,13 @@
 <!-- about:end -->
 
 ## Changes
+
+### 0.1.11 (2026-12-14)
+- Can use the Immich login from the new Connections plugin (enter it once for all plugins); your own fields here still take priority.
+- The login card shows whether the login comes from Connections, is waiting for your OK there, or how to set it up once.
+
+### 0.1.10 (2026-12-07)
+- Gives memory back to the system after working with big pictures, so the plugin stays smaller over time.
 
 ### 0.1.9 (2026-11-21)
 - Scene starts its plugin right away after a restart.

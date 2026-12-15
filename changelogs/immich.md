@@ -1,7 +1,7 @@
 # Immich Slideshow
 
 <!-- about:start -->
-**Current version: 0.2.7** (2026-12-06) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Immich%20Slideshow)
+**Current version: 0.2.9** (2026-12-15) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Immich%20Slideshow)
 
 ## What it can do
 
@@ -13,6 +13,13 @@
 <!-- about:end -->
 
 ## Changes
+
+### 0.2.9 (2026-12-14)
+- Can use the Immich login from the new Connections plugin (enter it once for all plugins); your own fields here still take priority.
+- The login card shows whether the login comes from Connections, is waiting for your OK there, or how to set it up once.
+
+### 0.2.8 (2026-12-07)
+- Gives memory back to the system after working with big pictures, so the plugin stays smaller over time.
 
 ### 0.2.7 (2026-12-06)
 - Shared Immich login: set up Immich once in DynaFrame under Plugins → Profiles and leave the address here empty; Immich Slideshow then uses that login. Your own address and key still win if you enter them.

@@ -1,7 +1,7 @@
 # Jellyfin Now Playing
 
 <!-- about:start -->
-**Current version: 0.4.6** (2026-11-28) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Jellyfin%20Now%20Playing)
+**Current version: 0.4.8** (2026-12-15) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Jellyfin%20Now%20Playing)
 
 ## What it can do
 
@@ -13,6 +13,13 @@
 <!-- about:end -->
 
 ## Changes
+
+### 0.4.8 (2026-12-14)
+- Can use the Jellyfin login from the new Connections plugin (enter it once for all plugins); your own fields here still take priority.
+- The login card shows whether the login comes from Connections, is waiting for your OK there, or how to set it up once.
+
+### 0.4.7 (2026-11-28)
+- Year in Review can count all accounts together (plus card "Who watches most").
 
 ### 0.4.6 (2026-11-28)
 - Year in Review: optional cards for clusterflux's Year in Review plugin (films, series and music of the year), off by default.

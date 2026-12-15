@@ -1,7 +1,7 @@
 # Playlist Music
 
 <!-- about:start -->
-**Current version: 0.2.4** (2026-11-28) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Playlist%20Music)
+**Current version: 0.2.8** (2026-12-15) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Playlist%20Music)
 
 ## What it can do
 
@@ -14,6 +14,19 @@
 <!-- about:end -->
 
 ## Changes
+
+### 0.2.8 (2026-12-14)
+- Fix: Jellyfin covers and lists work with newer Jellyfin servers that no longer accept the old login header.
+
+### 0.2.7 (2026-12-14)
+- The Connections hint now sits below the login fields instead of between them.
+
+### 0.2.6 (2026-12-14)
+- Can use the Music Assistant and Jellyfin logins from the new Connections plugin (enter them once for all plugins); your own fields here still take priority.
+- The login cards show whether the login comes from Connections, is waiting for your OK there, or how to set it up once.
+
+### 0.2.5 (2026-12-07)
+- Gives memory back to the system after working with big pictures, so the plugin stays smaller over time.
 
 ### 0.2.4 (2026-11-28)
 - Year in Review: optional cards for clusterflux's Year in Review plugin (switch "Share with Year in Review", off by default).

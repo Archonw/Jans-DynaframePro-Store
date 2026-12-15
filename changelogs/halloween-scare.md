@@ -1,7 +1,7 @@
 # Halloween Scare
 
 <!-- about:start -->
-**Current version: 0.1.9** (2026-11-21) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Halloween%20Scare)
+**Current version: 0.1.11** (2026-12-15) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Halloween%20Scare)
 
 ## What it can do
 
@@ -22,6 +22,13 @@
 <!-- about:end -->
 
 ## Changes
+
+### 0.1.11 (2026-12-14)
+- Can use the Home Assistant login from the new Connections plugin (enter it once for all plugins); your own fields here still take priority.
+- The settings page shows whether a login comes from Connections, is waiting for your OK there, or how to set it up once.
+
+### 0.1.10 (2026-12-03)
+- Maintenance release (version number only, no visible change).
 
 ### 0.1.9 (2026-11-21)
 - Scene starts its plugin right away after a restart.

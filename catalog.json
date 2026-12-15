@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-15T15:48:09Z",
+  "generated": "2026-12-15T16:41:29Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -46,8 +46,8 @@
       "title": "Jellyfin Now Playing",
       "author": "Jan",
       "description": "Shows what a chosen Jellyfin user is watching or listening to, on the whole screen, for as long as it plays: cover, backdrop, title, episode, year, genres, plot and progress. Installs the plugin together with its scene. All settings on its own plugin page, in German, English or Spanish.",
-      "version": "0.4.6",
-      "updated": "2026-11-28T16:32:43Z",
+      "version": "0.4.8",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/jellyfin/thumb-v2.webp",
         "plugin_packs/jellyfin/thumb-film.webp",
@@ -55,8 +55,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/jellyfin-now-playing-0.4.6/JellyfinNowPlaying.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/jellyfin-now-playing-0.4.6/JellyfinNowPlaying.zip",
-      "size": 99928,
-      "checksum": "9f52ada73f78598edc7bb15a0e60b489c9115bf34222f78f81d5c3b38d117a10"
+      "size": 105228,
+      "checksum": "8d54965e23ac5f7828ca3845ae7a835df3f2260c35f212fa498a4236d1e841d4"
     },
     {
       "id": "fussball-live",
@@ -102,15 +102,15 @@
       "title": "World Map Live",
       "author": "Jan",
       "description": "A calm world map with borders, day and night and the day-night line that shows real aircraft, ships, lightning strikes and the ISS live: aircraft from the OpenSky Network (no account needed), ships from up to five sources you can switch on and off (AISStream.io with a free API key, Kystverket for Norway and Digitraffic for the Baltic Sea without sign-up, AISHub, or your own AIS receiver), lightning from the volunteer network Blitzortung.org, the ISS orbit from CelesTrak. Whole world or Europe, DACH, North America, South America, East Asia, Australia and Oceania. German, English or Spanish.",
-      "version": "0.4.8",
-      "updated": "2026-11-28T16:35:05Z",
+      "version": "0.4.14",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/world-map-live/thumb.webp"
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/world-map-live-0.4.8/WorldMapLive.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/world-map-live-0.4.8/WorldMapLive.zip",
-      "size": 192334,
-      "checksum": "d8486bc0b2e48771c4a7455e020eb425e8b91f76932bcf474e89fa5fa53265be"
+      "size": 202827,
+      "checksum": "34fce9b3ac8c14967d826959958dd9b38abf72cac7c7410b82c84e3cccb7c38d"
     },
     {
       "id": "biathlon-live",
@@ -137,15 +137,15 @@
       "title": "Travel Map",
       "author": "Jan",
       "description": "A world map in the style of an old globe, studded with push pins where your photos were taken. The places come from the photos' GPS data: a DynaFrame playlist, the whole DynaFrame media library (plus extra folders such as a mounted NAS) or your Immich server (all photos or an album). Every collection gets its own pin colour and shape (push pin, thumbtack, flag, long pin); close pins are merged. The pins go in one by one in the order the photos were taken, then a photo is shown at its pin now and then with place and date. Oval world map or three globes, or only the area with pins. German, English or Spanish.",
-      "version": "0.1.33",
-      "updated": "2026-11-28T16:35:05Z",
+      "version": "0.1.39",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/travel-map/thumb.webp"
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/travel-map-0.1.33/TravelMap.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/travel-map-0.1.33/TravelMap.zip",
-      "size": 1657047,
-      "checksum": "f75b2664ddf2ee8bdf9fa53275ee8a4bad8106aa134c0f4780bc9bfaf932b75e"
+      "size": 1668167,
+      "checksum": "a4ae4581ae4b326a3e3f6e8becaa04f5de81931f6c121959dc831141dfec1422"
     },
     {
       "id": "phone-photos",
@@ -345,15 +345,15 @@
       "title": "Immich Slideshow",
       "author": "Jan",
       "description": "Photos from your own Immich server in DynaFrame's slideshow, with DynaFrame's own display time and transitions: pick albums or all photos, narrow down by stars, favourites, people or a free search, random order without repeats or by date. The photos stay on the server; only the next few are kept on the frame and swapped once shown. German, English or Spanish.",
-      "version": "0.2.7",
-      "updated": "2026-12-06",
+      "version": "0.2.9",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/immich/thumb.webp"
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/immich-0.2.7/ImmichSlideshow.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/immich-0.2.7/ImmichSlideshow.zip",
-      "size": 80980,
-      "checksum": "d0916012755a9958556038f65ab83fda0f402285d6758ee6d207d25841984ad5"
+      "size": 85829,
+      "checksum": "3d0a6fed7fab0f2089bb9b335bc1ed4852abb149431c9f22618ee5dd94af67b6"
     },
     {
       "id": "network-overview",
@@ -415,8 +415,8 @@
       "title": "Halloween Scare",
       "author": "Jan",
       "description": "This pack is a demo: it shows how a plugin can react to triggers from Home Assistant (motion sensors, doorbells, switches, events) and take over the screen for a moment. Halloween is just the example. A Halloween jump scare for your frame. It shows your photos as usual until a motion sensor or the doorbell in your Home Assistant goes off. Then one of four scares comes over the playlist: a haunted portrait whose eyes find you before it turns into a screaming ghoul, a pale ghost standing in the photo that is on screen right now before it jumps at you, the picture breaking up like an old TV while a dark figure comes closer with every glitch, or a monster grabbing the edge of the frame and roaring \"Trick or treat!\". Every scare has a gentle version for children. The frame plays the screams and noises itself, right on cue, and sets the volume back afterwards. Pause between scares, chance per trigger, quiet hours, \"only around Halloween\" and an arm switch; Home Assistant automations can start a scare with the halloween_scare event. All pictures and sounds are made by the plugin itself. You can also add your own pictures and videos (e.g. photorealistic images or jump-scare clips with sound), with an idle video that loops until the trigger cuts to the scare. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.9",
-      "updated": "2026-11-21T17:37:16Z",
+      "version": "0.1.11",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/halloween-scare/thumb.webp",
         "plugin_packs/halloween-scare/thumb-portrait.webp",
@@ -427,8 +427,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/halloween-scare-0.1.9/HalloweenScare.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/halloween-scare-0.1.9/HalloweenScare.zip",
-      "size": 1712640,
-      "checksum": "739ae9bfd29f53769a4094659384a9723bad276d5c677f4e289986cfdff3ae23"
+      "size": 1719243,
+      "checksum": "066aac77ceb2d6dcba94be329355bb5c7ef038ecd0665cb24bd1716e9f6358f1"
     },
     {
       "id": "growing-up",
@@ -436,8 +436,8 @@
       "title": "Growing Up",
       "author": "Jan",
       "description": "Watch your children (or anyone) grow up on the frame. Growing Up takes people from your own Immich server, picks the best face per month, quarter or year from all their photos and cuts out portraits lined up on the face. The scene plays them as a time-lapse with age and date, as a contact sheet of all years, as then and now, and shows siblings side by side at the same age. On birthdays it can come over the playlist with congratulations. Limit it to chosen albums, star ratings or favourites so nothing private shows. Photos stay on your Immich server; the frame keeps only the small portraits. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.9",
-      "updated": "2026-11-21T17:37:16Z",
+      "version": "0.1.11",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/growing-up/thumb.webp",
         "plugin_packs/growing-up/thumb-film.webp",
@@ -447,8 +447,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/growing-up-0.1.9/GrowingUp.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/growing-up-0.1.9/GrowingUp.zip",
-      "size": 88733,
-      "checksum": "472a333a9eba697e6340bbfe06726ee66192800bf6a25293b1c1b41295e3cbe4"
+      "size": 93640,
+      "checksum": "8546be9cc36a8cda23a27415c9ca8b57e4ac65c32a6ebffb31de7cbd0657b110"
     },
     {
       "id": "photo-mosaic",
@@ -456,8 +456,8 @@
       "title": "Photo Mosaic",
       "author": "Jan",
       "description": "One of your photos, rebuilt from hundreds of your own photos as small tiles, matched by colour. The tiles settle over the picture in a wave, then the camera glides slowly towards a single tile, which turns into the real photo with its date and place, and finally the mosaic fades back to the original. In the endless flow the camera dives into the tile until it fills the screen, and that photo becomes the next mosaic. Tiles and motifs come from a DynaFrame playlist, the whole DynaFrame library or an Immich server (all photos or an album), and can come from different sources. The plugin prepares the tiles once in the background and caches them, so playback stays light on the Pi. Tile size, tint, pace and captions can be set on the plugin page. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.18",
-      "updated": "2026-12-06",
+      "version": "0.1.24",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/photo-mosaic/thumb-hero.webp",
         "plugin_packs/photo-mosaic/thumb-build.webp",
@@ -467,8 +467,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-mosaic-0.1.18/PhotoMosaic.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-mosaic-0.1.18/PhotoMosaic.zip",
-      "size": 118956,
-      "checksum": "a6270c56052e44670bde7f46ede98ff6ca36a3f989aecefb2692d187c5543c4e"
+      "size": 130206,
+      "checksum": "62b27a21f384b0b9d38207610a510f8c86cd91b30afa6c07ad02bad939342dc4"
     },
     {
       "id": "on-this-day",
@@ -476,8 +476,8 @@
       "title": "On This Day",
       "author": "Jan",
       "description": "Your photos of this day in earlier years, shown as a journey through time. Next to every photo you see the weather back then at that very place and hour (from the photo's date, time and GPS, via the free Open-Meteo archive back to 1940) and the weather today, with how much warmer or colder it was. A timeline shows the temperature of every year. After the last year a summary shows one photo per year, the temperatures of all years next to today's, the warmest, coldest and wettest year and the place you were most often on this day. Two views: time travel (one photo after another with slow zoom) or side by side (all years as photo cards). Photo duration, transition, photos per year and the days around today are adjustable. The photos come from a DynaFrame playlist, the whole DynaFrame library or an Immich server (all photos or an album), with Immich filters for albums, stars, favourites and archived photos. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.12",
-      "updated": "2026-11-26T06:37:51Z",
+      "version": "0.1.18",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/on-this-day/thumb.webp",
         "plugin_packs/on-this-day/thumb-journey.webp",
@@ -487,8 +487,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/on-this-day-0.1.12/OnThisDay.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/on-this-day-0.1.12/OnThisDay.zip",
-      "size": 243728,
-      "checksum": "7d0066eb3c0a3838283def0d859a18da4dcbda5c6881ccd841ebebcd941bdc6c"
+      "size": 254830,
+      "checksum": "7c7f5e2f76879fa9da41ad6afa74531d7124045f60d1afc4e42dcea18178334a"
     },
     {
       "id": "color-calendar",
@@ -496,8 +496,8 @@
       "title": "Colour Calendar",
       "author": "Jan",
       "description": "Your year as a calendar of colours. Every day becomes a cell in the colour of the photos you took that day, so summers, holidays, winters and Christmas show up as a band of colour. The photos come from a DynaFrame playlist, the whole DynaFrame media library (WebDAV too, plus extra folders) or your Immich server (all photos or chosen albums; Immich's ThumbHash gives the colours without downloading a single image). Immich photos can be filtered by stars, favourites and archive; hidden and locked photos never show. Four shapes: months, weeks like a wall planner, a ring (several years as rings inside each other) or stripes with one band per year. Last 12 months, this year, a year of your choice or several years; dark or light, squares or dots, vivid colours and the colour of each month. Now and then a day lights up and slowly scrolls through its photos, shown whole and uncropped, side by side or one above the other (you choose how many photos or how long, and how fast), with the date and its colours: at random, day by day or this day in earlier years. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.14",
-      "updated": "2026-11-21T17:37:16Z",
+      "version": "0.1.20",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/color-calendar/thumb.webp",
         "plugin_packs/color-calendar/thumb-focus.webp",
@@ -508,8 +508,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/color-calendar-0.1.14/ColorCalendar.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/color-calendar-0.1.14/ColorCalendar.zip",
-      "size": 231294,
-      "checksum": "57c79f71f9479caf43566f6f31d31c38708bd2877cfb43ea3968c04ddee0e681"
+      "size": 242411,
+      "checksum": "350fecbca9abf06dc7b562de17ebf39c8aafe08b6b986464cf5189cecee508f3"
     },
     {
       "id": "playlist-music",
@@ -517,15 +517,15 @@
       "title": "Playlist Music",
       "author": "Jan",
       "description": "Plays music while certain playlists are running, each playlist with its own music: internet radio, your own stream (e.g. SHOUTcast), Jellyfin, a folder on the frame, Spotify (Premium; the frame becomes a Spotify Connect speaker, pairing by code, no developer key) or Music Assistant (e.g. YouTube Music), or music from the time of the photos (the next ones in the real order, also when shuffled, or the last ones): radio from that decade, your own songs from those years (Jellyfin, Spotify liked songs) or a matching hits playlist. Plays on the frame or on another speaker (Spotify Connect devices, Music Assistant speakers such as Sonos). Fades in and out or keeps playing, pauses or gets quieter for videos and when another plugin shows something, doesn't start if music is already playing, only at the times you choose. German, English or Spanish.",
-      "version": "0.2.4",
-      "updated": "2026-11-28T16:35:05Z",
+      "version": "0.2.8",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/playlist-music/thumb.webp"
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/playlist-music-0.2.4/PlaylistMusic.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/playlist-music-0.2.4/PlaylistMusic.zip",
-      "size": 103455,
-      "checksum": "2a8d31ac43079a90eb027e1afc510add252d3ce4dfa5f34f24419560392094b7"
+      "size": 108030,
+      "checksum": "961604405d399345cd84876a2aee9adb53744e373e760859da7224c932bce7e1"
     },
     {
       "id": "photo-universe",
@@ -533,8 +533,8 @@
       "title": "Photo Universe",
       "author": "Jan",
       "description": "Your photos as a galaxy: every photo is a star, and photos with more rating stars shine brighter. The stars form constellations by year, place or person, and the camera flies through the galaxy, steers towards a star and opens the photo with its date, place, rating and the people in it. By year, time spirals outwards through the galaxy; taking turns, the stars drift into new constellations now and then. Photos come from the whole DynaFrame library, chosen folders or playlists, or an Immich server (people from Immich's face recognition), with the same filters as Photo Mosaic. The plugin reads the photo list in the background; the galaxy is drawn with WebGL on the frame. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.7",
-      "updated": "2026-11-21T17:37:16Z",
+      "version": "0.1.13",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/photo-universe/thumb-hero.webp",
         "plugin_packs/photo-universe/thumb-constellation.webp",
@@ -543,8 +543,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-universe-0.1.7/PhotoUniverse.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-universe-0.1.7/PhotoUniverse.zip",
-      "size": 167566,
-      "checksum": "b636b39ec6f5edde1c4d1883308d459c2801076c64b45a2e747d5f2ec9ed090a"
+      "size": 178817,
+      "checksum": "cfdc9555593aa27f98048ee99027c2e540555a03b421233d901d49bf2e472a71"
     },
     {
       "id": "photo-quiz",
@@ -552,8 +552,8 @@
       "title": "Photo Quiz",
       "author": "Jan",
       "description": "A guessing game with your own photos for the whole family. The TV shows a photo, at first pixelated, zoomed in or blurred and getting clearer, and everyone guesses on their phone when (the year) and where (a tap on the map) it was taken. Join by scanning the QR code on the TV, no app needed. Up to three hints appear during the round: season and time of day, the weather back then, the camera, how far and in which direction from home, the country. The reveal shows date, place and a map with everyone's guesses and points; after the last round the final standings crown the winner. Play the year only, the place only or both; rounds, time per round and the reveal effect are adjustable. Start it as a playlist or straight from a phone (the frame switches to the quiz and back afterwards). Photos come from the DynaFrame library (with filters for stars, dates, camera and more), a playlist, folders or an Immich server (with album, star, favourite and archive filters). Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.10",
-      "updated": "2026-11-28T16:35:05Z",
+      "version": "0.1.16",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/photo-quiz/thumb.webp",
         "plugin_packs/photo-quiz/thumb-guess.webp",
@@ -564,8 +564,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-quiz-0.1.10/PhotoQuiz.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-quiz-0.1.10/PhotoQuiz.zip",
-      "size": 591138,
-      "checksum": "ef73a0cad105e3158c7653b576d9ef566c6a9c4f4b6e59f924840d751d101a0d"
+      "size": 602461,
+      "checksum": "c7a45d00f5f7b9c211fa91c09de1dd7d9c2ed4114fcfce2739fadfedadf06d21"
     },
     {
       "id": "travel-scrapbook",
@@ -573,8 +573,8 @@
       "title": "Travel Scrapbook",
       "author": "Jan",
       "description": "Finds your trips by itself (several days far from home, from the GPS and date of your photos; your home is found automatically, also if you moved) and turns every trip into a scrapbook page: pasted prints chosen by stars (DynaFrame's media database or Immich), a small hand-drawn route map with the places and the way home, a ticket with days, kilometres and photos, a postmark, the weather of every day from the free Open-Meteo archive and handwritten notes (hottest day, rainy days, stations, five-star photos). The frame shows one holiday after another, matching the season, newest, oldest or random, with an optional cover page of all trips. On the plugin page you see all trips and can give each one your own title, a note in blue ink, or leave it out. Paper: kraft, cream or black photo album; landscape and portrait. Photos from a DynaFrame playlist, the whole DynaFrame library or an Immich server, with filters. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.7",
-      "updated": "2026-11-26T06:37:51Z",
+      "version": "0.1.13",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/travel-scrapbook/thumb.webp",
         "plugin_packs/travel-scrapbook/thumb-trip.webp",
@@ -584,8 +584,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/travel-scrapbook-0.1.7/TravelScrapbook.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/travel-scrapbook-0.1.7/TravelScrapbook.zip",
-      "size": 1511319,
-      "checksum": "29b89ed7064961f4bf610c70b49c92dbef3a9287af87da82b1f50bc9329c16f2"
+      "size": 1522425,
+      "checksum": "e5665685456c9f100292ae8f83cffde65abe42a44c899c5c79ad0fc9212dd60e"
     },
     {
       "id": "party-wall",
@@ -614,8 +614,8 @@
       "title": "Sing-along",
       "author": "Jan",
       "description": "Karaoke on the side: while music plays via Music Assistant, Spotify or Jellyfin, the frame shows the lyrics line by line in time with the song, with the album cover and the song's progress. The current line lights up from left to right like in a karaoke bar, instrumental breaks show three dots that count down to the next line. By itself it slides in over your photos while a song with lyrics plays and hands the screen back when the music stops (with 'Allow takeover'), or it plays in its own Sing-along playlist. Lyrics come from LRCLIB, a free collection of synced lyrics without account or key; songs found once are remembered on the frame. Music Assistant and Jellyfin are read from your own servers (settings are taken over from Playlist Music or Jellyfin Now Playing if they have them), Spotify either from Playlist Music on this frame without any setup or from your Spotify account with your own free Spotify app. Three layouts, three text sizes and an offset for speakers with delay. A connections card shows whether LRCLIB and the music sources can be reached. Allow lrclib.net in a Pi-hole. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.8",
-      "updated": "2026-11-28T16:35:05Z",
+      "version": "0.1.15",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/sing-along/thumb.webp",
         "plugin_packs/sing-along/thumb-backdrop.webp",
@@ -623,8 +623,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/sing-along-0.1.8/SingAlong.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/sing-along-0.1.8/SingAlong.zip",
-      "size": 111359,
-      "checksum": "9c31dcfa2aa864b450ab8dfe2473d8cc12d904bb338d4a8650573324d90ba25c"
+      "size": 121489,
+      "checksum": "223b8749e4975d09f0c2ced45ce95a75fb03520111ee5d15ab8c7b634f19b904"
     },
     {
       "id": "contact-sheet",
@@ -632,8 +632,8 @@
       "title": "Contact Sheet",
       "author": "Jan",
       "description": "Your photos on an endless analogue film strip, running sideways or from top to bottom: 35 mm frames with sprocket holes, small frame numbers and subtle edge printing with date and place. The strip stops on a photo for a few seconds (if you like, a red grease pencil marks it, with 15 different strokes and changing doodles such as stars, hearts, ticks or a quick word, so it never looks the same twice), then starts slowly and often spools a long way at full speed, smeared by motion blur, before it brakes and stops on the next photo; sometimes it moves just one frame on. On a light table, contact sheet paper, a wooden table or a dark surface, in colour or black and white, with film grain. Portrait photos are cropped or turned into the frame like on real film. Photos come from the whole DynaFrame library, chosen folders or playlists, or an Immich server, with the same filters as Photo Mosaic. Drawn on the graphics chip and only while the strip moves, so it stays light on a Pi 4. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.7",
-      "updated": "2026-11-22T18:39:07Z",
+      "version": "0.1.13",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/contact-sheet/thumb-hero.webp",
         "plugin_packs/contact-sheet/thumb-motion.webp",
@@ -643,8 +643,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/contact-sheet-0.1.7/ContactSheet.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/contact-sheet-0.1.7/ContactSheet.zip",
-      "size": 192577,
-      "checksum": "cca92d0e0712182251948dbc495ae0104d274b9915093aae4e22eb1a138166c1"
+      "size": 203766,
+      "checksum": "fdb5fbbdd56887c5bc727421040c8941fcaf733fead46451b82a1dd89177fcd5"
     },
     {
       "id": "cloud-folder-sync",
@@ -688,8 +688,8 @@
       "title": "Photo Table",
       "author": "Jan, inspired by Geektoolkit",
       "description": "Lots of your photos lie scattered on a table as prints. The whole table swings far around, sometimes more, sometimes less, to the left and to the right, and every time it stops you see a whole new part of the table with new photos, with one large photo lying on top in the middle, sometimes straighter, sometimes more tilted, while the photos underneath lie every which way. Choose a wooden table, linen or a dark table, white borders or instant-photo frames with month, year and place in handwriting, the print size, how close the prints lie, the pause between turns, how far and which way it turns. Photos come from the whole DynaFrame library, chosen folders or playlists, or an Immich server, with the same filters as Photo Mosaic. Drawn on the graphics chip and only while the table turns, so it stays light on a Pi 4. Installs the plugin together with its scene. English, German or Spanish. Inspired by Geektoolkit.",
-      "version": "0.1.5",
-      "updated": "2026-11-21T17:37:16Z",
+      "version": "0.1.11",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/photo-table/thumb-hero.webp",
         "plugin_packs/photo-table/thumb-turn.webp",
@@ -698,8 +698,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-table-0.1.5/PhotoTable.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-table-0.1.5/PhotoTable.zip",
-      "size": 214235,
-      "checksum": "f84a198e7f79d0baaf989a37bba520e335109ae19b4d25d047946278884f1c94"
+      "size": 225479,
+      "checksum": "b7fcac9b1dadede2204a655d5884b273f230da4fe7773f50266f15265eff4882"
     },
     {
       "id": "wikipedia-breathes",
@@ -766,8 +766,8 @@
       "title": "Back Then",
       "author": "Jan",
       "description": "Your old photos next to what was going on in the world that year. For each year the scene shows a few of your photos together with the key events (from Wikidata, ranked by how many Wikipedia languages cover them), the number one hit in the week of the photo (Germany, Austria, Switzerland, USA, UK), the head of government on that day, what bread, milk, butter, eggs, petrol or a stamp cost then and today (German and US price statistics, inflation for other countries), famous people born that year and, if you enter your people, how old everyone was. Two looks: a page from an old almanac next to the photo, or the front page of a newspaper from back then. Data for 1945 to 2025 is bundled, so it works offline; other years come live from Wikidata. Photos from the DynaFrame library, a playlist or Immich, with filters for stars, camera, albums and more. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.6",
-      "updated": "2026-11-22T07:42:44Z",
+      "version": "0.1.12",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/back-then/thumb.webp",
         "plugin_packs/back-then/thumb-almanac.webp",
@@ -776,8 +776,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/back-then-0.1.6/BackThen.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/back-then-0.1.6/BackThen.zip",
-      "size": 491208,
-      "checksum": "51775c9fa7fd3b169a86db0b84991a008232570e55cef84ed6332226ece7ab51"
+      "size": 502316,
+      "checksum": "cb9bf5f5498b022a6101a79a9733bf9ee35a479bd2d05070d0d7ce9de2f73cf9"
     },
     {
       "id": "color-reveal",
@@ -785,8 +785,8 @@
       "title": "Color Reveal",
       "author": "Jan",
       "description": "Black and white turns to colour. Every photo starts in black and white and slowly fills with colour within a few seconds: restrained and calm, used sparingly it looks lovely. Choose how the colour comes in: evenly over the whole photo, from the light (highlights first, shadows last), from the most colourful spot of the photo outwards (a red dress, a blue door), like a soft brush stroke, or changing with every photo. Set how long the black and white lasts and how long the colour takes, how much colour there is at the end (full or muted), the black-and-white look (neutral, rich contrast or warm like a silver print), back to black and white before the next photo, and leave out photos that are already black and white. Full screen, whole photo or in a frame with mat like a print on the wall; optional very slow zoom and date taken. Photos from a DynaFrame playlist, the whole DynaFrame library or an Immich server, with filters. The colour is drawn by the graphics chip, so it stays smooth on a Pi 4. Installs the plugin together with its scene. Landscape and portrait; English, German or Spanish.",
-      "version": "0.1.4",
-      "updated": "2026-11-23T07:40:21Z",
+      "version": "0.1.10",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/color-reveal/thumb-hero.webp",
         "plugin_packs/color-reveal/thumb-steps.webp",
@@ -799,8 +799,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/color-reveal-0.1.4/ColorReveal.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/color-reveal-0.1.4/ColorReveal.zip",
-      "size": 227464,
-      "checksum": "9e93a133327873cdab0707795ba8d61d5297ecfd3bc67345b0088266dfac50eb"
+      "size": 238567,
+      "checksum": "5f14c325e33800cf8ea835d302e98ef1229d8cddb24098be9f01a2da03179d4c"
     },
     {
       "id": "endless-stairs",
@@ -808,8 +808,8 @@
       "title": "Endless Stairs",
       "author": "Jan",
       "description": "You slowly climb an endless staircase. On the wall to your left hang your photos in all kinds of picture frames, as in a family home: black, white, oak, walnut, silver and gold, small and large, sometimes two above each other. The right wall is closed, with a simple handrail. After every flight of about ten pictures (adjustable) the stairs reach a landing, turn right and go on up, without end. New photos are always hung around the corner, so you never see them appear. Now and then (or at every picture) you stop, turn to a picture and look at it for a few seconds. Two stairwells: light (grey plaster, oak steps, black handrail) or dark (green striped wallpaper, stair runner, gold frames with picture lights). Pace adjustable. Photos come from the whole DynaFrame library, chosen folders or playlists, or an Immich server, with the same filters as Photo Mosaic. Drawn in 3D on the graphics chip (three.js); lowers its resolution by itself if a frame is too slow. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.3",
-      "updated": "2026-11-24T07:41:17Z",
+      "version": "0.1.9",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/endless-stairs/thumb-light.webp",
         "plugin_packs/endless-stairs/thumb-dark.webp",
@@ -818,8 +818,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/endless-stairs-0.1.3/EndlessStairs.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/endless-stairs-0.1.3/EndlessStairs.zip",
-      "size": 313304,
-      "checksum": "aeb23ba259aac3acf46446265ebabc8fe6a81b33c9c8c9da3d06d8e1bc174a09"
+      "size": 324535,
+      "checksum": "adb20af09ac7485a658ef2409345900dd65c2964fe22667310ad29f9afb48fb7"
     },
     {
       "id": "photo-scanner",
@@ -827,8 +827,8 @@
       "title": "Photo Scanner",
       "author": "Jan, inspired by Geektoolkit",
       "description": "Your photos, scanned like in a science fiction film. Each photo appears with a sweeping scan line, a focus lock on its most detailed spot and data panels that type themselves in: resolution, megapixels, format and file size; date, weekday, time and age; camera, lens, focal length, aperture, shutter, ISO and exposure value; GPS position (exact, rounded or hidden), altitude and place name on a small rotating globe; the six main colours, RGB histogram and colour temperature; brightness, contrast, saturation, colourfulness, sharpness and detail; stars, tags and, with Immich, the people in the photo. Along the bottom run live readings of the frame: CPU, memory, network traffic, temperature, storage and the size of your library (photos, videos, gigabytes). Data from the photo itself, DynaFrame's media database or Immich; place names from OpenStreetMap (can be switched off). Display colour cyan, amber, green, magenta, white or taken from each photo. Photos from a DynaFrame playlist, the whole DynaFrame library or an Immich server, with filters. Inspired by Geektoolkit. Installs the plugin together with its scene. Landscape and portrait; English, German or Spanish.",
-      "version": "0.1.2",
-      "updated": "2026-11-26T05:56:16Z",
+      "version": "0.1.8",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/photo-scanner/thumb-hero.webp",
         "plugin_packs/photo-scanner/thumb-amber.webp",
@@ -837,8 +837,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-scanner-0.1.2/PhotoScanner.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-scanner-0.1.2/PhotoScanner.zip",
-      "size": 305863,
-      "checksum": "ca2aa8fa69841c223b16e24af8f3038bbf63ef14e36a2341514def2ab46d8a67"
+      "size": 317022,
+      "checksum": "b13b3f44e270ea0bed16631c9c3675475507efbf8e27787a3c539e3b38da5edd"
     },
     {
       "id": "satellite-swarm",
@@ -865,8 +865,8 @@
       "title": "Life Lines",
       "author": "Jan",
       "description": "Your life as a metro map. The years are drawn as a line diagram: lines stand for people or places, stations for trips, big days and moves, and where lines meet there are photos together. A train travels along the map and stops at every station for a moment with a few photos, name, dates and who was there; every visit shows other photos. Trips are found from the GPS data and dates of your photos (also several homes when you moved), big days from days with many photos at home (birthdays, Christmas, New Year's Eve and Easter are recognised), people from Immich's face recognition (also for photos from DynaFrame), with one person's life as the main line, place names from the photos, folders or OpenStreetMap. Lines for people, places you return to or both, landscape or portrait, light like a printed map or dark, with an overview and legend now and then. The photos come from a DynaFrame playlist, the whole DynaFrame library or an Immich server (all photos or an album), with filters for stars, favourites, albums and more. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.9",
-      "updated": "2026-11-27T07:45:14Z",
+      "version": "0.1.15",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/life-lines/thumb.webp",
         "plugin_packs/life-lines/thumb-stop.webp",
@@ -877,8 +877,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/life-lines-0.1.9/LifeLines.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/life-lines-0.1.9/LifeLines.zip",
-      "size": 181153,
-      "checksum": "53c7836e9bda284f25dde2c33857b2ca3170a6709d790cb2c42eedf6e5dd26ca"
+      "size": 192272,
+      "checksum": "a6527007cf65d1efb5687f13a5eb6ffa47241ccd16b2dadaa7b50de36f60493c"
     },
     {
       "id": "calendar-page",
@@ -886,8 +886,8 @@
       "title": "Calendar Page",
       "author": "Jan",
       "description": "Your frame becomes a wall calendar: every month gets a beautiful page with photos from the same month in earlier years (the best one of each year, with the date, the place and how many years ago), the family's appointments from calendar links (Google, Nextcloud, iCloud, Outlook and other iCal/ICS links) or Home Assistant calendars, each in its own colour, birthdays with the person's face from Immich, public holidays worked out on the frame and school holidays from the free OpenHolidays service. Today is circled, a \"Coming up\" list shows the next days. On the first of the month, and optionally on birthdays, the new page is shown over your playlist (takeover). On the plugin page you choose the look (cream paper, white paper or a dark evening page), country and state, calendars, birthdays and which photos may be used. Photos from the whole DynaFrame library, a DynaFrame playlist or an Immich server, with filters. Installs the plugin together with its scene. Landscape and portrait; English, German or Spanish.",
-      "version": "0.1.8",
-      "updated": "2026-11-28T07:40:36Z",
+      "version": "0.1.15",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/calendar-page/thumb.webp",
         "plugin_packs/calendar-page/thumb-month.webp",
@@ -898,8 +898,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/calendar-page-0.1.8/CalendarPage.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/calendar-page-0.1.8/CalendarPage.zip",
-      "size": 273357,
-      "checksum": "3136e399b97d0c026b7d529a489094c98d0685b427560f694729d79de60989fa"
+      "size": 284448,
+      "checksum": "ba037f2b73dee592e777c186cc69633e2d17da5d207cfc6c4616207109f2aa4f"
     },
     {
       "id": "comic-day",
@@ -907,8 +907,8 @@
       "title": "Comic Day",
       "author": "Jan",
       "description": "Every outing becomes a comic page. The plugin finds the days you were away from home in your photos (from GPS and date: day trips, weekends, holidays with one page per day, and optionally big days at home like birthdays), picks the best shots by stars and favourites for 3 to 8 panels, and the frame draws them like a comic with its own graphics chip: ink lines, flat colours and halftone dots, in four styles (classic, pop art, pencil sketch, noir). No cloud, no AI service: your photos stay at home. Captions come from the time of day and the place (\"Late morning, somewhere in the Allgäu …\", \"At last: Neuschwanstein Castle!\", place names from OpenStreetMap), optionally with the weather of that day. Sound words like SPLASH!, CHOO CHOO! or HOORAY! appear on action photos: bursts of photos, fast movement, words in tags and file names, thunder or rain that day, and with Immich its smart search. Page by page a family comic book grows, with issue numbers and a cover page now and then. On the plugin page you see every page, can give it your own title or first caption, hide it, and check all connections. Photos from the whole DynaFrame library, a DynaFrame playlist or an Immich server, with filters. Installs the plugin together with its scene. Landscape and portrait; English, German or Spanish.",
-      "version": "0.1.6",
-      "updated": "2026-11-29T07:44:08Z",
+      "version": "0.1.12",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/comic-day/thumb.webp",
         "plugin_packs/comic-day/thumb-pop.webp",
@@ -919,8 +919,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/comic-day-0.1.6/ComicDay.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/comic-day-0.1.6/ComicDay.zip",
-      "size": 256965,
-      "checksum": "c54f7966fa0e749dc5c2f303498645b8ee995ae738341ec59f159b888163a33d"
+      "size": 268033,
+      "checksum": "e4f1bdaefd7d9187a201605234c386e5ae9cd2b9309eec65cc7a7d665ea4e2d2"
     },
     {
       "id": "what-the-world-writes",
@@ -964,8 +964,8 @@
       "title": "Photo Particles",
       "author": "Jan",
       "description": "Your photo made of about 20,000 colour dots. When the next photo comes, the dots fly apart and reassemble into it: every dot looks for a spot of similar brightness, so the colours travel across. Once all dots have arrived, the photo turns sharp in full resolution (the wind keeps moving it, rain and snow fall over it) and turns back into dots before the next change. The live weather outside moves the dots all the time: wind sends waves and swirls through the picture, gusts push through, rain lets dots run down like drops, snow drifts down white, sunshine makes bright dots sparkle, fog softens everything, thunderstorms flash, heat shimmers and night darkens. Transitions follow the weather too (fly apart, swirl, rain down, blow away). Weather comes from Open-Meteo (no key) for the place you set; you can also preview any weather. Photos come from the whole DynaFrame library, chosen folders or playlists, or an Immich server, with the same filters as Photo Mosaic. The dots are drawn on the graphics chip (WebGL); if the frame gets slow, the scene uses fewer dots by itself. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.9",
-      "updated": "2026-12-02T07:40:08Z",
+      "version": "0.1.15",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/photo-particles/thumb-hero.webp",
         "plugin_packs/photo-particles/thumb-reassemble.webp",
@@ -975,8 +975,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-particles-0.1.9/PhotoParticles.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-particles-0.1.9/PhotoParticles.zip",
-      "size": 151361,
-      "checksum": "80757fa80e8a920c1a405f9e0c050ff34ca80da1dd68ebfea104af111f837f22"
+      "size": 162611,
+      "checksum": "b9ce24ca71a75cf6ec0c494e014d406c31cda9bcf8af16bf1b8630ed56cee93a"
     },
     {
       "id": "travel-guide",
@@ -984,8 +984,8 @@
       "title": "Travel Guide",
       "author": "Jan",
       "description": "A travel guide to your own photos. Next to each photo the frame shows where exactly you were (square, street, district), the town with its population, when it was founded or first mentioned, elevation, area and coat of arms, a short text and the history of the place from Wikipedia, and the sights nearby (Wikipedia's nearby search) with distance, direction, picture and a short text. So you find out afterwards where you actually were. The page turns by itself: About, History, Nearby. Each round shows photos from different places, those not shown for the longest time first; photos near home can be left out. Photos with GPS come from the DynaFrame library (with filters for stars, dates, camera and more), a playlist, folders or an Immich server (with album, star, favourite and archive filters). Installs the plugin together with its scene. English, German or Spanish (Wikipedia in the same language).",
-      "version": "0.1.7",
-      "updated": "2026-12-03T07:40:40Z",
+      "version": "0.1.13",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/travel-guide/thumb.webp",
         "plugin_packs/travel-guide/thumb-nearby.webp",
@@ -995,8 +995,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/travel-guide-0.1.7/TravelGuide.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/travel-guide-0.1.7/TravelGuide.zip",
-      "size": 263443,
-      "checksum": "858dfe15087d3142e9fb1c6506b80e513bef68594b94f0723326f4d510b0cee7"
+      "size": 274558,
+      "checksum": "2a5b9441d995edb233d8b915514d995ff81b7638f5f09840e31d9ed6d56a6cde"
     },
     {
       "id": "music-quiz",
@@ -1004,8 +1004,8 @@
       "title": "Music Quiz",
       "author": "Jan",
       "description": "A music guessing game for the whole room. The frame plays short song clips through Music Assistant or Spotify, and everyone guesses on their phone what year the song is from and who sings it (pick from four, or type it for the harder game). Scan the QR code, no app needed. While the clip plays the TV shows a pixelated cover that slowly gets sharper; then the answer with cover, year, title and everyone's points, and a final score after each game. Theme rounds: the 60s to the 2020s, kids' songs, Christmas songs, your most played songs and up to four of your own playlists; players vote for the next theme in the lobby. Release years are checked at MusicBrainz, so remasters and best-of albums do not give the wrong year. A connections card on the settings page shows whether Music Assistant, Spotify and MusicBrainz are reachable. Opens on its own from a phone with 'Allow takeover'. Phones connect on port 8175. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.6",
-      "updated": "2026-12-04T07:40:40Z",
+      "version": "0.1.13",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/music-quiz/thumb.webp",
         "plugin_packs/music-quiz/thumb-phone.webp",
@@ -1015,8 +1015,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/music-quiz-0.1.6/MusicQuiz.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/music-quiz-0.1.6/MusicQuiz.zip",
-      "size": 317521,
-      "checksum": "0bcaf34de575cf296d9b4d033bcd6b850b5a050b70c74fc2f60bfc9e9b10b0ba"
+      "size": 327933,
+      "checksum": "d4b324d1348ff30739d1764bcf489ff660373fddc1dbdb844d82d9c95ec6c6aa"
     },
     {
       "id": "photo-gala",
@@ -1024,8 +1024,8 @@
       "title": "Photo Gala",
       "author": "Jan",
       "description": "The photo awards of the year with a red carpet, on New Year's Eve or whenever you like. The frame nominates three photos of the year in each category by itself: most beautiful sunset (sun position from date and GPS plus a red sky), funniest face, farthest from home, best animal photo, tastiest food and most colourful photo, optionally highest place, snow, beach, night, group photo and favourite (stars). Faces, animals and food come from keywords or the Immich smart search. Everybody votes on their phone by scanning a QR code; after a drum roll the envelope is opened and the winner gets a fanfare, confetti and a golden trophy. At the end the winners compete for the photo of the year, and until March the scene shows the winners. Starts by itself on 31 December at the time you choose, or by hand, with a short rehearsal. On the plugin page you choose categories and can swap nominees. Photos from the whole DynaFrame library, a DynaFrame playlist or an Immich server, with filters. Installs the plugin together with its scene. Landscape and portrait; English, German or Spanish.",
-      "version": "0.1.7",
-      "updated": "2026-12-05T07:40:42Z",
+      "version": "0.1.13",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/photo-gala/thumb.webp",
         "plugin_packs/photo-gala/thumb-teaser.webp",
@@ -1036,8 +1036,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-gala-0.1.7/PhotoGala.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-gala-0.1.7/PhotoGala.zip",
-      "size": 3097308,
-      "checksum": "0303db24246ea6c714540162b387d3e93ee7dd443d84300c54b6c4851e32cd1c"
+      "size": 3108595,
+      "checksum": "6ddf8d2e873318fbe0a1ccda03ef12713642d4f48811e19e6fa0523bd3113a77"
     },
     {
       "id": "trivia-night",
@@ -1086,8 +1086,8 @@
       "title": "Living Planet",
       "author": "Jan",
       "description": "A live 3D globe of everything happening on Earth right now. Real aircraft from the OpenSky Network fly on with their course and speed, ships report via AIS (AISStream.io with a free key, Norway, the Baltic Sea, AISHub or your own receiver), lightning flashes live from Blitzortung.org, earthquakes of the last 24 hours pulse by magnitude (USGS), the ISS circles on its real orbit, and live satellite clouds drift over a globe with real day and night, city lights and sun glint on the oceans. Your own photos join in: every place you took photos glows as a light, prints of your photos hang around the globe connected to their place, and a card shows a photo from a place where the sun is just rising or setting. The camera tours from event to event with a label at each stop (home, the ISS, the biggest thunderstorm, your photo places, the sunset line, the strongest earthquake, the busiest sky), follows the sunset or turns slowly. Photos from the whole DynaFrame library, a DynaFrame playlist or an Immich server, with filters; only photos with GPS appear. Layers, camera, home, 3D quality (light for a Raspberry Pi), clock, numbers and legend on the plugin page. Installs the plugin together with its scene. Landscape and portrait; English, German or Spanish.",
-      "version": "0.1.7",
-      "updated": "2026-12-08T07:40:13Z",
+      "version": "0.1.9",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/living-planet/thumb.webp",
         "plugin_packs/living-planet/thumb-storm.webp",
@@ -1096,8 +1096,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/living-planet-0.1.7/LivingPlanet.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/living-planet-0.1.7/LivingPlanet.zip",
-      "size": 1604494,
-      "checksum": "73f6c6092ee26256569eb545b10127a1ba96eb54f400cdce43d0f7a5df9545a2"
+      "size": 1609243,
+      "checksum": "70abec40c01d9a70fbc58e516c1a4f2a75483b82832e837b3fc8b1f77ac10cec"
     },
     {
       "id": "photobomber",
@@ -1105,8 +1105,8 @@
       "title": "Photobomber",
       "author": "Jan",
       "description": "Hide and seek in your own photos. Now and then a little figure sneaks into a photo of your slideshow, well camouflaged in a bush, on a roof or among the clouds: Ringo the hiker (bobble hat, striped jumper, rucksack), Rex the dino, Zippy the UFO, Gustav the garden gnome, Quackers the rubber duck or Mimi the cat. Whoever spots it first taps the place on their phone (scan the QR code on the screen, no app needed; a magnifier helps to aim). Fast finders get more points, there is a weekly and an all-time leaderboard, and if nobody finds it a spotlight gives a hint. Three difficulty levels: easy, medium (the figure takes on the colours around it) and hard (small and well hidden). Plays inside your normal slideshow (the plugin briefly takes over the screen with exactly the photo that was showing; needs 'Allow takeover') or as its own playlist with photos from the DynaFrame library (filters for stars, dates, camera and more), a playlist, folders or an Immich server. Phones join on port 8120. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.11",
-      "updated": "2026-12-09T07:39:59Z",
+      "version": "0.1.12",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/photobomber/thumb.webp",
         "plugin_packs/photobomber/thumb-tv.webp",
@@ -1118,8 +1118,8 @@
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photobomber-0.1.11/Photobomber.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photobomber-0.1.11/Photobomber.zip",
-      "size": 323460,
-      "checksum": "8df45fce27ae839f6fdbd288237338c51c698f35f59b99baf567b95b420d030d"
+      "size": 328087,
+      "checksum": "e6fd0495c0b64a21b0e64c625581b2c9d13d41fbae0bc0a742da295b245a6cdf"
     },
     {
       "id": "neon-weather-clock",
@@ -1145,15 +1145,15 @@
       "title": "Home Assistant Live",
       "author": "Jan",
       "description": "Shows what happens at home the moment it happens: a window or door opens, someone rings the doorbell (with the camera picture), the washing machine is done. Connects to your own Home Assistant with its address and a long-lived access token, finds windows, doors, doorbell and appliances by itself, and hands the screen back to your playlist afterwards. German, English or Spanish.",
-      "version": "0.1.4",
-      "updated": "2026-12-10T07:40:04Z",
+      "version": "0.1.6",
+      "updated": "2026-12-15T16:41:29Z",
       "thumbnails": [
         "plugin_packs/home-assistant-live/thumb.webp"
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/home-assistant-live-0.1.4/HomeAssistantLive.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/home-assistant-live-0.1.4/HomeAssistantLive.zip",
-      "size": 93674,
-      "checksum": "0a8c1209364d012f43347f099b8bb9ebb6c57bdd47a7d481b73f724c5cb98ad8"
+      "size": 98338,
+      "checksum": "fec308869f6ff8029b7070871755632b3fc3795476acf71828624b44c74550fe"
     },
     {
       "id": "gaming-stats",

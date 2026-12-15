@@ -1,7 +1,7 @@
 # Home Assistant Live
 
 <!-- about:start -->
-**Current version: 0.1.4** (2026-12-10) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Home%20Assistant%20Live)
+**Current version: 0.1.6** (2026-12-15) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Home%20Assistant%20Live)
 
 ## What it can do
 
@@ -14,9 +14,15 @@
 
 ## Changes
 
+### 0.1.6 (2026-12-14)
+- The Connections hint now sits below the login fields instead of between them.
+
+### 0.1.5 (2026-12-14)
+- Can use the Home Assistant login from the new Connections plugin (enter it once for all plugins); your own fields here still take priority.
+- The login card shows whether the login comes from Connections, is waiting for your OK there, or how to set it up once.
+
 ### 0.1.4 (2026-11-21)
 - Scene starts its plugin right away after a restart.
-- Published in the public store on 2026-12-10.
 
 ### 0.1.3 (2026-11-16)
 - Picture no longer freezes after a takeover.
