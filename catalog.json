@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-14T21:27:56Z",
+  "generated": "2026-12-15T07:39:53Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1256,6 +1256,26 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/connections-0.2.1/Connections.zip",
       "size": 40038,
       "checksum": "e496682ae5350739b82fb954408378b49002e1bc3cf650fcedb5086c3eea386a"
+    },
+    {
+      "id": "game-night",
+      "type": "integration",
+      "title": "Game Night",
+      "author": "Jan",
+      "description": "Your game night companion for board and card games. Everyone scans the QR code on the TV (no app needed); on the phone you pick the game and who is playing, enter points one by one, with a keypad or a whole round at once, roll the dice and start the round timer. The TV shows a big card per player with the leader's crown and every '+5' popping up, whose turn it is and who is next, the timer ring (flashes and beeps when time is up), rolling dice from D4 to D20 or a coin, and spins to draw who starts. Most points, fewest points, winner only or cooperative games against the board. When a game ends the winner gets confetti. Over the months a leaderboard grows: who wins which game most often, which game hit the table most, records, winning streaks and time at the table; between games the scene leafs through it. Past games can be added later, players merged and renamed, everything downloaded as CSV. Three looks (games table, night, bright). Opens on its own with 'Allow takeover'. Phones connect on port 8160. Installs the plugin together with its scene. English, German or Spanish.",
+      "version": "0.1.11",
+      "updated": "2026-12-15T07:39:53Z",
+      "thumbnails": [
+        "plugin_packs/game-night/thumb.webp",
+        "plugin_packs/game-night/thumb-phone.webp",
+        "plugin_packs/game-night/thumb-result.webp",
+        "plugin_packs/game-night/thumb-board.webp",
+        "plugin_packs/game-night/thumb-game.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/game-night-0.1.11/GameNight.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/game-night-0.1.11/GameNight.zip",
+      "size": 245487,
+      "checksum": "8b6c290d0d0d7dff6f34816ea63dca0fca452f3ee9384408fcf87c3695689370"
     }
   ]
 }
