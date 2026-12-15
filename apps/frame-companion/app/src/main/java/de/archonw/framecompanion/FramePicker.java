@@ -58,7 +58,7 @@ final class FramePicker implements Discovery.Listener {
         }
         for (Frame o : frames) {
             boolean known = false;
-            for (Frame s : keep) if (s.host.equals(o.host) || (o.id != null && o.id.equals(s.id))) known = true;
+            for (Frame s : keep) if (Frame.same(s, o)) known = true;
             if (!known) keep.add(o);
         }
         frames.clear();
@@ -118,7 +118,7 @@ final class FramePicker implements Discovery.Listener {
     @Override public void onFrame(Frame found) {
         Frame known = null;
         for (Frame f : frames) {
-            if (f.host.equals(found.host) || (found.id != null && found.id.equals(f.id))) { known = f; break; }
+            if (Frame.same(f, found)) { known = f; break; }
         }
         if (known != null && !known.host.equals(found.host)) {
             // The same frame (same id) answers under another address, e.g. a DynaFrame in Docker

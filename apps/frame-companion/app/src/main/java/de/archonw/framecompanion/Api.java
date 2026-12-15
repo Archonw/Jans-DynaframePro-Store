@@ -101,7 +101,7 @@ final class Api {
         for (int i = 0; i < a.length(); i++) {
             JSONObject o = a.optJSONObject(i);
             // Hide the runtime "quick mix" playlists the frame makes itself (like the HA integration).
-            if (o != null && o.has("id") && !o.optString("description", "").contains("\"quick_mix\"")) out.add(o);
+            if (o != null && o.has("id") && !o.optString("description", "").contains("\"quick_mix\"") && !isHelperPlaylist(o)) out.add(o);
         }
         return out;
     }
@@ -205,6 +205,127 @@ final class Api {
                 .put("enabledSavedPlaylistIds", a).o;
         http.call("POST", e("/playlists/play-selection"), new JSONObjectBuilder().put("startPlayback", true)
                 .put("playlistName", name).put("quickMixState", mix).o, 300000);
+    }
+
+    // ------------------------------------------------------------------ Frame Deck (0.8.0)
+
+    private static JSONArray listOf(Object o, String key) {
+        if (o instanceof JSONArray) return (JSONArray) o;
+        if (o instanceof JSONObject) {
+            JSONObject j = (JSONObject) o;
+            if (j.optJSONArray(key) != null) return j.optJSONArray(key);
+            java.util.Iterator<String> it = j.keys();
+            while (it.hasNext()) {
+                JSONArray a = j.optJSONArray(it.next());
+                if (a != null) return a;
+            }
+        }
+        return new JSONArray();
+    }
+
+    /** Playlists that are really hidden one-scene playlists of Frame Deck, Playlist Button or Touch Menu. */
+    static boolean isHelperPlaylist(JSONObject p) {
+        String d = p.optString("description", ""), n = p.optString("name", "");
+        return d.contains("-scene\"") || n.startsWith(SCENE_PREFIX) || n.startsWith("Playlist Button: ") || n.startsWith("Touch Menu: ");
+    }
+
+    /** The frame's automations (Engine GET /automations/list): {id, name, enabled, ...}. Switched-off ones are left out. */
+    List<JSONObject> automations() throws IOException {
+        JSONArray a = listOf(http.call("GET", e("/automations/list"), null), "automations");
+        List<JSONObject> out = new ArrayList<>();
+        for (int i = 0; i < a.length(); i++) {
+            JSONObject o = a.optJSONObject(i);
+            if (o != null && !o.optString("id").isEmpty() && o.optBoolean("enabled", true)) out.add(o);
+        }
+        java.util.Collections.sort(out, new java.util.Comparator<JSONObject>() {
+            @Override public int compare(JSONObject x, JSONObject y) { return x.optString("name").compareToIgnoreCase(y.optString("name")); }
+        });
+        return out;
+    }
+
+    /** Runs one automation now, like its "Run" button on the frame's Automations page. */
+    void triggerAutomation(String id) throws IOException {
+        try {
+            http.call("POST", e("/automations/trigger/" + enc(id)), null);
+        } catch (Http.HttpException ex) {
+            if (ex.code != 404 && ex.code != 405) throw ex;
+            http.call("POST", "/Automations/Trigger?id=" + enc(id), null);   // older frames: web UI route
+        }
+    }
+
+    /** Scenes and games installed on the frame: {sceneId, id (database id), title}, alphabetical. */
+    List<JSONObject> scenes() throws IOException {
+        JSONArray a = listOf(http.call("GET", e("/dynamic-packages"), null), "packages");
+        List<JSONObject> out = new ArrayList<>();
+        for (int i = 0; i < a.length(); i++) {
+            JSONObject o = a.optJSONObject(i);
+            if (o == null || !o.optBoolean("isManaged", true) || !o.optBoolean("isEnabled", true) || o.optBoolean("isTransient")) continue;
+            String sid = o.optString("sceneId", o.optString("packageId", ""));
+            if (sid.isEmpty() || "playlist-button".equals(sid) || "touch-menu".equals(sid)) continue;
+            out.add(o);
+        }
+        java.util.Collections.sort(out, new java.util.Comparator<JSONObject>() {
+            @Override public int compare(JSONObject x, JSONObject y) {
+                return x.optString("title", x.optString("sceneId")).compareToIgnoreCase(y.optString("title", y.optString("sceneId")));
+            }
+        });
+        return out;
+    }
+
+    /** Remote frames of this frame (GET /remote-frame/settings frames[]: id, name, enabled, sourceMode, ...). */
+    List<JSONObject> remoteFrames() throws IOException {
+        JSONArray a = http.obj("GET", e("/remote-frame/settings"), null).optJSONArray("frames");
+        List<JSONObject> out = new ArrayList<>();
+        if (a != null) for (int i = 0; i < a.length(); i++) if (a.optJSONObject(i) != null) out.add(a.optJSONObject(i));
+        return out;
+    }
+
+    JSONObject remoteFrame(int id) throws IOException {
+        for (JSONObject o : remoteFrames()) if (o.optInt("id") == id) return o;
+        throw new IOException("remote frame " + id + " not found");
+    }
+
+    /** The engine wants the whole remote frame on PUT. */
+    void saveRemoteFrame(JSONObject o) throws IOException {
+        http.call("PUT", e("/remote-frame/frames/" + o.optInt("id")), o);
+    }
+
+    static final String SCENE_PREFIX = "Frame Deck: ";
+    private static final String SCENE_MARKER = "frame-deck-scene";
+
+    /**
+     * Starts a scene/game now. DynaFrame cannot play a scene directly (play-now takes only media), so like
+     * Playlist Button the scene gets its own switched-off playlist with just this one entry, started with
+     * /slideshow/start/{id}. An existing one of Playlist Button or an earlier start is reused.
+     */
+    int startScene(String sceneId, String title) throws IOException {
+        JSONArray pls = http.arr("GET", e("/playlists"), null);
+        int pid = 0;
+        for (String mark : new String[]{SCENE_MARKER, "playlist-button-scene"}) {
+            String want = new JSONObjectBuilder().put(mark, sceneId).o.toString();
+            for (int i = 0; i < pls.length() && pid == 0; i++) {
+                JSONObject p = pls.optJSONObject(i);
+                if (p != null && want.equals(p.optString("description", "").replace(" ", ""))) pid = p.optInt("id");
+            }
+            if (pid != 0) break;
+        }
+        if (pid == 0) {
+            int dbId = -1;
+            for (JSONObject s : scenes()) {
+                if (sceneId.equals(s.optString("sceneId", s.optString("packageId")))) { dbId = s.optInt("id", -1); if (title == null || title.isEmpty()) title = s.optString("title"); }
+            }
+            if (dbId < 0) throw new IOException("scene " + sceneId + " is not installed on this frame");
+            String name = SCENE_PREFIX + (title == null || title.isEmpty() ? sceneId : title);
+            Object c = http.call("POST", e("/playlists"), new JSONObjectBuilder().put("name", name)
+                    .put("description", new JSONObjectBuilder().put(SCENE_MARKER, sceneId).o.toString()).o);
+            JSONObject co = c instanceof JSONObject ? (JSONObject) c : new JSONObject();
+            pid = co.optInt("id", co.optJSONObject("playlist") != null ? co.optJSONObject("playlist").optInt("id") : 0);
+            if (pid == 0) throw new IOException("the frame did not create the playlist " + name);
+            http.call("POST", e("/playlists/" + pid + "/items"), new JSONObjectBuilder().put("dynamicSceneId", dbId).put("customDurationSeconds", 86400).o);
+            http.call("PUT", e("/playlists/" + pid), new JSONObjectBuilder().put("isEnabled", false).o);
+        }
+        http.call("POST", e("/slideshow/start/" + pid), null);
+        return pid;
     }
 
     // ------------------------------------------------------------------ settings

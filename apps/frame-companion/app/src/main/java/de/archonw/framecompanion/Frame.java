@@ -21,6 +21,18 @@ final class Frame {
         this.name = name == null || name.isEmpty() ? host : name;
     }
 
+    /**
+     * Same frame? Same address, or same frame id under another address (it moved). Two frames that answer with
+     * the same id but different names are kept apart (0.8.4): a DynaFrame copied into Docker or a VM keeps the
+     * frame id of its original, e.g. Jan's VM "dynaframe" and the Docker frame "unraid").
+     */
+    static boolean same(Frame a, Frame b) {
+        if (a.host.equals(b.host)) return true;
+        if (a.id == null || !a.id.equals(b.id)) return false;
+        boolean aKnown = a.name != null && !a.name.equals(a.host), bKnown = b.name != null && !b.name.equals(b.host);
+        return !aKnown || !bKnown || a.name.equalsIgnoreCase(b.name);
+    }
+
     boolean needsKey() {
         return state == LOGIN && !hasLogin();
     }

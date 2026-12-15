@@ -32,9 +32,7 @@ final class Store {
         return null;
     }
 
-    private static boolean same(Frame a, Frame b) {
-        return a.host.equals(b.host) || (a.id != null && a.id.equals(b.id));
-    }
+    private static boolean same(Frame a, Frame b) { return Frame.same(a, b); }
 
     /** Saves f (new or changed); remembers it as the last used frame when last is true. */
     synchronized void save(Frame f, boolean last) {

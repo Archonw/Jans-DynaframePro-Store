@@ -9,6 +9,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- 0.8.1: the app installs its own updates (Android asks the user to confirm each time) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:label="@string/app_name"
@@ -37,6 +39,26 @@
             </intent-filter>
         </activity>
 
+        <!-- Frame Deck (0.8.0): own launcher icon, own task, so an old phone can run only the deck -->
+        <activity
+            android:name=".DeckActivity"
+            android:exported="false"
+            android:label="@string/deck_app_name"
+            android:taskAffinity="de.archonw.framecompanion.deck"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode" />
+        <activity-alias
+            android:name=".DeckLauncher"
+            android:targetActivity=".DeckActivity"
+            android:label="@string/deck_app_name"
+            android:icon="@mipmap/ic_deck"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <activity
             android:name=".FrameActivity"
             android:exported="false"
@@ -61,6 +83,8 @@
                 <data android:mimeType="video/*" />
             </intent-filter>
         </activity>
+
+        <receiver android:name=".AppUpdate$InstallResult" android:exported="false" />
 
         <service
             android:name=".UploadService"

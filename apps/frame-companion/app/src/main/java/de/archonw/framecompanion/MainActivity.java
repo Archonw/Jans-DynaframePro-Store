@@ -19,6 +19,7 @@ public class MainActivity extends Activity {
     private TextView power;
     private boolean switching;
     private FramePicker picker;
+    private TextView updateHint;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -54,6 +55,13 @@ public class MainActivity extends Activity {
             @Override public void onClick(View v) { askAddress(); }
         });
         head.addView(manual, new LinearLayout.LayoutParams(cl));
+        // Frame Deck: big Stream-Deck-like buttons (0.8.0)
+        TextView deckBtn = Ui.glassCircle(this, Ui.I_GRID, 17);
+        deckBtn.setContentDescription(getString(R.string.deck_open_deck));
+        deckBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, DeckActivity.class)); }
+        });
+        head.addView(deckBtn, new LinearLayout.LayoutParams(cl));
         TextView gearBtn = Ui.glassCircle(this, Ui.I_GEAR, 18);
         gearBtn.setContentDescription(getString(R.string.app_settings));
         gearBtn.setOnClickListener(new View.OnClickListener() {
@@ -61,6 +69,13 @@ public class MainActivity extends Activity {
         });
         head.addView(gearBtn, new LinearLayout.LayoutParams(cl));
         root.addView(head);
+        // 0.8.1: newer app version found -> gold hint, tap opens the app settings to install it
+        updateHint = Ui.button(this, "", 14, Ui.ACCENT, Ui.ON_ACCENT);
+        updateHint.setVisibility(View.GONE);
+        updateHint.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, AppSettingsActivity.class).putExtra("checkUpdate", true)); }
+        });
+        root.addView(updateHint, Ui.full(this, 12));
 
         picker = new FramePicker(this, store, new FramePicker.OnPick() {
             @Override public void pick(Frame f) { open(f); }
@@ -78,6 +93,9 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
         }
         picker.scan();
+        if (saved == null && Deck.startHere(this) && !getIntent().getBooleanExtra("noDeck", false)) {
+            startActivity(new Intent(this, DeckActivity.class));
+        }
     }
 
     @Override
@@ -85,6 +103,21 @@ public class MainActivity extends Activity {
         super.onResume();
         picker.reload();
         power.setVisibility(store.powerAll() ? View.VISIBLE : View.GONE);
+        showUpdateHint();
+        final AppUpdate upd = new AppUpdate(this);
+        if (upd.due()) new Thread(new Runnable() {
+            @Override public void run() {
+                try { upd.check(); } catch (Exception ignored) { }
+                runOnUiThread(new Runnable() { @Override public void run() { showUpdateHint(); } });
+            }
+        }).start();
+    }
+
+    private void showUpdateHint() {
+        String v = new AppUpdate(this).known();
+        boolean show = !v.isEmpty() && Api.newer(v, AppUpdate.installed());
+        updateHint.setText(show ? getString(R.string.upd_hint, v) : "");
+        updateHint.setVisibility(show ? View.VISIBLE : View.GONE);
     }
 
     @Override
