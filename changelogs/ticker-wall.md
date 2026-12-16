@@ -1,7 +1,7 @@
 # Ticker Wall
 
 <!-- about:start -->
-**Current version: 0.1.11** (2026-12-03) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Ticker%20Wall)
+**Current version: 0.1.12** (2026-12-16) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Ticker%20Wall)
 
 ## What it can do
 
