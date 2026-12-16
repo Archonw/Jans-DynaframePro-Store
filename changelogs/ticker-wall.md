@@ -1,7 +1,7 @@
 # Ticker Wall
 
 <!-- about:start -->
-**Current version: 0.1.10** (2026-11-21) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Ticker%20Wall)
+**Current version: 0.1.11** (2026-12-03) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Ticker%20Wall)
 
 ## What it can do
 
@@ -18,6 +18,12 @@
 <!-- about:end -->
 
 ## Changes
+
+### 0.1.12 (2026-12-16)
+- While the screen is asleep or off, the wall stands still and reads no sources, so a sleeping frame no longer uses CPU for it. It picks up again as soon as the screen wakes.
+
+### 0.1.11 (2026-12-03)
+- Maintenance release (version number only, no visible change).
 
 ### 0.1.10 (2026-11-21)
 - Scene starts its plugin right away after a restart.

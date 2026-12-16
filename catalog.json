@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-15T16:41:29Z",
+  "generated": "2026-12-16T06:27:11Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -395,8 +395,8 @@
       "title": "Ticker Wall",
       "author": "Jan",
       "description": "Turn the frame into a news-channel and trading-floor wall: news feeds, stock prices, crypto, currencies, world clocks, weather and earthquakes, all scrolling at once. Far too much to follow, and that's the point. Ticker Wall also analyses the headlines: a topic radar of what many sources report right now, breaking-news detection, the news pace of the day and a market mood gauge with gainers and losers. Optional alerts bring the wall over the playlist: keywords in the news, breaking news, price rules (NVDA > 150, TSLA ± 5%), big index moves, market opening bells and strong earthquakes. Two looks (news channel or trading terminal), landscape and portrait, region presets for the US, UK, Germany, Spain or international. Free sources; stock prices need a free Finnhub key. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.10",
-      "updated": "2026-11-21T17:37:16Z",
+      "version": "0.1.12",
+      "updated": "2026-12-16T06:27:11Z",
       "thumbnails": [
         "plugin_packs/ticker-wall/thumb.webp",
         "plugin_packs/ticker-wall/thumb-news.webp",
@@ -404,10 +404,10 @@
         "plugin_packs/ticker-wall/thumb-alert.webp",
         "plugin_packs/ticker-wall/thumb-portrait.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/ticker-wall-0.1.10/TickerWall.zip",
-      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/ticker-wall-0.1.10/TickerWall.zip",
-      "size": 249709,
-      "checksum": "3b108ec2a999e319d8816bd5a5610ba0013488f21b5ed07f82e8bad971e2d117"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/ticker-wall-0.1.12/TickerWall.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/ticker-wall-0.1.12/TickerWall.zip",
+      "size": 252162,
+      "checksum": "f7c4ae20936f8d5bb593831704fb9033f268367a83bd7b0ea60031f384e5b191"
     },
     {
       "id": "halloween-scare",
