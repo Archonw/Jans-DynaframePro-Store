@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-16T06:27:11Z",
+  "generated": "2026-12-16T07:40:20Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1276,6 +1276,28 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/game-night-0.1.11/GameNight.zip",
       "size": 245487,
       "checksum": "8b6c290d0d0d7dff6f34816ea63dca0fca452f3ee9384408fcf87c3695689370"
+    },
+    {
+      "id": "color-palette",
+      "type": "integration",
+      "title": "Color Palette",
+      "author": "Jan",
+      "description": "Your photos with their five colours. For every photo the plugin picks five colours that match it (colours that cover a lot of the photo and clearly differ, so a beach photo gets sand, sea, sky and the dark green of the trees) and the scene shows them next to the photo: as colour cards with hex codes like a designer's palette, as thin lines or dots at the edge, as graphic areas that fill the screen together with the photo, or as a colour frame of bands around it, or changing with every photo. Choose 3 to 8 colours, their order, hex or RGB codes, sizes by share, light paper, dark or a colour from the photo as background, and the date taken. Photos from a DynaFrame playlist, the whole DynaFrame library or an Immich server, with filters. Each photo is prepared in the size of the screen while the previous one is shown, so it stays smooth on a Pi 4. Installs the plugin together with its scene. Landscape and portrait; English, German or Spanish.",
+      "version": "0.1.10",
+      "updated": "2026-12-16T07:40:20Z",
+      "thumbnails": [
+        "plugin_packs/color-palette/thumb-hero.webp",
+        "plugin_packs/color-palette/thumb-cards.webp",
+        "plugin_packs/color-palette/thumb-lines.webp",
+        "plugin_packs/color-palette/thumb-dots.webp",
+        "plugin_packs/color-palette/thumb-areas.webp",
+        "plugin_packs/color-palette/thumb-frame.webp",
+        "plugin_packs/color-palette/thumb-portrait.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/color-palette-0.1.10/ColorPalette.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/color-palette-0.1.10/ColorPalette.zip",
+      "size": 231071,
+      "checksum": "19a61b3740336b43295cbb41c134e4b22fd8977fe171d9d5385ad302b7db2788"
     }
   ]
 }
