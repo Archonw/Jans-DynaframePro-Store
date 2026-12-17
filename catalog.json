@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-16T07:40:20Z",
+  "generated": "2026-12-17T07:49:34Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1298,6 +1298,26 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/color-palette-0.1.10/ColorPalette.zip",
       "size": 231071,
       "checksum": "19a61b3740336b43295cbb41c134e4b22fd8977fe171d9d5385ad302b7db2788"
+    },
+    {
+      "id": "postcards",
+      "type": "integration",
+      "title": "Postcards",
+      "author": "Jan",
+      "description": "Postcards to your frame. Grandma or friends get a link from you, pick a photo on their phone, write a greeting and send it, from anywhere, no app needed. On the TV the postcard flies in, shows the photo, turns over to the greeting while the postmark of their town stamps down next to a little stamp, and then pins itself to a cork board with the other postcards. In a playlist the scene brings postcards from the board to the front in turn. Photo and greeting are encrypted on the sender's phone with the key in the link; your frame picks them up from a relay (ntfy.sh by default, or your own ntfy server) and opens no port to the internet. In your Wi-Fi there is also a send page with a QR code. One link per person, block a link any time, approve postcards first if you like, quiet hours at night. Installs the plugin together with its scene. English, German or Spanish.",
+      "version": "0.1.8",
+      "updated": "2026-12-17T07:49:34Z",
+      "thumbnails": [
+        "plugin_packs/postcards/thumb.webp",
+        "plugin_packs/postcards/thumb-arrive.webp",
+        "plugin_packs/postcards/thumb-back.webp",
+        "plugin_packs/postcards/thumb-board.webp",
+        "plugin_packs/postcards/thumb-send.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/postcards-0.1.8/Postcards.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/postcards-0.1.8/Postcards.zip",
+      "size": 571447,
+      "checksum": "93fef02bbfdd4670b74993d0644ebd63c0bd776c48538f1ef995398d15b34317"
     }
   ]
 }
