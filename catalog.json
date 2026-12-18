@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-17T07:49:34Z",
+  "generated": "2026-12-18T07:40:21Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1318,6 +1318,25 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/postcards-0.1.8/Postcards.zip",
       "size": 571447,
       "checksum": "93fef02bbfdd4670b74993d0644ebd63c0bd776c48538f1ef995398d15b34317"
+    },
+    {
+      "id": "tree-of-life",
+      "type": "integration",
+      "title": "Tree of Life",
+      "author": "Jan",
+      "description": "Your photos as a growing tree: the trunk climbs through the years, every year is a branch and every photo a leaf in that photo's own colour. Along a branch the year runs outwards, one twig per month; trips (several days in a row far away from home, found via the GPS of your photos) get their own, especially dense twigs. The tree grows slowly, sways a little in the wind, and now and then a leaf falls and opens as the full photo with its date, place, rating and trip; afterwards it lies on the ground and a new leaf grows back. Evening (dark) or paper (light) look. Photos come from the whole DynaFrame library, chosen folders or playlists, or an Immich server, with the same filters as Photo Mosaic. Installs the plugin together with its scene. English, German or Spanish. The tree keeps growing while you are away: come back later or open it on another device and it is as far grown as it would be (a new tree grows once a day).",
+      "version": "0.1.15",
+      "updated": "2026-12-18T07:40:21Z",
+      "thumbnails": [
+        "plugin_packs/tree-of-life/thumb-hero.webp",
+        "plugin_packs/tree-of-life/thumb-growing.webp",
+        "plugin_packs/tree-of-life/thumb-photo.webp",
+        "plugin_packs/tree-of-life/thumb-paper.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/tree-of-life-0.1.15/TreeOfLife.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/tree-of-life-0.1.15/TreeOfLife.zip",
+      "size": 189471,
+      "checksum": "c9ca6e7f13d7fe513b998a8035efbba5dd330cf247673ad4781e76b7e0e0592c"
     }
   ]
 }
