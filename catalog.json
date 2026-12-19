@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-18T07:40:21Z",
+  "generated": "2026-12-19T07:40:24Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1337,6 +1337,27 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/tree-of-life-0.1.15/TreeOfLife.zip",
       "size": 189471,
       "checksum": "c9ca6e7f13d7fe513b998a8035efbba5dd330cf247673ad4781e76b7e0e0592c"
+    },
+    {
+      "id": "spot-the-difference",
+      "type": "integration",
+      "title": "Spot the Difference",
+      "author": "Jan",
+      "description": "Spot the difference with your own photos. The screen shows a photo twice side by side, and in the right copy the frame has changed a few small things: something gets a different colour, is mirrored, gets bigger, appears twice, is retouched away, or gets lighter or darker. Players join with their phone (scan the QR code on the screen, no app needed) and tap the differences on their phone, with a magnifier to aim. Whoever finds all of them first wins the round; points for every find, a speed bonus and a weekly leaderboard. If it gets stuck, a spotlight gives a hint, and at the end yellow circles and a slow before/after fade reveal everything. No AI and no subscription: the changes are made with classic image editing right on the frame, and every change is checked to be visible. 3 to 9 differences, three difficulty levels. Plays inside your normal slideshow (the plugin briefly takes over the screen with exactly the photo that was showing; needs 'Allow takeover') or as its own playlist with photos from the DynaFrame library (filters for stars, dates, camera and more), a playlist, folders or an Immich server. Phones join on port 8150. Installs the plugin together with its scene. English, German or Spanish.",
+      "version": "0.1.13",
+      "updated": "2026-12-19T07:40:24Z",
+      "thumbnails": [
+        "plugin_packs/spot-the-difference/thumb.webp",
+        "plugin_packs/spot-the-difference/thumb-tv.webp",
+        "plugin_packs/spot-the-difference/thumb-hint.webp",
+        "plugin_packs/spot-the-difference/thumb-done.webp",
+        "plugin_packs/spot-the-difference/thumb-board.webp",
+        "plugin_packs/spot-the-difference/thumb-phone.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/spot-the-difference-0.1.13/SpotTheDifference.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/spot-the-difference-0.1.13/SpotTheDifference.zip",
+      "size": 320814,
+      "checksum": "ecd99265754c0a98858a13636416f6ada5ddd884c9f0aff1dbfd2db0d45e1a19"
     }
   ]
 }
