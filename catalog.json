@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-20T07:40:04Z",
+  "generated": "2026-12-20T17:12:52Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1398,6 +1398,24 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/extra-transitions-0.5.7/ExtraTransitions.zip",
       "size": 358706,
       "checksum": "d1032cdb0bc7546b93e0272bfacd15b75ae6d42e04f0e342724c79628ff67195"
+    },
+    {
+      "id": "home-assistant-widget",
+      "type": "widget",
+      "providerPluginId": "HomeAssistantWidget",
+      "title": "Home Assistant Widget",
+      "author": "Jan",
+      "description": "What happens at home as a ready-made overlay widget over your slideshow: someone rings (with the doorbell camera picture), the washing machine is done, a parcel arrives today, please open a window (CO2), a window has been open for a while or it starts raining while it is open, smoke or water alarm, bins out tomorrow. Finds the right sensors in your Home Assistant by itself and shows them with tick boxes: no entity names to type, and you can try every kind on the frame without the sensor. Entities with the Home Assistant label \"DynaFrame\" are offered first. Four looks: event card, camera card, slim strip and house status (only what needs attention). Own messages from Home Assistant automations, quiet hours, optional sound. Takes over the login of Home Assistant Live. Switch it on in the plugin page or place it in Overlay Studio (Add Item > Widget > Home Assistant). Needs DynaFrame from December 2026 or newer. German, English or Spanish. Can use the Home Assistant login from the Connections plugin instead of its own.",
+      "version": "0.1.16",
+      "updated": "2026-12-20T17:12:52Z",
+      "thumbnails": [
+        "plugin_packs/home-assistant-widget/thumb.webp",
+        "plugin_packs/home-assistant-widget/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/home-assistant-widget-0.1.16/HomeAssistantWidget.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/home-assistant-widget-0.1.16/HomeAssistantWidget.zip",
+      "size": 911107,
+      "checksum": "218f5009e7d14dec1cf841ab4aa60f952fef07de9fc71f9b24ba6db0ad7da57e"
     }
   ]
 }
