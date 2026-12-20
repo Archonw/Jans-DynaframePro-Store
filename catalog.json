@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-20T17:20:03Z",
+  "generated": "2026-12-20T18:35:24Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1145,15 +1145,15 @@
       "title": "Home Assistant Live",
       "author": "Jan",
       "description": "Shows what happens at home the moment it happens: a window or door opens, someone rings the doorbell (with the camera picture), the washing machine is done. Connects to your own Home Assistant with its address and a long-lived access token, finds windows, doors, doorbell and appliances by itself, and hands the screen back to your playlist afterwards. German, English or Spanish.",
-      "version": "0.1.6",
-      "updated": "2026-12-15T16:41:29Z",
+      "version": "0.1.7",
+      "updated": "2026-12-20T18:35:24Z",
       "thumbnails": [
         "plugin_packs/home-assistant-live/thumb.webp"
       ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/home-assistant-live-0.1.6/HomeAssistantLive.zip",
-      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/home-assistant-live-0.1.6/HomeAssistantLive.zip",
-      "size": 98338,
-      "checksum": "fec308869f6ff8029b7070871755632b3fc3795476acf71828624b44c74550fe"
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/home-assistant-live-0.1.7/HomeAssistantLive.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/home-assistant-live-0.1.7/HomeAssistantLive.zip",
+      "size": 100609,
+      "checksum": "a641ff84005b9ff6df2d8212558193e02e90b25b01c0470c8939eafa05f1025c"
     },
     {
       "id": "gaming-stats",

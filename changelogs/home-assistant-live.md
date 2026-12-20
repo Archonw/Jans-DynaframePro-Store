@@ -1,7 +1,7 @@
 # Home Assistant Live
 
 <!-- about:start -->
-**Current version: 0.1.6** (2026-12-15) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Home%20Assistant%20Live)
+**Current version: 0.1.7** (2026-12-20) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Home%20Assistant%20Live)
 
 ## What it can do
 
@@ -13,6 +13,9 @@
 <!-- about:end -->
 
 ## Changes
+
+### 0.1.7 (2026-12-17)
+- Logins: the plugin now takes Home Assistant from DynaFrame's own Shared Settings first (Plugins → Shared Data → My Settings, DynaFrame 2026.12.16 or newer), then from the Connections plugin. A login entered in the plugin itself still wins. The hint below the login fields says where the login comes from.
 
 ### 0.1.6 (2026-12-14)
 - The Connections hint now sits below the login fields instead of between them.
