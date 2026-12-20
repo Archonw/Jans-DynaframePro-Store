@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-19T07:40:24Z",
+  "generated": "2026-12-20T07:40:04Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1358,6 +1358,46 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/spot-the-difference-0.1.13/SpotTheDifference.zip",
       "size": 320814,
       "checksum": "ecd99265754c0a98858a13636416f6ada5ddd884c9f0aff1dbfd2db0d45e1a19"
+    },
+    {
+      "id": "extra-transitions",
+      "type": "integration",
+      "title": "Extra Transitions",
+      "author": "Jan",
+      "description": "50 photo transitions that DynaFrame does not have built in: doors that swing open, paper folding up in pleats, jigsaw pieces spinning away, rain drops on the glass showing the next photo, frost that freezes over and thaws, newspaper halftone dots, camera aperture blades, a focus pull with bokeh, an old tube TV switching off and on, a photo tearing in two, a photo melting away, sliding stripes, a wandering spotlight, an instant photo developing, a slide projector, a rolling film strip, glowing neon edges, pixel sorting, soap bubbles, sliding tiles, toppling dominoes, a paper plane flying away, a shaken snow globe, an hourglass of sand, a twisty cube, liquid filling the screen, a thunderstorm, fireworks, a thermal camera, a rewinding video tape, a day-and-night cycle, a pop-up book, a confetti shower, balloons carrying the photo away, paint splashes, a zipper, wobbling jelly, a slot machine, a scratch card, a balloon that pops, and ten for Christmas: a growing snow crystal, a blizzard, an advent calendar, gift wrap, fairy lights, cookie cutters, a Christmas bauble, a reindeer sleigh ride, fir branches and a golden star. Tick which ones are used (all or one by one, random or in turn) at the top of the plugin page, with a live preview of each one using your own photos. Length of a transition, time per photo, full screen or whole photo with a blurred background, optional very slow zoom and date taken. Photos from a DynaFrame playlist, the whole DynaFrame library or an Immich server, with filters. Drawn by the graphics chip (WebGL). Also works on Remote Frames. Installs the plugin together with its scene. Landscape and portrait; English, German or Spanish.",
+      "version": "0.5.7",
+      "updated": "2026-12-20T07:40:04Z",
+      "thumbnails": [
+        "plugin_packs/extra-transitions/thumb-hero-2.webp",
+        "plugin_packs/extra-transitions/thumb-all-5.webp",
+        "plugin_packs/extra-transitions/thumb-advent.webp",
+        "plugin_packs/extra-transitions/thumb-sleigh.webp",
+        "plugin_packs/extra-transitions/thumb-gift.webp",
+        "plugin_packs/extra-transitions/thumb-snowflake.webp",
+        "plugin_packs/extra-transitions/thumb-bauble.webp",
+        "plugin_packs/extra-transitions/thumb-all-4.webp",
+        "plugin_packs/extra-transitions/thumb-confetti.webp",
+        "plugin_packs/extra-transitions/thumb-balloons.webp",
+        "plugin_packs/extra-transitions/thumb-zipper.webp",
+        "plugin_packs/extra-transitions/thumb-balloonpop.webp",
+        "plugin_packs/extra-transitions/thumb-all.webp",
+        "plugin_packs/extra-transitions/thumb-all-2.webp",
+        "plugin_packs/extra-transitions/thumb-all-3.webp",
+        "plugin_packs/extra-transitions/thumb-fireworks.webp",
+        "plugin_packs/extra-transitions/thumb-plane.webp",
+        "plugin_packs/extra-transitions/thumb-snowglobe.webp",
+        "plugin_packs/extra-transitions/thumb-popup.webp",
+        "plugin_packs/extra-transitions/thumb-doors.webp",
+        "plugin_packs/extra-transitions/thumb-bubbles.webp",
+        "plugin_packs/extra-transitions/thumb-jigsaw.webp",
+        "plugin_packs/extra-transitions/thumb-reel.webp",
+        "plugin_packs/extra-transitions/thumb-torn.webp",
+        "plugin_packs/extra-transitions/thumb-rain.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/extra-transitions-0.5.7/ExtraTransitions.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/extra-transitions-0.5.7/ExtraTransitions.zip",
+      "size": 358706,
+      "checksum": "d1032cdb0bc7546b93e0272bfacd15b75ae6d42e04f0e342724c79628ff67195"
     }
   ]
 }
