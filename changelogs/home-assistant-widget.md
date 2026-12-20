@@ -2,6 +2,10 @@
 
 ## Changes
 
+### 0.1.17 (2026-12-20)
+- Fix: with the Home Assistant login from DynaFrame's My Settings or from the Connections plugin (address and token on the page left empty), the list "What the widget shows" stayed empty and said "Connect Home Assistant first". It now loads as soon as the widget is connected.
+- Doorbells with a real doorbell event (for example UniFi Protect): the other switches and sensors of the same device (status light, "is dark" ...) are no longer listed as doorbells. If the device carries the "DynaFrame" label they appear under "More with the label DynaFrame", unticked.
+
 ### 0.1.16 (2026-12-17)
 - Published in the public store on 2026-12-20.
 - Logins: the plugin now takes Home Assistant from DynaFrame's own Shared Settings first (Plugins → Shared Data → My Settings, DynaFrame 2026.12.16 or newer), then from the Connections plugin. A login entered in the plugin itself still wins. The hint below the login fields says where the login comes from.
