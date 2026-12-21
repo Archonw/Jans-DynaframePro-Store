@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-20T18:35:24Z",
+  "generated": "2026-12-21T07:40:53Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1416,6 +1416,22 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/home-assistant-widget-0.1.17/HomeAssistantWidget.zip",
       "size": 911353,
       "checksum": "045a67f02e79a82980c978daefa4c63a1c525c70b94c8d9a1bc050df1ee554ac"
+    },
+    {
+      "id": "thumbs-up",
+      "type": "plugin",
+      "title": "Thumbs Up",
+      "author": "Jan",
+      "description": "The family curates the photo collection along the way: while the normal slideshow runs, anyone gives the photo on screen a thumbs up or down, on the phone (scan the QR code), with a button wired to the frame (GPIO), with a learned key on a keyboard or USB button, or with the TV remote over HDMI-CEC. Each vote moves the photo's DynaFrame star rating, photos voted down to the bottom drop out of rotation and favourites come back more often. Short sound as feedback, list of all votes with undo, optional playlist with the family's favourites. German, English or Spanish.",
+      "version": "0.1.1",
+      "updated": "2026-12-21T07:40:53Z",
+      "thumbnails": [
+        "plugin_packs/thumbs-up/thumb.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/thumbs-up-0.1.1/ThumbsUp.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/thumbs-up-0.1.1/ThumbsUp.zip",
+      "size": 106291,
+      "checksum": "5e9c6b56dbc975ce85546128654b5686f5fbd23c9937d7cffe3d470220efa87a"
     }
   ]
 }
