@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-22T21:21:02Z",
+  "generated": "2026-12-22T21:22:15Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1432,24 +1432,6 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/thumbs-up-0.1.1/ThumbsUp.zip",
       "size": 106291,
       "checksum": "5e9c6b56dbc975ce85546128654b5686f5fbd23c9937d7cffe3d470220efa87a"
-    },
-    {
-      "id": "living-photos",
-      "type": "integration",
-      "title": "Living Photos",
-      "author": "Jan",
-      "description": "Your photos come alive: for every photo the plugin computes a depth map, so foreground and background move gently against each other while it is shown, like looking through a window. Motion: gentle circling, moving closer, a sideways pan or taking turns, in three strengths. The depth maps come from a small AI model (Depth Anything V2 Small) and are prepared ahead of time in the background: on the frame itself (onnxruntime and the model, about 140 MB, are downloaded on first use; a few seconds per photo on a Pi 4), on a small depth server in your home network such as an Unraid box (Docker command on the plugin page), or without AI as a simple depth guess. The plugin keeps a stock of prepared photos and swaps some regularly. Photos come from the whole DynaFrame library, chosen folders or playlists, or an Immich server, with the same filters as Photo Mosaic. Installs the plugin together with its scene. English, German or Spanish.",
-      "version": "0.1.13",
-      "updated": "2026-12-22T07:39:53Z",
-      "thumbnails": [
-        "plugin_packs/living-photos/thumb-hero.webp",
-        "plugin_packs/living-photos/thumb-depth.webp",
-        "plugin_packs/living-photos/thumb-scene.webp"
-      ],
-      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/living-photos-0.1.13/LivingPhotos.zip",
-      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/living-photos-0.1.13/LivingPhotos.zip",
-      "size": 129810,
-      "checksum": "4929b0f4330c967c38d306f6a5cfd05cc4e903933dc2e4f0bbabb11002874873"
     },
     {
       "id": "telegram-photos",
