@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-22T07:39:53Z",
+  "generated": "2026-12-22T21:21:02Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1450,6 +1450,22 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/living-photos-0.1.13/LivingPhotos.zip",
       "size": 129810,
       "checksum": "4929b0f4330c967c38d306f6a5cfd05cc4e903933dc2e4f0bbabb11002874873"
+    },
+    {
+      "id": "telegram-photos",
+      "type": "plugin",
+      "title": "Telegram Photos",
+      "author": "Jan",
+      "description": "Send photos to your frame via Telegram, from anywhere. Create your own free bot with @BotFather in a minute, paste its token, and share the invitation link or QR code with the family. Then everyone just sends photos or albums to the bot: the frame picks them up, shows new photos right away for a few minutes (quiet hours at night) and keeps them in a folder for your playlists. The bot answers \"On the frame\", /undo takes a photo back, captions and senders are saved with the photo, unknown senders wait for your approval. The frame opens no port. English, German or Spanish.",
+      "version": "0.1.7",
+      "updated": "2026-12-22T21:21:02Z",
+      "thumbnails": [
+        "plugin_packs/telegram-photos/thumb.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/telegram-photos-0.1.7/TelegramPhotos.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/telegram-photos-0.1.7/TelegramPhotos.zip",
+      "size": 58384,
+      "checksum": "9df3ff482588c1a78c2562ebd2dbe81db3243f8040a4e14b00f9dd3c009ddfa5"
     }
   ]
 }
