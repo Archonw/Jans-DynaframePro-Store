@@ -1,7 +1,7 @@
 # Photo Booth
 
 <!-- about:start -->
-**Current version: 0.1.13** (2026-12-12) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Photo%20Booth)
+**Current version: 0.1.14** (2026-12-23) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=Photo%20Booth)
 
 ## What it can do
 
@@ -22,9 +22,11 @@
 
 ## Changes
 
+### 0.1.14 (2026-12-19)
+- Saving a strip on Android phones works again: the download no longer stops as "paused", and the file gets a proper name.
+
 ### 0.1.13 (2026-12-07)
 - Gives memory back to the system after working with big pictures, so the plugin stays smaller over time.
-- Published in the public store on 2026-12-12.
 
 ### 0.1.12 (2026-12-07)
 - Checks every 2 minutes instead of every minute whether playlists of turned-off plugins need to be put away, which takes load off DynaFrame.
