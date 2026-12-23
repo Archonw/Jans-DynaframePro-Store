@@ -112,6 +112,7 @@ Overlay widgets: switch them on in their plugin page and they appear over the sl
 |---|---|---|
 | <img src="plugin_packs/home-assistant-widget/thumb.webp" width="220"> | **Home Assistant Widget**<br><sub>v0.1.17 · [what's new](changelogs/home-assistant-widget.md)</sub> | What happens at home as a ready-made overlay widget over your slideshow: someone rings (with the doorbell camera picture), the washing machine is done, a parcel arrives today, please open a window (CO2), a window has been open for a while or it starts raining while it is open, smoke or water alarm, bins out tomorrow. |
 | <img src="plugin_packs/neon-weather-clock/thumb.webp" width="220"> | **Neon Weather Clock**<br><sub>v0.1.8 · [what's new](changelogs/neon-weather-clock.md)</sub> | A big neon HUD clock with the weather, as an overlay widget: seven-segment clock with seconds and date, a turning ring with the weather right now (animated icon, temperature, today's high and low), humidity, wind and air pressure, and the next four days. |
+| <img src="plugin_packs/system-load-widget/thumb.webp" width="220"> | **System Load Widget**<br><sub>v0.1.14 · [what's new](changelogs/system-load-widget.md)</sub> | How busy your frame is, as an overlay widget that can stay on the screen: CPU, memory (RAM), swap, temperature and the network connection (Wi-Fi signal or cable speed, router reply time), free space on the SD card, CPU clock and fan, and the memory DynaFrame itself uses, plus how many plugins and how many widgets are running right now, counted separately. |
 
 ### Magic Mirror modules
 

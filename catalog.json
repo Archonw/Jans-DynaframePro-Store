@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-22T21:22:15Z",
+  "generated": "2026-12-23T07:40:06Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1448,6 +1448,24 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/telegram-photos-0.1.7/TelegramPhotos.zip",
       "size": 58384,
       "checksum": "9df3ff482588c1a78c2562ebd2dbe81db3243f8040a4e14b00f9dd3c009ddfa5"
+    },
+    {
+      "id": "system-load-widget",
+      "type": "widget",
+      "providerPluginId": "SystemLoadWidget",
+      "title": "System Load Widget",
+      "author": "Jan",
+      "description": "How busy your frame is, as an overlay widget that can stay on the screen: CPU, memory (RAM), swap, temperature and the network connection (Wi-Fi signal or cable speed, router reply time), free space on the SD card, CPU clock and fan, and the memory DynaFrame itself uses, plus how many plugins and how many widgets are running right now, counted separately. Green when all is calm, amber when the frame is busy, red when it is overloaded, so you see at once when too many plugins run for your model (an overloaded frame may e.g. fail to check its registration). Tick which values it shows; it gets smaller and leaves no gaps. Four looks: gauges, bars, a slim strip and a chart of the last minutes. Eight designs, from soft and glass to neon, LED scoreboard and green terminal. Visible all the time or only while the frame is busy. The plugin page shows which plugins use the most memory and the frame's registration state. Also shares its readings as DynaFrame Shared Data, so other widgets, automations and Home Assistant can use them. Light on purpose: reads the system every few seconds and reuses its pictures; nothing leaves the frame. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.1.14",
+      "updated": "2026-12-23T07:40:06Z",
+      "thumbnails": [
+        "plugin_packs/system-load-widget/thumb.webp",
+        "plugin_packs/system-load-widget/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/system-load-widget-0.1.14/SystemLoadWidget.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/system-load-widget-0.1.14/SystemLoadWidget.zip",
+      "size": 129198,
+      "checksum": "2b5526cf7c917a1f8ffbf203c416278be9b7f883bfd440dc6a4190d73f80731c"
     }
   ]
 }
