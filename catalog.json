@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-23T07:53:22Z",
+  "generated": "2026-12-24T07:40:26Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1466,6 +1466,27 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/system-load-widget-0.1.14/SystemLoadWidget.zip",
       "size": 129198,
       "checksum": "2b5526cf7c917a1f8ffbf203c416278be9b7f883bfd440dc6a4190d73f80731c"
+    },
+    {
+      "id": "photo-life-story",
+      "type": "integration",
+      "title": "Photo Life Story",
+      "author": "Jan",
+      "description": "Turns your whole photo collection into a documentary about your life, told in ever new episodes without any AI: the plugin works out by itself where home is, which trips you made, the places you keep coming back to, who is in your photos and how they grew over the years, and the records of your collection. Each episode opens on a live 3D globe where every light is a place you took a photo, then flies the camera to the chapters: a year with its trips, countries and busiest month, a journey drawn as a glowing arc from home, a favourite place then and now, a person through the years with their age on every print, your home and moves, cameras, your photo rhythm, the first time in each country, a big day and the records. Titles, lower thirds, subtitles, charts, letterbox and film grain make it feel like cinema, and the next episode is announced at the end. Photos from the whole DynaFrame library, a DynaFrame playlist or an Immich server (Immich adds the people chapters), with filters. Choose episode length, pace, chapters, the main person and km or miles on the plugin page. Installs the plugin together with its scene. Landscape and portrait; English, German or Spanish.",
+      "version": "0.1.8",
+      "updated": "2026-12-24T07:40:26Z",
+      "thumbnails": [
+        "plugin_packs/photo-life-story/thumb.webp",
+        "plugin_packs/photo-life-story/thumb-year.webp",
+        "plugin_packs/photo-life-story/thumb-people.webp",
+        "plugin_packs/photo-life-story/thumb-thennow.webp",
+        "plugin_packs/photo-life-story/thumb-records.webp",
+        "plugin_packs/photo-life-story/thumb-portrait.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-life-story-0.1.8/PhotoLifeStory.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-life-story-0.1.8/PhotoLifeStory.zip",
+      "size": 573259,
+      "checksum": "aaf374ea4a7890347d9563bb412418b7f03b814cfdd608e710b4fca913053f6a"
     }
   ]
 }
