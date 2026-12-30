@@ -1462,7 +1462,8 @@
         "plugin_packs/system-load-widget/thumb.webp",
         "plugin_packs/system-load-widget/thumb-landscape.webp"
       ],
-      "download_url": "plugin_packs/system-load-widget/SystemLoadWidget.zip",
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/system-load-widget-0.1.15/SystemLoadWidget.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/system-load-widget-0.1.15/SystemLoadWidget.zip",
       "size": 135937,
       "checksum": "613dfb76fbb14e5d4c56f8ef94ac1acbc5945f4e85855bf56678b5f292fd7740"
     },
