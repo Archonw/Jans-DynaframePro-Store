@@ -2,6 +2,11 @@
 
 ## Changes
 
+### 0.1.15 (2026-12-30)
+- New widget family "System load: single value" (needs DynaFrame from 28 Dec 2026): a single bar, a big number or a square tile. Select it in Overlay Studio and pick on the right under Content which value it shows (CPU, RAM, swap, temperature, network, storage, CPU clock, DynaFrame's memory, or plugins · widgets running) and its colours for calm, busy, overloaded and the text. Every widget you place can show something else.
+- The plugin page and the description explain where to set up the single values.
+- The existing looks (gauges, bars, strip, chart) stay as they are.
+
 ### 0.1.14 (2026-12-14)
 - Shares its readings as DynaFrame Shared Data (needs DynaFrame from 14 Dec 2026): frame load (calm/busy/overloaded), CPU, memory, swap, temperature, load, storage, CPU clock, DynaFrame's memory, plugins and widgets running, router reply time, Wi-Fi signal and throttling. Other widgets can show them (Overlay Studio: Content > Shared Data), automations can use them, and under Plugins > Shared Data you can send them to Home Assistant.
 - The plugin page shows whether sharing works.
