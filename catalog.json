@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-30T04:56:31Z",
+  "generated": "2026-12-30T19:47:05Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1487,6 +1487,257 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-life-story-0.1.8/PhotoLifeStory.zip",
       "size": 573259,
       "checksum": "aaf374ea4a7890347d9563bb412418b7f03b814cfdd608e710b4fca913053f6a"
+    },
+    {
+      "id": "photo-location-widget",
+      "type": "widget",
+      "providerPluginId": "PhotoLocationWidget",
+      "title": "Photo Location Widget",
+      "author": "Jan",
+      "description": "\"Here you were\": when your slideshow shows a photo with a GPS position, a small map with a pin appears over it for a while, with the place and when it was, for example \"1 year ago today you were here\", the date and the distance from home. Photos without a position show nothing. Switch it on in the plugin page and it appears on the frame, or place it yourself in Overlay Studio (Add Item > Widget > Photo location). Seven looks: map card, round map, slim place strip, big map, DynaFrame (near-black and warm gold), Gallery (ivory passe-partout, gold hairlines, serif type) and Starship console (rounded colour bars, glowing map, the log in capitals). Show it for a few seconds or as long as the photo is on screen, for all photos with a location, only on this day in earlier years or only for photos at least a year old, optionally not near home. Colourful, light or dark map, from street to continent; your own colours. Place and date come from DynaFrame's media database; maps from OpenStreetMap, kept on the frame. With \"Keep photo locations on the frame\" no photo position leaves the frame and the frame draws a simple map itself. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.1.13",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/photo-location-widget/thumb.webp",
+        "plugin_packs/photo-location-widget/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-location-widget-0.1.13/PhotoLocationWidget.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-location-widget-0.1.13/PhotoLocationWidget.zip",
+      "size": 193336,
+      "checksum": "37e19784aef0091924a6de22dcfb58564cec8066cefaba01fbbdb3f855885ec4"
+    },
+    {
+      "id": "nfc-tag-widget",
+      "type": "widget",
+      "providerPluginId": "NfcTagWidget",
+      "title": "NFC Tag Widget",
+      "author": "Jan",
+      "description": "Shows for a few seconds which NFC tag was just held to the frame's reader and what it starts, as a ready-made overlay widget over your slideshow (for example \"Kitchen radio · Plays WDR 2\"). The names come by themselves from your DynaFrame NFC automations and, if you like, from Home Assistant tags and the automations that start on them: no tag ids to type, a new tag appears on the plugin page the moment it is scanned, and each tag can get its own name and icon. Three looks: tag card, slim strip and badge; optional sound. Takes over the Home Assistant login of Home Assistant Widget or Home Assistant Live. Switch it on in the plugin page or place it in Overlay Studio (Add Item > Widget > NFC tags). Needs DynaFrame from December 2026 or newer with an NFC reader. German, English or Spanish. Also shares the last scan (tag name, ID, what it starts, time, reader, scans today) as DynaFrame Shared Data for other widgets, scenes, automations and Home Assistant.",
+      "version": "0.1.20",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/nfc-tag-widget/thumb.webp",
+        "plugin_packs/nfc-tag-widget/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/nfc-tag-widget-0.1.20/NfcTagWidget.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/nfc-tag-widget-0.1.20/NfcTagWidget.zip",
+      "size": 399068,
+      "checksum": "91b4d71d20de303cffb5747adffa275053d71e9cc71ac31f16ed7410fe35601e"
+    },
+    {
+      "id": "info-alerts-widget",
+      "type": "widget",
+      "providerPluginId": "InfoAlertsWidget",
+      "title": "Info Alerts Widget",
+      "author": "Jan",
+      "description": "News, weather warnings and fuel prices as a ready-made overlay widget that only appears when something new happens: a new headline (tagesschau.de by default, or any RSS feed) is shown once for a few seconds and then disappears, a new DWD weather warning for your place (or one that gets worse) pops up, and fuel near you that drops below your limit or below its own average is reported (Tankerkönig, free key; taken over from Commuter Cockpit or the Magic Mirror fuel module). No permanent ticker. Four looks: alert card, slim strip, TV-style lower third and an at-a-glance board. Each part can be switched off; quiet hours, optional sound. Switch it on in the plugin page or place it in Overlay Studio (Add Item > Widget > Info Alerts). Place from DynaFrame's location, your own entry or Commuter Cockpit. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.1.13",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/info-alerts-widget/thumb.webp",
+        "plugin_packs/info-alerts-widget/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/info-alerts-widget-0.1.13/InfoAlertsWidget.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/info-alerts-widget-0.1.13/InfoAlertsWidget.zip",
+      "size": 438980,
+      "checksum": "4804a2d2e175e55e1733d24a62a6afe0df6ef12d25f2c92948d3b96c92a179c5"
+    },
+    {
+      "id": "now-playing-widget",
+      "type": "widget",
+      "providerPluginId": "NowPlayingWidget",
+      "title": "Now Playing Widget",
+      "author": "Jan",
+      "description": "Shows what is playing right now as an overlay widget over your photos: cover, title, artist, album and a progress bar, only while something plays. Sources: Music Assistant, Jellyfin (music, and films or episodes with their poster if you like), Spotify playing on this frame (Playlist Music) and your Spotify account (phone, speaker, computer); addresses and keys from Sing-along, Playlist Music or Jellyfin Now Playing are used by themselves. Four looks (Card, Vinyl, Big cover, Strip) on glass (the blurred cover), dark, light or no background; the accent colour comes from the cover or is your own. When you pause, a pause sign appears and the widget hides after a while. Show it on the main screen and/or on Remote Frames. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.1.4",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/now-playing-widget/thumb.webp",
+        "plugin_packs/now-playing-widget/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/now-playing-widget-0.1.4/NowPlayingWidget.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/now-playing-widget-0.1.4/NowPlayingWidget.zip",
+      "size": 268049,
+      "checksum": "8f0627ea626f338fef153f2683cfc7fe7cf38ded50127b025d4ff41c79141343"
+    },
+    {
+      "id": "live-now-widget",
+      "type": "widget",
+      "providerPluginId": "LiveNowWidget",
+      "title": "Live Now Widget",
+      "author": "Jan",
+      "description": "Shows on your frame when your favourite streamers go live on Twitch, YouTube, Kick or an Owncast server: a ready-made overlay widget with the channel's picture, the stream title, category, viewers and since when. Four looks (live card, slim strip, stream picture with a still of the stream, and a list of everyone live now), dark, light or glass design, and a pulsing LIVE dot. Pops up for a few seconds when a channel goes live, or stays while someone is live and cycles through them. Works without any keys; with a free Twitch, YouTube or Kick key it uses the official APIs and is more reliable. Optional sound, quiet hours, minimum viewers. Switch it on in the plugin page or place it in Overlay Studio (Add Item > Widget > Live Now). Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.1.1",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/live-now-widget/thumb.webp",
+        "plugin_packs/live-now-widget/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/live-now-widget-0.1.1/LiveNowWidget.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/live-now-widget-0.1.1/LiveNowWidget.zip",
+      "size": 286278,
+      "checksum": "86b12cdc0959d081da0116e2e389dca4a706fa44041211b0fd0824845e3ca1cb"
+    },
+    {
+      "id": "sports-score-widgets",
+      "type": "widget",
+      "providerPluginId": "SportsScoreWidgets",
+      "title": "Sports Score Widgets",
+      "author": "Jan",
+      "description": "Football, American football and biathlon scores as ready-made overlay widgets over your slideshow, all in one plugin (one process instead of three, so it needs less memory). Switch a sport on in the plugin page and it appears on the frame, or place it yourself in Overlay Studio. Football: scoreboard, score strip, matchday list and live centre for the Bundesliga, Champions League, Premier League, LaLiga, Serie A, cups and more (OpenLigaDB and ESPN). American football: the same looks for the NFL, college football, UFL and CFL (ESPN). Biathlon: podium, result strip, top six, race day and overall standings (biathlonresults.com). Each sport keeps its designs, colours and optional sound on a goal, touchdown or result. Replaces Football Score Widget, American Football Score Widget and Biathlon Score Widget: their settings are taken over, and one button switches the old plugins off. Needs DynaFrame from December 2026 or newer. German, English or Spanish. Also shares the shown match or race (teams, score, status, live yes/no) as DynaFrame Shared Data for other widgets, scenes, automations and Home Assistant.",
+      "version": "0.1.2",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/sports-score-widgets/thumb.webp",
+        "plugin_packs/sports-score-widgets/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/sports-score-widgets-0.1.2/SportsScoreWidgets.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/sports-score-widgets-0.1.2/SportsScoreWidgets.zip",
+      "size": 3312468,
+      "checksum": "99f921b06d68c42a4bd4ae62a1afdb931993ffce07011f57706d9e2f87ab38d4"
+    },
+    {
+      "id": "song-wishes",
+      "type": "widget",
+      "providerPluginId": "SongWishes",
+      "title": "Song Wishes",
+      "author": "Jan",
+      "description": "Song wishes for your party: guests scan the QR code on the frame, search a song on their phone and wish it; an overlay widget shows the QR code, the wish playing now, the next ones and who wished them. Wishes play one after another right after the current song, without replacing your playlist. Fair order (one wish per guest per round, a limit per guest), the same song again counts as +1; on the plugin page you can move wishes to the front, remove them, pause wishes or clear the list. Plays through Music Assistant (searches all its music sources), a Spotify account (any Spotify Connect device) or Jellyfin; addresses and keys from Sing-along, Playlist Music, Now Playing Widget or Music Quiz are used by themselves. Four looks (Card, List, QR code, Strip) on party, dark, light or no background. Phone page on port 8190. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.1.4",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/song-wishes/thumb.webp",
+        "plugin_packs/song-wishes/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/song-wishes-0.1.4/SongWishes.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/song-wishes-0.1.4/SongWishes.zip",
+      "size": 290750,
+      "checksum": "127e254285d735b89a2ba68f60f993abec56f9adac1bb4078f0a5e568898986e"
+    },
+    {
+      "id": "party-cards",
+      "type": "widget",
+      "providerPluginId": "PartyCards",
+      "title": "Party Cards",
+      "author": "Jan",
+      "description": "A party card over your photos every few minutes, as an overlay widget: drinking-game rules, tasks, duels, new rules, votes and truth questions. Choose drinking game, family-friendly (no alcohol, whoever refuses does squats or sings) or mixed, how often a card comes and how long it stays. Enter your guests' names and cards call them out, everyone gets a turn; add your own cards, one per line. Three looks (card, banner, sticky note) in four styles (party, neon, paper, dark) with a countdown bar. 'New card now' works while switched off. Show it on the main screen and/or on Remote Frames. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.1.0",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/party-cards/thumb.webp",
+        "plugin_packs/party-cards/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/party-cards-0.1.0/PartyCards.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/party-cards-0.1.0/PartyCards.zip",
+      "size": 261500,
+      "checksum": "d09cf58b139a9cee331012f16831526784ce443c75753a71e20cd2b54bf4e9e3"
+    },
+    {
+      "id": "emoji-reactions",
+      "type": "widget",
+      "providerPluginId": "EmojiReactions",
+      "title": "Emoji Reactions",
+      "author": "Jan",
+      "description": "Emoji reactions for your party: guests scan the QR code on the frame and tap emojis on their phone, and a few seconds later the emojis float up over the picture as an overlay widget, in the rhythm they were tapped, with a gentle sway and a sticker edge. Sixteen emojis; when 8 or more guests send the same one at once, a big one rises too. Flies in a column on the right or left with the QR code below, or over the whole bottom of the screen; emoji size, speed and QR card background (party, dark, light, none) to choose. A limit per guest keeps one phone from filling the screen, and the plugin page counts tonight's favourite emojis. No app, no login, no internet needed. Phone page on port 8195. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.1.4",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/emoji-reactions/thumb.webp",
+        "plugin_packs/emoji-reactions/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/emoji-reactions-0.1.4/EmojiReactions.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/emoji-reactions-0.1.4/EmojiReactions.zip",
+      "size": 389960,
+      "checksum": "0b642fe949323a189392307bf7631a3f3d5a77126d8facb9f69f531dc974b50f"
+    },
+    {
+      "id": "guest-bingo",
+      "type": "widget",
+      "providerPluginId": "GuestBingo",
+      "title": "Guest Bingo",
+      "author": "Jan",
+      "description": "Party games for your guests, as an overlay widget: they scan the QR code on the frame and play along on their phone, one tab per game. Bingo with party moments (3x3 to 5x5 cards, about 110 built-in fields with extras for Christmas, New Year's Eve, birthdays and weddings, family mode, own fields), secret missions the frame reveals when they are done, quick polls with live bars (host, guests or automatic), a cheers or cake counter, a photo hunt where the guests' photos for the tasks show up on the frame, and sealed New Year's resolutions revealed at midnight. The widget shows the games in turn, celebrates every BINGO with confetti, fanfare and applause, and shows highlights big in the middle of the screen (with sound on the frame's speaker, own sounds possible). Every game can be switched on or off. Four looks (board, list, QR code, strip); 'Show now' and the celebration test work while switched off. Show it on the main screen and/or on Remote Frames. No internet needed. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.2.1",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/guest-bingo/thumb.webp",
+        "plugin_packs/guest-bingo/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/guest-bingo-0.2.1/GuestBingo.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/guest-bingo-0.2.1/GuestBingo.zip",
+      "size": 1445200,
+      "checksum": "bd9e58502c9620938351e2b289b14e695c326988feb908523967c8bccec4663e"
+    },
+    {
+      "id": "photo-wish",
+      "type": "widget",
+      "providerPluginId": "PhotoWish",
+      "title": "Photo Wish",
+      "author": "Jan",
+      "description": "Family and guests wish for photos from their phone, and the frame shows them: scan the QR code and pick a year (optionally summer, winter or Christmas), a place, a folder, a person or album from Immich, a free search (Immich's smart search understands \"dog on the beach\") or \"Surprise me\"; the phone shows how many photos match and a few of them first. The frame then shows up to 12 matching photos spread over the whole match, the overlay widget announces it (\"Lena wished: Lake Garda 2019\") with progress and the next wish, further wishes wait in a fair queue, and afterwards the playlist from before continues. Photos come from DynaFrame's media library; with Immich also people, albums and smart search. Card, slim bar or QR tile in dark, light or party colours, six positions; optional PIN and names. Phone page on port 8215. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.1.2",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/photo-wish/thumb.webp",
+        "plugin_packs/photo-wish/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/photo-wish-0.1.2/PhotoWish.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/photo-wish-0.1.2/PhotoWish.zip",
+      "size": 274945,
+      "checksum": "253aaa55b8fbd5be0b5362617ab5199c54306368bdfdc8d664d32c6291a475ab"
+    },
+    {
+      "id": "star-rating",
+      "type": "widget",
+      "providerPluginId": "StarRating",
+      "title": "Star Rating",
+      "author": "Jan",
+      "description": "Shows the stars of the photo on the screen as an overlay widget, and family and guests change them from their phone: scan the QR code, see the photo on the frame (and the last five before it) and tap one to five stars; a few seconds later the changed stars pop on the frame. Each tap sets the stars (family) or everyone votes and the average counts (party); optional PIN and names (\"Lena gave 4 stars\"). The stars go to DynaFrame's media library like the web UI's star button, optionally into an XMP sidecar next to the photo (like the StarSwipe app; darktable, digiKam and Lightroom read it) and, for photos from Immich Slideshow, into Immich. Slim bar, card with QR code or stars only, in dark, light or black and gold, six positions; always, at each new photo or only on changes. Phone page on port 8205. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.1.2",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/star-rating/thumb.webp",
+        "plugin_packs/star-rating/thumb-landscape.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/star-rating-0.1.2/StarRating.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/star-rating-0.1.2/StarRating.zip",
+      "size": 268559,
+      "checksum": "ca7c64b1ca9a60ae35026e5c8d68e20e4e1a5519e470aefbbbeb91ac7d1c7180"
+    },
+    {
+      "id": "share-photo",
+      "type": "widget",
+      "providerPluginId": "SharePhoto",
+      "title": "Share Photo",
+      "author": "Jan",
+      "description": "Shows a small QR code over the photo on the screen as an overlay widget: family and guests scan it with their phone and save exactly this photo in full resolution, and if you like the last photos shown before it (up to 20): one by one, several at once as ZIP, or as a postcard with place and date. They can also send the photo to another DynaFrame in the WLAN that runs Share Photo (optional PIN on the receiving frame, shown there at once). The original comes from the folder on the frame, from Immich (photos from Immich Slideshow) or from WebDAV; the location is removed by default before a photo leaves the frame (GPS in the file, and the place name is left off the phone page, postcard and widget), JPEGs keep their full quality. Each photo gets its own random link, phones never see anything else of the library; optional PIN, size original/4K/2048 px. Printable A6 card with the QR code for the party table. Photographer and gallery mode: your own logo and name next to the QR code, on the phone page, postcards and the table card, and an optional watermark (logo and/or text, position, size, opacity) in every downloaded photo; the photo on the frame stays untouched. QR tile, bar, card with date and place or museum-style gallery label, in dark, light, black and gold or ivory, six positions; always or only at the start of each photo. Phone page on port 8210. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.1.6",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/share-photo/thumb.webp",
+        "plugin_packs/share-photo/thumb-landscape.webp",
+        "plugin_packs/share-photo/thumb-gallery.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/share-photo-0.1.6/SharePhoto.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/share-photo-0.1.6/SharePhoto.zip",
+      "size": 519061,
+      "checksum": "98cb2e4d50cc3038a2b4f19054786eb46f18f53f417cc647705676a5fb829495"
+    },
+    {
+      "id": "widget-placer",
+      "type": "plugin",
+      "title": "Widget Placer",
+      "author": "Jan",
+      "description": "Shows widgets of other plugins on the frame without building an overlay by hand: Word Clock, Clock Faces, Clock of Clocks, Animated Weather and any other widget installed from the DynaFrame store. Pick up to three widgets on the plugin page and choose position, size, where to show (main screen and/or Remote Frames) and the widget's own options, such as Word Clock's letter colour or Clock Faces' face style. The plugin puts them into the overlay shared by all widgets from this store, together with the layers of the overlay you had before, and puts everything back when you switch them off. It only places widgets that are already installed. Needs DynaFrame from December 2026 or newer. German, English or Spanish.",
+      "version": "0.1.2",
+      "updated": "2026-12-30T19:47:05Z",
+      "thumbnails": [
+        "plugin_packs/widget-placer/thumb.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/widget-placer-0.1.2/WidgetPlacer.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/widget-placer-0.1.2/WidgetPlacer.zip",
+      "size": 58441,
+      "checksum": "c98e743dd67dffa128bb22511606ece6b7600d60bc6d838d4bd430c0c0d57b85"
     }
   ]
 }
