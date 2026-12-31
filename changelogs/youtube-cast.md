@@ -1,7 +1,7 @@
 # YouTube Cast
 
 <!-- about:start -->
-**Current version: 0.1.8** (2026-12-31) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=YouTube%20Cast)
+**Current version: 0.1.9** (2026-12-31) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=YouTube%20Cast)
 
 ## What it can do
 
@@ -15,6 +15,9 @@
 <!-- about:end -->
 
 ## Changes
+
+### 0.1.9 (2026-12-31)
+- Livestreams keep playing: when the player stops a running stream with error 5 (after about a minute), the video is reloaded instead of handing the screen back.
 
 ### 0.1.8 (2026-12-31)
 - Casting from the YouTube app works again: YouTube now requires a screen secret when the frame signs in (it answered "HTTP 403" before).

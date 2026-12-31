@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-31T19:33:27Z",
+  "generated": "2026-12-31T19:52:04Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -169,15 +169,15 @@
       "title": "YouTube Cast",
       "author": "Jan",
       "description": "Cast YouTube videos from your phone to the frame, like to a TV: tap the cast button in the YouTube app and choose the frame (Android and iPhone, on the same Wi-Fi or once linked with a TV code). The app becomes the remote for pause, seek and volume. Links can also be sent from a phone page or the iPhone share menu. Afterwards your playlist carries on. German, English or Spanish.",
-      "version": "0.1.8",
-      "updated": "2026-12-31T19:33:27Z",
+      "version": "0.1.9",
+      "updated": "2026-12-31T19:52:04Z",
       "thumbnails": [
         "plugin_packs/youtube-cast/thumb.webp"
       ],
       "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/youtube-cast-0.1.8/YouTubeCast.zip",
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/youtube-cast-0.1.8/YouTubeCast.zip",
-      "size": 104305,
-      "checksum": "fc4d5653e124e0312c40036824eda94158083119d9325534c493f3a03f79cfda"
+      "size": 104665,
+      "checksum": "47b103e1e7dd2a6d0298c38a0e4c4baf181e090929921b47c13e910a1d0ae49f"
     },
     {
       "id": "magic-frame",
