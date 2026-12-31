@@ -1,7 +1,7 @@
 # YouTube Cast
 
 <!-- about:start -->
-**Current version: 0.1.6** (2026-11-21) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=YouTube%20Cast)
+**Current version: 0.1.8** (2026-12-31) · [Report a problem](https://github.com/Archonw/Jans-DynaframePro-Store/issues/new?title=YouTube%20Cast)
 
 ## What it can do
 
@@ -15,6 +15,12 @@
 <!-- about:end -->
 
 ## Changes
+
+### 0.1.8 (2026-12-31)
+- Casting from the YouTube app works again: YouTube now requires a screen secret when the frame signs in (it answered "HTTP 403" before).
+
+### 0.1.7 (2026-12-03)
+- Maintenance release (version number only, no visible change).
 
 ### 0.1.6 (2026-11-21)
 - Scene starts its plugin right away after a restart.
