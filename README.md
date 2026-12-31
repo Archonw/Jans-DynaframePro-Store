@@ -90,7 +90,7 @@ Integrations bring their own scene and can show themselves over the running slid
 | <img src="plugin_packs/what-the-world-writes/thumb-hero.webp" width="220"> | **What the World Writes**<br><sub>v0.1.2 · [what's new](changelogs/what-the-world-writes.md)</sub> | What people are writing about right now, live from Bluesky. |
 | <img src="plugin_packs/wikipedia-breathes/thumb-hero.webp" width="220"> | **Wikipedia Breathes**<br><sub>v0.1.2 · [what's new](changelogs/wikipedia-breathes.md)</sub> | Watch Wikipedia breathe. |
 | <img src="plugin_packs/world-map-live/thumb.webp" width="220"> | **World Map Live**<br><sub>v0.4.14 · [what's new](changelogs/world-map-live.md)</sub> | A calm world map with the day-night line and live aircraft, ships, lightning strikes and the ISS. Whole world or a region. |
-| <img src="plugin_packs/youtube-cast/thumb.webp" width="220"> | **YouTube Cast**<br><sub>v0.1.9 · [what's new](changelogs/youtube-cast.md)</sub> | Cast YouTube videos from your phone to the frame like to a TV: tap the cast button in the YouTube app and pick the frame, or send a link. Afterwards your playlist carries on. |
+| <img src="plugin_packs/youtube-cast/thumb.webp" width="220"> | **YouTube Cast**<br><sub>v0.1.10 · [what's new](changelogs/youtube-cast.md)</sub> | Cast YouTube videos from your phone to the frame like to a TV: tap the cast button in the YouTube app and pick the frame, or send a link. Afterwards your playlist carries on. |
 
 ### Plugins
 
