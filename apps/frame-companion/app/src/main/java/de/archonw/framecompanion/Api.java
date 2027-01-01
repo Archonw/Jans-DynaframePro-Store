@@ -106,11 +106,20 @@ final class Api {
         return out;
     }
 
+    /**
+     * After "disable all and stop" the engine keeps the last Quick Mix selection but sets
+     * playbackRequested false: then nothing is switched on, whatever the selection says.
+     */
+    private static boolean stopped(JSONObject o) {
+        return o.has("playbackRequested") && !o.isNull("playbackRequested") && !o.optBoolean("playbackRequested", true);
+    }
+
     /** Ids of the saved playlists the frame is playing now (one or a mix). */
     java.util.Set<Integer> activePlaylists() {
         java.util.Set<Integer> out = new java.util.HashSet<>();
         try {
             JSONObject o = http.obj("GET", e("/playback-selection/state"), null);
+            if (stopped(o)) return out;
             if (o.optInt("savedPlaylistId", 0) > 0) { out.add(o.optInt("savedPlaylistId")); return out; }
             JSONObject q = o.optJSONObject("quickMixState");
             JSONArray ids = q == null ? null : q.optJSONArray("enabledSavedPlaylistIds");
@@ -130,6 +139,7 @@ final class Api {
         java.util.Set<String> out = new java.util.HashSet<>();
         try {
             JSONObject o = http.obj("GET", e("/playback-selection/state"), null);
+            if (stopped(o)) return out;
             if (o.optInt("savedPlaylistId", 0) > 0) { out.add("pl:" + o.optInt("savedPlaylistId")); return out; }
             JSONObject q = o.optJSONObject("quickMixState");
             if (q == null) q = o.optJSONObject("QuickMixState");
