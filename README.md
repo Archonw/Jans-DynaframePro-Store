@@ -33,6 +33,7 @@ Integrations bring their own scene and can show themselves over the running slid
 
 | | Pack | What it does |
 |---|---|---|
+| <img src="plugin_packs/across-frames/thumb.webp" width="220"> | **Across Frames**<br><sub>v0.7.9 · [what's new](changelogs/across-frames.md)</sub> | Lets several screens play together as one big wall: a flock of birds flies out of one frame and into the next, a little train carries your photos from screen to screen, panoramas stretch over all of them, a photo wall splits each photo across the screens, and your own photo sets (uploaded on the plugin page) run as a panorama over all screens or as a sequence that moves on by one frame at every step. |
 | <img src="plugin_packs/american-football-live/thumb-hero.webp" width="220"> | **American Football Live**<br><sub>v0.2.18 · [what's new](changelogs/american-football-live.md)</sub> | Live scores, weeks and standings for the NFL, College Football (Top 25 and major conferences), UFL and CFL. Can pop up on a touchdown. |
 | <img src="plugin_packs/back-then/thumb.webp" width="220"> | **Back Then**<br><sub>v0.1.12 · [what's new](changelogs/back-then.md)</sub> | Your old photos next to what was going on in the world that year. |
 | <img src="plugin_packs/biathlon-live/thumb.webp" width="220"> | **Biathlon Live**<br><sub>v0.1.15 · [what's new](changelogs/biathlon-live.md)</sub> | Results with shooting, live standings during a race, schedule and World Cup standings from the IBU. Highlights the athletes of your nation. |

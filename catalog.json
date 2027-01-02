@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated": "2026-12-31T22:21:28Z",
+  "generated": "2027-01-02T12:24:58Z",
   "store": {
     "name": "Jan's Store",
     "author": "Jan",
@@ -1738,6 +1738,26 @@
       "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/widget-placer-0.1.2/WidgetPlacer.zip",
       "size": 58441,
       "checksum": "c98e743dd67dffa128bb22511606ece6b7600d60bc6d838d4bd430c0c0d57b85"
+    },
+    {
+      "id": "across-frames",
+      "type": "integration",
+      "title": "Across Frames",
+      "author": "Jan",
+      "description": "Lets several screens play together as one big wall: a flock of birds flies out of one frame and into the next, a little train carries your photos from screen to screen, panoramas stretch over all of them, a photo wall splits each photo across the screens, and your own photo sets (uploaded on the plugin page) run as a panorama over all screens or as a sequence that moves on by one frame at every step. It comes with 72 free starter images (mountains, sea, desert, cities at night and space from NASA, ESA and Wikimedia Commons) sized for one to three screens and photo walls, with credits shown on the wall; on the plugin page you can search Wikimedia Commons and the NASA image library for more. Videos work too: upload one wide video, the leading frame cuts it for every screen and all screens play it in step, with sound from one frame of your choice. Pick which screens take part and arrange them side by side, stacked or as a grid. One button on the leading frame switches the whole wall on and off: every ticked frame shows it, whatever it was playing, and goes back afterwards. Works with this frame, its Remote Frames (phones, tablets, TVs, a Pi) and other DynaFrames in your home network. All screens share one clock, so every hand-over happens at the same moment. A sync test with a running bar, a flash every 2 seconds and a millisecond clock helps to line them up.",
+      "version": "0.7.9",
+      "updated": "2027-01-02",
+      "thumbnails": [
+        "plugin_packs/across-frames/thumb.webp",
+        "plugin_packs/across-frames/thumb-flock.webp",
+        "plugin_packs/across-frames/thumb-wall.webp",
+        "plugin_packs/across-frames/thumb-panorama.webp",
+        "plugin_packs/across-frames/thumb-page.webp"
+      ],
+      "download_url": "https://github.com/Archonw/Jans-DynaframePro-Store/releases/download/across-frames-0.7.9/AcrossFrames.zip",
+      "tracking_url": "https://dynaframe-downloads.store-geo-counter.workers.dev/p/across-frames-0.7.9/AcrossFrames.zip",
+      "size": 247223,
+      "checksum": "b559a643b9b6d04c44bb070ca60d786e991f2b1c90400a726d6942658608d28c"
     }
   ]
 }
